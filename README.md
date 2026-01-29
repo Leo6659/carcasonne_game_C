@@ -1,3 +1,2 @@
-# Carcassone_game_on_C
-
-Voici un jeu vrmt biengggg ( je suis pas si sur )
+# Jeu de société Carcassonne en C
+Projet étudiant consistant à reproduire le jeu Carcassonne uniquement en langage C
