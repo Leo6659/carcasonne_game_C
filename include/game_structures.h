@@ -21,6 +21,13 @@ typedef struct meeple {
     int player ; // joueur auquel appartient le meeple
 } meeple ;
 
+typedef struct zone {
+    char type ; // ’V’=ville, ’R’=route, ’P’=pre
+    int taille ; // Nb segments/tuiles
+    int bords_ouverts ; // 0 = termine, fermeture de zone et gain de points
+    int blasons ;
+    int meeples[5] ; // Par joueur
+} Zone ;
 
 
 #endif // GAME_STRUCTURES
