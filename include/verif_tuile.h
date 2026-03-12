@@ -30,9 +30,9 @@ int verif_droite(tuile*** current, int x, int y){
 
 int adjacent_correspondant(tuile*** current, int x, int y){
     return (verif_haut(current, x, y)&&
-    verif_bas(current, x,y) &&
-    verif_gauche(current, x, y)&&
-    verif_droite(current, x, y)) ;
+            verif_bas(current, x,y) &&
+            verif_gauche(current, x, y)&&
+            verif_droite(current, x, y)) ;
 } // return 1 si les voisins collent à la tuile qu'on veut placer et/ou sont vides
 
 #endif
