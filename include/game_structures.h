@@ -7,6 +7,7 @@ typedef struct tuile {
     char G ;
     char D ;
     char M ;
+    // je pense mettre un int indice pour le côté graphique, la tuile 1 correspondrait à tuile 1.png
 } tuile ;
 
 typedef struct coor {
@@ -15,11 +16,11 @@ typedef struct coor {
 } coor ;
 
 typedef struct meeple {
-    coor c ;
-    char ET ; // Endroit Tuile, càd s'il est en haut, bas, gauche, droite, milieu
+    tuile* loc ; // localisation, pointe vers la tuile
+    char ET ; // s'il est en H,B,G,D,M de la tuile
     int player ; // joueur auquel appartient le meeple
 } meeple ;
 
-//faire le struct du plateau
+
 
 #endif // GAME_STRUCTURES
