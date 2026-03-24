@@ -15,7 +15,7 @@ char lettre(char* c) {
 void parseur_csv(char* name, Tuile* t) {
     char tmp[9];
     FILE* fic = fopen(name, "r");
-    if (fic == NULL) return; // Sécurité si fichier introuvable
+    if (fic == NULL) return; // Sécurité si fichier introuvable 👉 dans ce cas, plutôt mettre exit(1) non ?
 
     for (int i = 0; i < 72; i++) {
         t[i].id = i; // Initialisation de l'identifiant
