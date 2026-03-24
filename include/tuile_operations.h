@@ -1,0 +1,12 @@
+#ifndef TUILE_OPERATIONS_H
+#define TUILE_OPERATIONS_H
+
+#include "game_structures.h"
+
+// Mélange aléatoirement le tableau de tuiles (Fisher-Yates)
+void tuile_melanger_tableau(Tuile* tableau_tuiles);
+
+// Fait pivoter une tuile de 90 degrés dans le sens des aiguilles d'une montre
+void tuile_pivoter_horaire(Tuile* tuile);
+
+#endif // TUILE_OPERATIONS_H

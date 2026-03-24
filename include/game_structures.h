@@ -1,32 +1,48 @@
 #ifndef GAME_STRUCTURES_H
 #define GAME_STRUCTURES_H
 
+// Constantes globales du jeu
+#define TAILLE_GRILLE 143
+#define NB_TUILES_TOTAL 72
+
+// Énumération explicite des types de terrain
+typedef enum {
+    TERRAIN_INCONNU = 0,
+    TERRAIN_PRE,
+    TERRAIN_ROUTE,
+    TERRAIN_VILLE,
+    TERRAIN_VILLAGE,
+    TERRAIN_BLASON,
+    TERRAIN_ABBAYE
+} TypeTerrain;
+
+// Structure d'une tuile utilisant l'enum
 typedef struct Tuile {
-    int id; // Identifiant pour l'image (tuile_X.png)
-    char H;
-    char B;
-    char G;
-    char D;
-    char M;
+    int id;
+    TypeTerrain haut;
+    TypeTerrain bas;
+    TypeTerrain gauche;
+    TypeTerrain droite;
+    TypeTerrain centre;
 } Tuile;
 
-typedef struct Coor {
+typedef struct Coordonnees {
     int x;
     int y;
-} Coor;
+} Coordonnees;
 
 typedef struct Meeple {
-    Tuile* loc;   // Pointe vers la tuile
-    char ET;      // S'il est en H, B, G, D, M de la tuile
-    int player;   // Joueur auquel appartient le meeple
+    Tuile* localisation; 
+    char position_interne; // 'H', 'B', 'G', 'D', 'C'
+    int id_joueur;
 } Meeple;
 
 typedef struct Zone {
-    char type;          // 'V'=ville, 'R'=route, 'P'=pre
-    int taille;         // Nb segments/tuiles
-    int bords_ouverts;  // 0 = termine
+    TypeTerrain type;   
+    int taille;         
+    int bords_ouverts;  
     int blasons;
-    int meeples[5];     // Par joueur
+    int meeples[5];     
 } Zone;
 
 #endif // GAME_STRUCTURES_H
