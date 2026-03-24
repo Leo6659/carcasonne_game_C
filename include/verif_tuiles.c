@@ -45,4 +45,5 @@ int adjacent_correspondant(Tuile* current[143][143], int x, int y) {
             verif_bas(current, x, y) &&
             verif_gauche(current, x, y) &&
             verif_droite(current, x, y));
-}
+} // pour moi ca ne marche pas car là si seulement un des voisins est NULL on ne peut pas placer le tuile
+// enlève le ||current[][] == NULL de ton garde-fou qui return 1, et met dans adjecent_correspondant && !voisin_NULL, c'est à ça qu'elle sert.
