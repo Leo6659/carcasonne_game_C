@@ -1,4 +1,3 @@
-# Makefile multi-OS portable pour Carcassonne
 # Détection de l'OS
 UNAME_S := $(shell uname -s)
 
@@ -12,19 +11,19 @@ ifeq ($(OS),)
     OS := windows
 endif
 
-# Compilateur et options
+# Compilateur et flags
 CC = gcc
-CFLAGS = -Wall -Wextra -g -Iview -IRaylib/$(OS)/include
+CFLAGS = -Wall -Wextra -g -I./view -I./Raylib/$(OS)/include
 
-# Librairies à linker selon l'OS
+# Librairies à linker
 ifeq ($(OS),linux)
-    LDFLAGS = Raylib/linux/lib/libraylib.a -lGL -lm -lpthread -ldl -lrt -lX11
+    LDFLAGS = ./Raylib/linux/lib/libraylib.a -lGL -lm -lpthread -ldl -lrt -lX11
 endif
 ifeq ($(OS),macOS)
-    LDFLAGS = Raylib/macOS/lib/libraylib.a -framework OpenGL -framework Cocoa -framework IOKit -framework CoreAudio -framework CoreVideo -lm
+    LDFLAGS = ./Raylib/macOS/lib/libraylib.a -framework OpenGL -framework Cocoa -framework IOKit -framework CoreAudio -framework CoreVideo -lm
 endif
 ifeq ($(OS),windows)
-    LDFLAGS = Raylib/windows/lib/raylib.lib -lgdi32 -lopengl32 -lwinmm -ldxguid -lole32 -luuid -lcomctl32
+    LDFLAGS = ./Raylib/windows/lib/libraylib.a -lgdi32 -lopengl32 -lwinmm -ldxguid -lole32 -luuid -lcomctl32
 endif
 
 # Modules et fichiers
@@ -36,7 +35,7 @@ OBJS_MODULES = $(MODULES:.c=.o)
 TARGET = carcassonne
 TARGET_TEST = test_carcassonne
 
-# Règles Make
+# Règles
 all: $(TARGET)
 
 $(TARGET): main.o $(OBJS_MODULES)
@@ -46,8 +45,10 @@ test: test_runner.o $(OBJS_MODULES)
 	$(CC) $(CFLAGS) -o $(TARGET_TEST) test_runner.o $(OBJS_MODULES) $(LDFLAGS)
 	./$(TARGET_TEST)
 
+# Compilation des .o
 %.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@
 
+# Nettoyage
 clean:
 	rm -f *.o $(TARGET) $(TARGET_TEST) $(VIEW_DIR)/*.o

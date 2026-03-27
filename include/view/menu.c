@@ -12,3 +12,7 @@ bool PlayPauseMusic(Music musique, bool pause){
     }
     return pause ;
 }
+
+int Placer(int nombre, int pourcentage){
+    return (int)(nombre * (pourcentage / 100.0f)) ;
+}

@@ -14,9 +14,12 @@
 
 
 int main(){
-    SetConfigFlags(FLAG_VSYNC_HINT) ;
-    init_app("Carcassonne", 1920, 1080, 60) ;
-    ToggleFullscreen() ;
+    SetConfigFlags(FLAG_VSYNC_HINT) ; // Rend l'ost moins laggy
+
+    init_app("Carcassonne", 0, 0, 60) ; // démarre en plein écran
+
+    int hauteur = GetScreenHeight() ;
+    int largeur = GetScreenWidth() ;
 
     Image acc = LoadImage("./view/images/ecran_titre.png") ;
     Music ost = LoadMusicStream("./view/ost/carca.ogg") ;
@@ -28,16 +31,22 @@ int main(){
 
     char* buttonFX = "./view/sfx/button.wav" ;
 
-    button Play = create_button(buttonFX, "./view/images/boutons/play_button.png", 1500, 100) ;
-    button Regles = create_button(buttonFX, "./view/images/boutons/regles.png", 1500 , 250) ;
+    int posX = largeur - 300 - 50 ;
 
-    Rectangle Taille_Play = {1500,100,300,100} ; // ajuster la hitbox à la nouvelle taille du bouton
-    Play.f.b.width = Taille_Play.width ;         // plutôt que celle du fichier
-    Play.f.b.height = Taille_Play.height ;
+    int playY = Placer(hauteur, 10) ;
+    int reglesY = Placer(hauteur, 25) ;
 
-    Rectangle Taille_Regles = {1500,250,300,100} ;
-    Regles.f.b.width = Taille_Play.width ;         // plutôt que celle du fichier
-    Regles.f.b.height = Taille_Play.height ;
+    button Play = create_button(buttonFX, "./view/images/boutons/play_button.png", posX, playY) ;
+    button Regles = create_button(buttonFX, "./view/images/boutons/regles.png", posX, reglesY) ;
+
+    Rectangle Taille_Play = {posX, playY, 300, 100} ;
+    Rectangle Taille_Regles = {posX, reglesY, 300, 100} ;
+
+    Play.f.b.width = 300 ;
+    Play.f.b.height = 100 ;
+
+    Regles.f.b.width = 300 ;
+    Regles.f.b.height = 100 ;
 
     while(!WindowShouldClose()){
         UpdateMusicStream(ost) ;
@@ -47,15 +56,13 @@ int main(){
 
         BeginDrawing() ;
             ClearBackground(WHITE) ;
-            DrawTexture(acceuil,0,0,WHITE),
+            DrawTexture(acceuil,0,0,WHITE) ;
             DrawText("Carcassonne", 90, 90, 72, BLACK) ;
             DrawTexturePro(Play.tex,Play.f.rec,Taille_Play,(Vector2){0,0},0,WHITE) ;
             DrawTexturePro(Regles.tex,Regles.f.rec,Taille_Regles,(Vector2){0,0},0,WHITE) ;
 
             Check_Button_State(&Regles, souris) ;
             Check_Button_State(&Play, souris) ;
-            Regles.action = false ;
-            Play.action = false ;
 
             DrawFPS(10, 10);
         EndDrawing() ;

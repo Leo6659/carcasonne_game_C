@@ -26,12 +26,13 @@ void Check_Button_State(button* bt, Vector2 mouse){
             if (IsMouseButtonDown(MOUSE_BUTTON_LEFT)) bt->state = 2 ;
             else bt->state = 1 ;
 
-            if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT)) bt->action = true ;
+            if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) bt->action = true ;
         }
         else bt->state = 0 ;
 
         if (bt->action) {
             PlaySound(bt->fx);
+            bt->action = false ;
         }
 
         // Calculate button frame rectangle to draw depending on button state

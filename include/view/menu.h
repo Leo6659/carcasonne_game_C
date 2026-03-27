@@ -6,5 +6,6 @@
 #include "base.h"
 
 bool PlayPauseMusic(Music musique, bool state) ;
+int Placer(int nombre, int pourcentage) ;
 
 #endif
