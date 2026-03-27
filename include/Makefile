@@ -30,7 +30,11 @@ SOURCES = main.c tuile_parseur.c tuile_operations.c tuile_validation.c \
           view/base.c view/button.c view/menu.c
 
 # Objets dans obj/ en conservant la hiérarchie
-OBJS = $(patsubst %.c,$(OBJ_DIR)/%.o,$(SOURCES))
+ifeq ($(OS),windows)
+    OBJS = $(patsubst %.c,$(OBJ_DIR)/%.o,$(notdir $(SOURCES)))
+else
+    OBJS = $(patsubst %.c,$(OBJ_DIR)/%.o,$(SOURCES))
+endif
 
 TARGET = carcassonne
 
