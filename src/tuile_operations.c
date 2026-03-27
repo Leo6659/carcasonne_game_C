@@ -14,6 +14,7 @@ void tuile_melanger_tableau(Tuile* tableau_tuiles) {
     }
 }
 
+<<<<<<< HEAD
 void tuile_pivoter_horaire(Tuile* tuile) {
     TypeTerrain tmp = tuile->haut ;
 
@@ -28,4 +29,12 @@ void tuile_pivoter_horaire(Tuile* tuile) {
 Tuile* piocher_tuile(Tuile* pile, int tour){
     Tuile* tmp = pile + tour ;
     return tmp ; // Retourne la tuile piochée
+=======
+void tuile_pivoter(Tuile* tuile) {
+    TypeTerrain tmp = tuile->bas;
+    tuile->bas = tuile->droite;
+    tuile->droite = tuile->haut;
+    tuile->haut = tuile->gauche;
+    tuile->gauche = tmp;
+>>>>>>> c0265ff (Warnings corrigés + version de stable et nettoyée pour le main)
 }
