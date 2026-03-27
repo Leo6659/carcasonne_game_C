@@ -1,4 +1,5 @@
 #include <stdlib.h>
+
 #include "game_structures.h"
 
 void tuile_melanger_tableau(Tuile* tableau_tuiles) {
@@ -10,7 +11,7 @@ void tuile_melanger_tableau(Tuile* tableau_tuiles) {
     }
 }
 
-void tuile_pivoter_horaire(Tuile* tuile) {
+void tuile_pivoter(Tuile* tuile) {
     TypeTerrain tmp = tuile->bas;
     tuile->bas = tuile->droite;
     tuile->droite = tuile->haut;
