@@ -7,67 +7,71 @@
 #include "tuile_operations.h"
 #include "tuile_validation.h"
 #include "./view/base.h"
-#include "./view/button_struct.h"
-#include "./view/button.h"
 #include "./view/menu.h"
+#include "./view/acceuil.h"
+#include "./view/ecran_selection.h"
 #include "raylib.h"
 
+typedef enum {homeMenu = 0, playOptions, game} ecran ;
 
 int main(){
     SetConfigFlags(FLAG_VSYNC_HINT) ; // Rend l'ost moins laggy
 
     init_app("Carcassonne", 0, 0, 60) ; // démarre en plein écran
+    SetMouseCursor(MOUSE_CURSOR_ARROW) ;
+    int frame_num ;
 
     int hauteur = GetScreenHeight() ;
     int largeur = GetScreenWidth() ;
 
-    Image acc = LoadImage("./view/images/ecran_titre.png") ;
-    Music ost = LoadMusicStream("./view/ost/carca.ogg") ;
+    ecran_acceuil HomeScreen = CreerEcranAcceuil(largeur, hauteur) ;
+    ecran_select SelectScreen = CreerEcranSelect(largeur, hauteur) ;
 
-    Texture2D acceuil = LoadTextureFromImage(acc) ;
-    UnloadImage(acc) ;
-    PlayMusicStream(ost) ;
     bool pause = false ;
 
-    char* buttonFX = "./view/sfx/button.wav" ;
-
-    int posX = largeur - 300 - 50 ;
-
-    int playY = Placer(hauteur, 10) ;
-    int reglesY = Placer(hauteur, 25) ;
-
-    button Play = create_button(buttonFX, "./view/images/boutons/play_button.png", posX, playY) ;
-    button Regles = create_button(buttonFX, "./view/images/boutons/regles.png", posX, reglesY) ;
-
-    Rectangle Taille_Play = {posX, playY, 300, 100} ;
-    Rectangle Taille_Regles = {posX, reglesY, 300, 100} ;
-
-    Play.f.b.width = 300 ;
-    Play.f.b.height = 100 ;
-
-    Regles.f.b.width = 300 ;
-    Regles.f.b.height = 100 ;
+    ecran screen = homeMenu ;
 
     while(!WindowShouldClose()){
-        UpdateMusicStream(ost) ;
-        pause = PlayPauseMusic(ost, pause) ;
+
+        switch (screen)
+        {
+        case homeMenu:
+            UpdateMusicStream(HomeScreen.OST) ;
+            pause = PlayPauseMusic(HomeScreen.OST, pause) ;
+            break;
+        
+        case playOptions:
+            UpdateMusicStream(SelectScreen.OST) ;
+        
+        default:
+            break;
+        }
 
         Vector2 souris = GetMousePosition() ;
 
         BeginDrawing() ;
+        
+        switch (screen){
+        case homeMenu:
+            DessinerEcranAcceuil(&HomeScreen, souris) ;
+            break;
+        
+        case playOptions:
             ClearBackground(WHITE) ;
-            DrawTexture(acceuil,0,0,WHITE) ;
-            DrawText("Carcassonne", 90, 90, 72, BLACK) ;
-            DrawTexturePro(Play.tex,Play.f.rec,Taille_Play,(Vector2){0,0},0,WHITE) ;
-            DrawTexturePro(Regles.tex,Regles.f.rec,Taille_Regles,(Vector2){0,0},0,WHITE) ;
+            GererJoueurs(&SelectScreen,souris,frame_num) ;
+            
 
-            Check_Button_State(&Regles, souris) ;
-            Check_Button_State(&Play, souris) ;
+        default:
+            break;
+        }
 
-            DrawFPS(10, 10);
+            DrawFPS(10, 10) ;
         EndDrawing() ;
+
+        if (screen == homeMenu) screen = (ecran)CheckAcceuil(&HomeScreen) ;
+        frame_num = (frame_num+1)%60 ;
     }
 
-    UnloadMusicStream(ost) ;
+    //UnloadMusicStream(ost) ;
     Close() ;
 }

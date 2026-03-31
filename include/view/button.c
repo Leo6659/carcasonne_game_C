@@ -32,7 +32,6 @@ void Check_Button_State(button* bt, Vector2 mouse){
 
         if (bt->action) {
             PlaySound(bt->fx);
-            bt->action = false ;
         }
 
         // Calculate button frame rectangle to draw depending on button state
