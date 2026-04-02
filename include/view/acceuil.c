@@ -5,7 +5,6 @@
 #include "menu.h"
 
 ecran_acceuil CreerEcranAcceuil(int largeur, int hauteur){
-    Vector2 souris = GetMousePosition() ;
     //Background
         Image acc = LoadImage("./view/images/ecran_titre.png") ;
         Texture2D acceuil = LoadTextureFromImage(acc) ;

@@ -10,6 +10,7 @@
 #include "./view/menu.h"
 #include "./view/acceuil.h"
 #include "./view/ecran_selection.h"
+#include "./view/text.h"
 #include "raylib.h"
 
 typedef enum {homeMenu = 0, playOptions, game} ecran ;
@@ -27,42 +28,57 @@ int main(){
     ecran_acceuil HomeScreen = CreerEcranAcceuil(largeur, hauteur) ;
     ecran_select SelectScreen = CreerEcranSelect(largeur, hauteur) ;
 
+    char* joueurs[5];
+    for (int i = 0; i < 5; i++) {
+        joueurs[i] = malloc(18) ;
+        sprintf(joueurs[i], "joueur %d", i+1) ;
+    }
+
+    int error = 0 ;
+
     bool pause = false ;
 
     ecran screen = homeMenu ;
 
+    Vector2 souris ;
+
     while(!WindowShouldClose()){
+        souris = GetMousePosition() ;
+        int key = GetCharPressed() ; //Gère la saisie au clavier de tout le code
 
-        switch (screen)
-        {
-        case homeMenu:
-            UpdateMusicStream(HomeScreen.OST) ;
-            pause = PlayPauseMusic(HomeScreen.OST, pause) ;
-            break;
-        
-        case playOptions:
-            UpdateMusicStream(SelectScreen.OST) ;
-        
-        default:
-            break;
+        switch (screen) {
+            case homeMenu:
+                UpdateMusicStream(HomeScreen.OST) ;
+                pause = PlayPauseMusic(HomeScreen.OST, pause) ;
+                break;
+            
+            case playOptions:
+                UpdateMusicStream(SelectScreen.OST) ;
+                screen = Entrer_Joueurs(SelectScreen, joueurs, &error, key, souris) ;
+                break;
+            
+            default:
+                break;
         }
-
-        Vector2 souris = GetMousePosition() ;
 
         BeginDrawing() ;
         
         switch (screen){
-        case homeMenu:
-            DessinerEcranAcceuil(&HomeScreen, souris) ;
-            break;
-        
-        case playOptions:
-            ClearBackground(WHITE) ;
-            GererJoueurs(&SelectScreen,souris,frame_num) ;
+            case homeMenu:
+                DessinerEcranAcceuil(&HomeScreen, souris) ;
+                break;
             
+            case playOptions:
+                GererJoueurs(&SelectScreen,souris,frame_num,key) ;
 
-        default:
-            break;
+                EntrerJoueurs_Draw(&SelectScreen,joueurs, error, frame_num, souris) ;
+
+                break;
+            case game :
+                ClearBackground(BROWN) ;
+
+            default:
+                break;
         }
 
             DrawFPS(10, 10) ;
@@ -72,6 +88,7 @@ int main(){
         frame_num = (frame_num+1)%60 ;
     }
 
-    //UnloadMusicStream(ost) ;
+    UnloadMusicStream(HomeScreen.OST) ;
+    UnloadMusicStream(SelectScreen.OST) ;
     Close() ;
 }

@@ -1,7 +1,7 @@
 #include "text.h"
 
-void DrawBlinking_(Rectangle REC, char*name, int frame){
-    if (((frame/20)%2) == 0) DrawText("_", (int)REC.x + 8 + MeasureText(name, 40), (int)REC.y + 12, 40, MAROON);
+void DrawBlinking_(Rectangle REC, char*name, int frame, Color couleur){
+    if (((frame/20)%2) == 0) DrawText("_", (int)REC.x + 8 + MeasureText(name, 40), (int)REC.y + 12, 40, couleur);
 }
 
 bool IsAnyKeyPressed(){
