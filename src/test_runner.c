@@ -3,12 +3,14 @@
 #include <string.h>
 
 #include "game_structures.h"
-// Inclure ici les .h de vos modules (ex: tuile_operations.h)
+#include "tuile_operations.h"
+#include "tuile_validation.h"
 
 int tests_reussis = 0;
 int tests_totaux = 0;
 
 // Macro pour simuler le comportement d'une vraie librairie de tests
+// Parce que le préprocesseur C va littéralement "copier-coller" ce bloc de code à chaque fois que vous écrirez EXPECT_EQUAL dans votre fichier.
 #define EXPECT_EQUAL(expr, resultat_attendu, nom_test) \
     tests_totaux++; \
     if ((expr) == (resultat_attendu)) { \
@@ -17,12 +19,6 @@ int tests_totaux = 0;
     } else { \
         printf("[\033[1;31mFAIL\033[0m] %-40s (Attendu: %d, Obtenu: %d)\n", nom_test, resultat_attendu, expr); \
     }
-
-/*
-Pourquoi une Macro et pas une fonction ? 
-Parce que le préprocesseur C va littéralement "copier-coller" ce bloc de code à chaque fois que vous écrirez EXPECT_EQUAL dans votre fichier.
-*/
-
 
 // SOUS-SUITE DE TESTS : LES TUILES
 void executer_tests_tuiles() {
