@@ -26,6 +26,11 @@ typedef struct Tuile {
     TypeTerrain centre ;
 } Tuile;
 
+typedef struct Plateau {
+
+    Tuile* grille[TAILLE_GRILLE][TAILLE_GRILLE];
+}
+
 typedef struct Coordonnees {
     int x ;
     int y ;
@@ -38,11 +43,11 @@ typedef struct Meeple {
 } Meeple ;
 
 typedef struct Zone {
-    TypeTerrain type;   
-    int taille;         
-    int bords_ouverts;  
+    TypeTerrain type;
+    int taille;
+    int bords_ouverts;
     int blasons;
-    int meeples[5];     
+    int meeples[5];
 } Zone;
 
 #endif // GAME_STRUCTURES_H
