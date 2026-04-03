@@ -2,100 +2,62 @@
 #include <stdlib.h>
 #include <time.h>
 
+#include "game_structures.h"
 #include "tuile_parseur.h"
 #include "tuile_operations.h"
 #include "tuile_validation.h"
-#include "base.h"
-#include "acceuil.h"
-#include "ecran_selection.h"
-#include "text.h"
-#include "ecran_jeu.h"
-#include "manette.h"
+#include "./view/base.h"
+#include "./view/menu.h"
+#include "./view/acceuil.h"
+#include "./view/ecran_selection.h"
+#include "./view/text.h"
+#include "./view/ecran_jeu.h"
 #include "raylib.h"
-#include "sriraman.h"
 
 typedef enum {homeMenu = 0, playOptions, game} ecran ;
 
 int main(){
+    SetConfigFlags(FLAG_VSYNC_HINT) ; // Rend l'ost moins laggy
 
-    // Initialisation de la base de l'application
-        init_app("Carcassonne", 0,0, 60) ; // démarre en plein écran
-        srand(time(NULL)) ;
-        SetMouseCursor(MOUSE_CURSOR_ARROW) ;
-        int frame_num = 0 ;
+    init_app("Carcassonne", 0, 0, 60) ; // démarre en plein écran
+    SetMouseCursor(MOUSE_CURSOR_ARROW) ;
+    int frame_num ;
 
-        int hauteur = GetScreenHeight() ;
-        int largeur = GetScreenWidth() ;
+    int hauteur = GetScreenHeight() ;
+    int largeur = GetScreenWidth() ;
 
-        bool pause = false ;
+    ecran_acceuil HomeScreen = CreerEcranAcceuil(largeur, hauteur) ;
+    ecran_select SelectScreen = CreerEcranSelect(largeur, hauteur) ;
 
-        Vector2 souris = {0,0} ;
+    Image t_verso = LoadImage("Back.png") ;
+    Texture2D verso = LoadTextureFromImage(t_verso) ;
+    float t[5] = {0,0,0,0,0} ;
+    int etape_melange = 0 ;
 
-        ecran screen = homeMenu ;
+    char* joueurs[5];
+    for (int i = 0; i < 5; i++) {
+        joueurs[i] = malloc(18) ;
+        sprintf(joueurs[i], "joueur %d", i+1) ;
+    }
 
-    // Initialisation de l'écran d'acceuil
-        ecran_acceuil HomeScreen = CreerEcranAcceuil(largeur, hauteur) ;
-    
-    // Initialisation des Variables nécessaires pour la séléction des joueurs
-        ecran_select SelectScreen = CreerEcranSelect(largeur, hauteur) ;
-        int error = 0 ;
-        int tmp = 2 ;
+    int error = 0 ;
 
-    // Initialisation des Joueurs
-        char* joueurs[5];
-        for (int i = 0; i < 5; i++) {
-            joueurs[i] = malloc(18) ;
-            sprintf(joueurs[i], "joueur %d", i+1) ;
-        }
+    bool pause = false ;
 
-    // Initialisation de l'écran Secret
-        int konami = 0 ;
-        int selection = rand()%11 ;
-    
-    // Initialisation de l'écran de jeu
-        Camera2D camera = { 0 } ;
-        camera.offset = (Vector2){ largeur/2.0f, hauteur/2.0f } ; // Initialise la Camera au milieu
-        camera.target = (Vector2){ TAILLE_IMAGE_TUILE/2, TAILLE_IMAGE_TUILE/2 } ;
-        camera.rotation = 0.0f ;
-        camera.zoom = 2.0f ;
+    ecran screen = homeMenu ;
 
-        int tour = 1 ;
+    Vector2 souris ;
 
-        Vector2 souris_monde = (Vector2){0,0} ;
+    Tuile* pioche = (Tuile*)malloc(NB_TUILES_TOTAL*sizeof(Tuile)) ; // initialisation pioche
+    parser_charger_tuiles_csv("tuiles_base_simplifiees.csv",pioche) ;
 
-        Tuile* paquet = (Tuile*)malloc(NB_TUILES_TOTAL*sizeof(Tuile)) ; // initialisation pioche
-        parser_charger_tuiles_csv("data/tuiles_base_simplifiees.csv",paquet) ;
+    Tuile** Plateau = (Tuile**)malloc(TAILLE_GRILLE*sizeof(Tuile*)) ; // alloc plateau
+    for (int i = 0; i<TAILLE_GRILLE; i++)
+        Plateau[i] = (Tuile*)malloc(TAILLE_GRILLE*sizeof(Tuile)) ;
 
-        Texture2D* texture_pack = InitImagesTuiles() ;
-
-        Plateau* board = init_plateau() ;
-
-        board->grille[TAILLE_GRILLE / 2][TAILLE_GRILLE / 2] = piocher_tuile(paquet, 0) ; // Set la tuile de départ qui est en 1er dans le .csv
-        Tuile* tuile_actuelle = NULL ;
-        tuile_melanger_tableau(paquet) ;
-
-        //Création des Variables nécessaires pour l'animation de mélange des tuiles
-            Image t_verso = LoadImage("data/images/tuiles/Back.png") ;
-            Texture2D verso = LoadTextureFromImage(t_verso) ;
-            float t[4] = {0,0,0,0} ;
-            int etape_melange = 0 ;
-            int step = 0 ; // step reset l'animation de mélange
-            bool first_time = true ;
-
-        // Initialisation des phases d'un tour :
-            int phase = 1 ; // Phase 1 : Pioche, Phase 2 : Poser Tuile
-        // Création des variables nécessaires pour rendre la Phase 2 du tour jouable :
-            int wait = 0 ;
-    // Manette
-        manette controller = InitGamepad() ;
-        int mode = CLAVIER ;
 
     while(!WindowShouldClose()){
-        mode = SwitchClavierManette(mode) ;
-        AdaptCursor(mode) ;
-
-        if (mode == CLAVIER)
-            souris = GetMousePosition() ;
+        souris = GetMousePosition() ;
         int key = GetCharPressed() ; //Gère la saisie au clavier de tout le code
 
 //Controller
@@ -104,37 +66,16 @@ int main(){
                 UpdateMusicStream(HomeScreen.OST) ;
                 pause = PlayPauseMusic(HomeScreen.OST, pause) ;
                 screen = (ecran)CheckAcceuil(&HomeScreen) ;
-                if (mode == MANETTE)
-                    CheckAcceuilManette(&souris, largeur, hauteur) ;
-
                 break;
             
             case playOptions:
-                if (mode == MANETTE)
-                    tmp = GererJoueursManette(&SelectScreen,tmp) ;
                 UpdateMusicStream(SelectScreen.OST) ;
                 pause = PlayPauseMusic(SelectScreen.OST, pause) ;
-                if (mode == CLAVIER)
-                    screen = (ecran)EntrerJoueurs(&SelectScreen, joueurs, &error, key, souris) ;
-                else screen = (ecran)EntrerJoueursManette(&SelectScreen, konami) ;
+                screen = (ecran)Entrer_Joueurs(&SelectScreen, joueurs, &error, key, souris) ;
                 break;
             
             case game:
-                if (phase == 1){
-                    if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON)|| IsGamepadButtonPressed(0,CROIX)){
-                        phase = 2 ;
-                        if (phase == 1)
-                            step = 0 ;
-                    }
-                    else if (step == 2 && first_time == true){
-                        tuile_actuelle = piocher_tuile(paquet, tour) ;
-                        first_time = false ;
-                    }
-                }
-                else if (phase == 2){
-                    CameraControls(&camera,key,hauteur,largeur) ;
-                }
-                
+
             default:
                 break;
         }
@@ -150,73 +91,34 @@ int main(){
             case playOptions:
                 GererJoueurs(&SelectScreen,souris,frame_num,key) ;
                 EntrerJoueurs_Draw(&SelectScreen,joueurs, error, frame_num, souris) ;
-                
-                if (KonamiCode(&konami))
-                    EcranSecret(selection) ;
-                break ;
+                break;
 
             case game :
                 ClearBackground(BROWN) ;
-                // phase 1 (pioche)
-                if (phase == 1){
-                    step = DrawPhase1(step,&etape_melange,t,largeur,hauteur,&first_time,tuile_actuelle,texture_pack,verso) ;
+                bool etape_finie = false ;
+                if (etape_melange == 1){
+                    etape_finie = Slide(verso,largeur/2,largeur/2,hauteur/2+50,hauteur/2,t+1,0.3) ;
+                    if (etape_finie)
+                        etape_melange ++ ;
                 }
-                if (phase == 2){
-                    if (mode == MANETTE)
-                        UpdateManette(&controller) ;
-                    // Lance la caméra
-                    BeginMode2D(camera) ;
-                    if (tour < NB_TUILES_TOTAL){
-                        if (mode == MANETTE)
-                            CameraControlsManette(&camera,controller,hauteur,largeur) ;
-
-                        if (mode == CLAVIER) souris_monde = GetScreenToWorld2D(souris, camera) ;
-                        if (mode == MANETTE){
-                            if (IsGamepadButtonPressed(0,HAUT))
-                                souris_monde = BoardToScreen(ScreenToBoard(souris_monde).x, ScreenToBoard(souris_monde).y-1) ;
-                            if (IsGamepadButtonPressed(0,BAS))
-                                souris_monde = BoardToScreen(ScreenToBoard(souris_monde).x, ScreenToBoard(souris_monde).y+1) ;
-                            if (IsGamepadButtonPressed(0,GAUCHE))
-                                souris_monde = BoardToScreen(ScreenToBoard(souris_monde).x-1, ScreenToBoard(souris_monde).y) ;
-                            if (IsGamepadButtonPressed(0,DROITE))
-                                souris_monde = BoardToScreen(ScreenToBoard(souris_monde).x+1, ScreenToBoard(souris_monde).y) ;
-                        }
-
-                        wait++ ;
-
-                        AfficherTuilesPosees(board, texture_pack) ;
-
-                        if ((mode == CLAVIER && (key == 'r' || key == 'R')) || 
-                            (mode == MANETTE && IsGamepadButtonPressed(0,TOUCHE_L3)))
-                            tuile_pivoter_horaire(tuile_actuelle) ;
-
-                        Vector2 case_board = ScreenToBoard(souris_monde) ; // Renvoie l'endroit pointé par la souris vers une case de tableau
-                        Vector2 pos = BoardToScreen(case_board.x, case_board.y) ;
-
-                        // Affiche la tuile là où elle serait dans le tableau
-                            // Transparent si c'est possible
-                            if (validation_placement_autorise(board->grille,tuile_actuelle,case_board.x,case_board.y))
-                                AfficherTuileTournee(texture_pack[tuile_actuelle->id-1],pos,tuile_actuelle->rota,TRANSPARENT) ;
-                            // Transparent-Rouge sinon
-                            else
-                                AfficherTuileTournee(texture_pack[tuile_actuelle->id-1],pos,tuile_actuelle->rota,RED_TRANSPARENT) ;
-                        
-
-                        if((IsMouseButtonPressed(MOUSE_LEFT_BUTTON)
-                        || IsGamepadButtonPressed(0,CROIX) || IsGamepadButtonPressed(0,ROND)) &&
-                        validation_placement_autorise(board->grille, tuile_actuelle, case_board.x, case_board.y) && wait >= 5){
-                            PoserTuile(tuile_actuelle,board,souris_monde) ;
-                            wait = 0 ;
-                            step = 1 ;
-                            phase = 1 ;
-                            tour++ ;
-                        }
-                    }
-                    EndMode2D() ;
+                else if (etape_melange == 2){
+                    etape_finie = Slide(verso,largeur/2,largeur/2,hauteur/2,hauteur/2+50,t+2,0.3) ;
+                    if (etape_finie)
+                        etape_melange ++ ;
                 }
-                
-
-            break ;
+                DrawTexture(verso,largeur/2,hauteur/2,WHITE) ;
+                DrawTexture(verso,largeur/2,hauteur/2-15,WHITE) ;
+                if (etape_melange == 0){
+                    etape_finie = Slide(verso,largeur/2,largeur/2,hauteur/2,hauteur/2+50,t,0.3) ;
+                    if (etape_finie)
+                        etape_melange ++ ;
+                }
+                else if (etape_melange == 3){
+                    etape_finie = Slide(verso,largeur/2,largeur/2,hauteur/2+50,hauteur/2,t+3,0.3) ;
+                    if (etape_finie)
+                        etape_melange ++ ;
+                }
+                if (GetKeyPressed()){etape_melange = 0; t[0] = t[1] = t[2] = t[3] = 0 ;}
 
             default:
                 break;
@@ -230,6 +132,5 @@ int main(){
 
     UnloadMusicStream(HomeScreen.OST) ;
     UnloadMusicStream(SelectScreen.OST) ;
-    CloseImagesTuiles(texture_pack,24) ;
     Close() ;
 }
