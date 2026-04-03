@@ -1,0 +1,124 @@
+#include "ecran_selection.h"
+#include "text.h"
+#include <string.h>
+
+ecran_select CreerEcranSelect(int largeur, int hauteur){
+    //Background
+        Image bg = LoadImage("./view/images/ecran_selection.png") ; // met l'image d'arrière plan
+        Texture2D arriere_plan = LoadTextureFromImage(bg) ;
+    //OST
+        Music ost = LoadMusicStream("./view/ost/carca.ogg") ;//temporaire
+    //Sfx de taper au clavier
+        //Pas pour l'instant
+    //Sfx Confirm
+        //Pas pour l'instant
+
+    int nb_joueurs = 0 ;
+
+    ecran_select thisScreen ;
+    thisScreen.background = arriere_plan ;
+    thisScreen.OST = ost ;
+    thisScreen.nb_pl = nb_joueurs ;
+    //Place les Zones de Texte pour les dessiner plus tard
+        thisScreen.textAreas[0] = (Rectangle){largeur/25,hauteur/50,largeur/4, hauteur/20} ;
+        thisScreen.textAreas[1] = (Rectangle){largeur/25,hauteur/25 + 2*hauteur/10,largeur/4, hauteur/20} ;
+        thisScreen.textAreas[2] = (Rectangle){largeur/25,hauteur/25 + 4*hauteur/10,largeur/4, hauteur/20} ;
+        thisScreen.textAreas[3] = (Rectangle){largeur/25,hauteur/25 + 6*hauteur/10,largeur/4, hauteur/20} ;
+        thisScreen.textAreas[4] = (Rectangle){largeur/25,hauteur/25 + 8*hauteur/10,largeur/4, hauteur/20} ;
+        
+    return thisScreen ;
+}
+
+void GererJoueurs(ecran_select* screen, Vector2 souris, int frame, int caractere_presse){
+    int h = GetScreenHeight() ;
+    int w = GetScreenWidth() ;
+    static int sur_texte ; //static permet de ne pas être reset à chaque appel
+
+    ClearBackground(WHITE) ;
+    DrawTexture(screen->background,0,0,WHITE) ;
+
+    if (screen->nb_pl < 1){
+        DrawText("Saisissez le Nombre de Joueurs",w/2-500, h/2-320,60,BLACK) ;
+        DrawRectangle(w/2 - 156, h/2 - 46, 312, 92, RED) ;
+        DrawRectangle(w/2 - 150, h/2 - 40, 300, 80, GRAY) ;
+        
+        if (CheckCollisionPointRec(souris, (Rectangle){w/2 - 150, h/2 - 40, 300, 80})){
+            SetMouseCursor(MOUSE_CURSOR_IBEAM) ;
+            if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
+                sur_texte = 1 ;
+            if (sur_texte){
+                DrawBlinking_((Rectangle){w/2 - 150, h/2 - 30, 300, 80}, "8", frame,RED) ;
+                if (caractere_presse) // GetCharPressed() retourne 0 si aucun caractère n'est tapé
+                screen->pl_selected[0] = (char)caractere_presse ;
+                screen->pl_selected[1] = '\0' ;
+            }
+
+            //avec manette : haut pour augmenter, bas pour baisser
+            // o ou x pour selectionner
+        }
+
+        else {
+            SetMouseCursor(MOUSE_CURSOR_DEFAULT) ;
+            if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
+                sur_texte = 0 ;
+        }
+
+        if (screen->pl_selected[0] > '1' && screen->pl_selected[0] < '6')
+            DrawText(screen->pl_selected, w/2 - 120, h/2 - 20,30,RED) ;
+        else
+            DrawText("Veuillez saisir un nombre entre 2 et 5.",w/2 - 156, h/2+50,18,RED) ;
+        DrawText("joueurs",w/2-80,h/2-20,30,RED) ;
+
+        //Une fois le nombre de joueurs séléctionnés
+            if (IsKeyPressed(KEY_ENTER)&&screen->pl_selected[0] > '1' && screen->pl_selected[0] < '6')
+                screen->nb_pl = screen->pl_selected[0] - '0' ;
+    }
+
+    else if (screen->nb_pl <= 5){
+        for (int i = 0; i<screen->nb_pl; i++){
+            DrawRectangleRec(screen->textAreas[i],GRAY) ;
+            if (CheckCollisionPointRec(souris,screen->textAreas[i])){
+                SetMouseCursor(MOUSE_CURSOR_IBEAM) ;
+            }
+        }
+    }
+}
+
+int Entrer_Joueurs(ecran_select thisScreen, char** joueurs, int* erreur, char key, Vector2 souris){
+    for (int i = 0; i<thisScreen.nb_pl; i++){
+        if(CheckCollisionPointRec(souris,thisScreen.textAreas[i])){
+            size_t len = strlen(joueurs[i]) ;
+            if (IsKeyPressed(KEY_BACKSPACE)){ // gestion de l'effacement
+                if (len > 0){
+                    joueurs[i][len - 1] = '\0' ;
+                    *erreur = 0 ;
+                }
+                else *erreur = 1 ;
+            }
+
+            else if (key >= 32 && key <= 125) {
+                if (len < 17){
+                    joueurs[i][len] = (char)key ;
+                    joueurs[i][len + 1] = '\0' ;
+                    *erreur = 0 ;
+                }
+                else *erreur = 1 ;
+            }
+        }
+        
+        if (IsKeyPressed(KEY_ENTER)){
+                return 2 ; // Va à l'écran de jeu
+        }
+    }
+    return 1 ; // Retoune l'écran actuel
+}
+
+void EntrerJoueurs_Draw(ecran_select* SelectScreen,char** joueurs, int error, int frame_num, Vector2 souris){
+    for (int i = 0; i<SelectScreen->nb_pl; i++){
+        DrawText(joueurs[i], SelectScreen->textAreas[i].x+8, SelectScreen->textAreas[i].y+12,40,WHITE) ;
+        if(CheckCollisionPointRec(souris,SelectScreen->textAreas[i])){
+            if (strlen(joueurs[i])<17) DrawBlinking_(SelectScreen->textAreas[i],joueurs[i],frame_num,WHITE) ;
+            if (error == 1) DrawText("saisissez un pseudo entre 1 et 17 caractères", SelectScreen->textAreas[i].x,SelectScreen->textAreas[i].y + 70,20,RED) ;
+        }
+    }
+}
