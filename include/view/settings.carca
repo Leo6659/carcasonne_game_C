@@ -1,7 +1,0 @@
---Ecran Titre
-    ecran_titre_ost = ./ost/ecran_titre.wav
-    ecran_titre = ./images/ecran_titre.png
-
---On Game
-    on_game_ost = ./ost/carca.ogg
-    on_game_bg = ./images/bg.jpg
