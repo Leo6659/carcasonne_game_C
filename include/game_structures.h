@@ -26,11 +26,6 @@ typedef struct Tuile {
     TypeTerrain centre ;
 } Tuile;
 
-typedef struct Plateau {
-
-    Tuile* grille[TAILLE_GRILLE][TAILLE_GRILLE];
-}
-
 typedef struct Coordonnees {
     int x ;
     int y ;
