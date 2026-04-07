@@ -6,22 +6,22 @@
 
 ecran_acceuil CreerEcranAcceuil(int largeur, int hauteur){
     //Background
-        Image acc = LoadImage("./view/images/ecran_titre.png") ;
+        Image acc = LoadImage("data/images/ecran_titre.png") ;
         Texture2D acceuil = LoadTextureFromImage(acc) ;
     UnloadImage(acc) ;
     // OST
-        Music ost = LoadMusicStream("./view/ost/carca.ogg") ;
+        Music ost = LoadMusicStream("data/ost/carca.ogg") ;
         PlayMusicStream(ost) ;
 
-    char* buttonFX = "./view/sfx/button.wav" ;
+    char* buttonFX = "data/sfx/button.wav" ;
 
     int posX = largeur - 350 ;
 
     int playY = Placer(hauteur, 10) ;
     int reglesY = Placer(hauteur, 25) ;
 
-    button Play = create_button(buttonFX, "./view/images/boutons/play_button.png", posX, playY) ;
-    button Regles = create_button(buttonFX, "./view/images/boutons/regles.png", posX, reglesY) ;
+    button Play = create_button(buttonFX, "data/images/boutons/play_button.png", posX, playY) ;
+    button Regles = create_button(buttonFX, "data/images/boutons/regles.png", posX, reglesY) ;
 
     Rectangle Taille_Play = {posX, playY, 300, 100} ;
     Rectangle Taille_Regles = {posX, reglesY, 300, 100} ;

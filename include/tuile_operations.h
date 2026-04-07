@@ -7,6 +7,6 @@
 void tuile_melanger_tableau(Tuile* tableau_tuiles);
 
 // Fait pivoter une tuile de 90 degrés dans le sens des aiguilles d'une montre
-void tuile_pivoter(Tuile* tuile);
+void tuile_pivoter_horaire(Tuile* tuile);
 
 #endif // TUILE_OPERATIONS_H
