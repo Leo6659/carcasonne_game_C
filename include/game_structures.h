@@ -42,10 +42,10 @@ typedef struct Plateau {
 }Plateau ;
 
 typedef struct Meeple {
-    Tuile* localisation;
-    char position_interne; // 'H', 'B', 'G', 'D', 'C'
-    int id_joueur;
-} Meeple;
+    Tuile* localisation ; 
+    char position_interne ; // 'H', 'B', 'G', 'D', 'C'
+    int id_joueur ;
+} Meeple ;
 
 typedef struct Zone {
     TypeTerrain type;
