@@ -34,7 +34,7 @@ typedef struct Coordonnees {
 typedef struct Plateau {
 
     Tuile* grille[TAILLE_GRILLE][TAILLE_GRILLE];
-}
+}Plateau ;
 
 typedef struct Meeple {
     Tuile* localisation ; 
