@@ -1,12 +1,11 @@
 #include <stdlib.h>
-#include <stdlib.h>
+#include "raylib.h"
 #include "game_structures.h"
 
-Plateau*  init_plateau()
-{
+Plateau*  init_plateau(){
     Plateau *plateau_jeu = (Plateau*)malloc(sizeof(Plateau));
-    if(plateau_jeu == NULL)return NULL ; //on sait jamais si ya plus d espace sur l'ordi meme si voila quoi
-    plateau_jeu -> grille = (Tuile***)malloc(TAILLE_GRILLE*sizeof(Tuile**))
+    if(plateau_jeu == NULL) return NULL ; //on sait jamais si ya plus d espace sur l'ordi meme si voila quoi
+    plateau_jeu -> grille = (Tuile***)malloc(TAILLE_GRILLE*sizeof(Tuile**)) ;
     for(int i = 0 ; i < TAILLE_GRILLE ; i++)
     {
         plateau_jeu -> grille[i] = (Tuile**)malloc(TAILLE_GRILLE*sizeof(Tuile*));

@@ -10,46 +10,75 @@ ifeq ($(OS),)
     OS := windows
 endif
 
+# Compilateur
 CC = gcc
-CFLAGS = -Wall -Wextra -g -I./view -I./Raylib/$(OS)/include
+
+# Dossiers
+SRC_DIR = src
+OBJ_DIR = obj
+BIN_DIR = bin
+INC_DIR = include
+RAYLIB_DIR = lib/Raylib/$(OS)
+
+# Flags
+CFLAGS = -Wall -Wextra -g -I$(INC_DIR) -I$(RAYLIB_DIR)/include
 
 ifeq ($(OS),linux)
-    LDFLAGS = ./Raylib/linux/lib/libraylib.a -lGL -lm -lpthread -ldl -lrt -lX11
+    LDFLAGS = $(RAYLIB_DIR)/lib/libraylib.a -lGL -lm -lpthread -ldl -lrt -lX11
+    TARGET = $(BIN_DIR)/carcassonne
+    TEST_TARGET = $(BIN_DIR)/test_runner
 endif
 ifeq ($(OS),macOS)
-    LDFLAGS = ./Raylib/macOS/lib/libraylib.a -framework OpenGL -framework Cocoa -framework IOKit -framework CoreAudio -framework CoreVideo -lm
+    LDFLAGS = $(RAYLIB_DIR)/lib/libraylib.a -framework OpenGL -framework Cocoa -framework IOKit -framework CoreAudio -framework CoreVideo -lm
+    TARGET = $(BIN_DIR)/carcassonne
+    TEST_TARGET = $(BIN_DIR)/test_runner
 endif
 ifeq ($(OS),windows)
-    LDFLAGS = ./Raylib/windows/lib/libraylib.a -lgdi32 -lopengl32 -lwinmm -ldxguid -lole32 -luuid -lcomctl32
+    LDFLAGS = $(RAYLIB_DIR)/lib/libraylib.a -lgdi32 -lopengl32 -lwinmm -ldxguid -lole32 -luuid -lcomctl32
+    TARGET = $(BIN_DIR)/carcassonne.exe
+    TEST_TARGET = $(BIN_DIR)/test_runner.exe
 endif
 
-OBJ_DIR = obj
+# Toutes les sources
+ALL_SOURCES = $(wildcard $(SRC_DIR)/*.c)
 
+<<<<<<< HEAD
 # Liste des sources
 SOURCES = main.c tuile_parseur.c tuile_operations.c tuile_validation.c \
           view/base.c view/button.c view/menu.c view/acceuil.c view/ecran_selection.c \
           view/text.c view/ecran_jeu.c
+=======
+# Mode normal : on enlève test_runner.c
+SOURCES = $(filter-out $(SRC_DIR)/test_runner.c,$(ALL_SOURCES))
+>>>>>>> c2e394c (Placeholder du Makefile + projet fonctionnel)
 
-# Objets dans obj/ en conservant la hiérarchie
-ifeq ($(OS),windows)
-    OBJS = $(patsubst %.c,$(OBJ_DIR)/%.o,$(notdir $(SOURCES)))
-else
-    OBJS = $(patsubst %.c,$(OBJ_DIR)/%.o,$(SOURCES))
-endif
+# Objets
+OBJS = $(patsubst $(SRC_DIR)/%.c,$(OBJ_DIR)/%.o,$(SOURCES))
 
-TARGET = carcassonne
-
+# ===== BUILD NORMAL =====
 all: $(TARGET)
 
-# Lien final
 $(TARGET): $(OBJS)
+	@mkdir -p $(BIN_DIR)
 	$(CC) $(CFLAGS) -o $@ $(OBJS) $(LDFLAGS)
 
-# Compilation des .o en créant les dossiers parent si nécessaire
-$(OBJ_DIR)/%.o: %.c
-	@mkdir -p $(dir $@)
+# ===== MODE TEST =====
+TEST_SOURCES = $(filter-out $(SRC_DIR)/main.c,$(ALL_SOURCES))
+TEST_OBJS = $(patsubst $(SRC_DIR)/%.c,$(OBJ_DIR)/%.o,$(TEST_SOURCES))
+
+test: $(TEST_TARGET)
+
+$(TEST_TARGET): $(TEST_OBJS)
+	@mkdir -p $(BIN_DIR)
+	$(CC) $(CFLAGS) -o $@ $(TEST_OBJS) $(LDFLAGS)
+
+# Compilation
+$(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
+	@mkdir -p $(OBJ_DIR)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 # Nettoyage
 clean:
-	rm -rf $(OBJ_DIR) $(TARGET)
+	rm -rf $(OBJ_DIR) $(TARGET) $(TEST_TARGET)
+
+re: clean all
