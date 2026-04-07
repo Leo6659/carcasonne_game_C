@@ -28,7 +28,7 @@ OBJ_DIR = obj
 # Liste des sources
 SOURCES = main.c tuile_parseur.c tuile_operations.c tuile_validation.c \
           view/base.c view/button.c view/menu.c view/acceuil.c view/ecran_selection.c \
-          view/text.c
+          view/text.c view/ecran_jeu.c
 
 # Objets dans obj/ en conservant la hiérarchie
 ifeq ($(OS),windows)
