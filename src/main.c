@@ -6,21 +6,12 @@
 #include "tuile_parseur.h"
 #include "tuile_operations.h"
 #include "tuile_validation.h"
-<<<<<<< HEAD
-#include "./view/base.h"
-#include "./view/menu.h"
-#include "./view/acceuil.h"
-#include "./view/ecran_selection.h"
-#include "./view/text.h"
-#include "./view/ecran_jeu.h"
-=======
 #include "base.h"
 #include "menu.h"
 #include "acceuil.h"
 #include "ecran_selection.h"
 #include "text.h"
 #include "ecran_jeu.h"
->>>>>>> c2e394c (Placeholder du Makefile + projet fonctionnel)
 #include "raylib.h"
 
 typedef enum {homeMenu = 0, playOptions, game} ecran ;
@@ -38,11 +29,7 @@ int main(){
     ecran_acceuil HomeScreen = CreerEcranAcceuil(largeur, hauteur) ;
     ecran_select SelectScreen = CreerEcranSelect(largeur, hauteur) ;
 
-<<<<<<< HEAD
-    Image t_verso = LoadImage("Back.png") ;
-=======
     Image t_verso = LoadImage("data/images/tuiles/Back.png") ;
->>>>>>> c2e394c (Placeholder du Makefile + projet fonctionnel)
     Texture2D verso = LoadTextureFromImage(t_verso) ;
     float t[5] = {0,0,0,0,0} ;
     int etape_melange = 0 ;
@@ -62,11 +49,7 @@ int main(){
     Vector2 souris ;
 
     Tuile* pioche = (Tuile*)malloc(NB_TUILES_TOTAL*sizeof(Tuile)) ; // initialisation pioche
-<<<<<<< HEAD
-    parser_charger_tuiles_csv("tuiles_base_simplifiees.csv",pioche) ;
-=======
     parser_charger_tuiles_csv("data/tuiles_base_simplifiees.csv",pioche) ;
->>>>>>> c2e394c (Placeholder du Makefile + projet fonctionnel)
 
     Tuile** Plateau = (Tuile**)malloc(TAILLE_GRILLE*sizeof(Tuile*)) ; // alloc plateau
     for (int i = 0; i<TAILLE_GRILLE; i++)
@@ -135,13 +118,9 @@ int main(){
                     if (etape_finie)
                         etape_melange ++ ;
                 }
-<<<<<<< HEAD
-                if (GetKeyPressed()){etape_melange = 0; t[0] = t[1] = t[2] = t[3] = 0 ;}
-=======
                 if (GetKeyPressed()){
                     etape_melange = 0; t[0] = t[1] = t[2] = t[3] = 0 ;
                 }
->>>>>>> c2e394c (Placeholder du Makefile + projet fonctionnel)
 
             default:
                 break;
