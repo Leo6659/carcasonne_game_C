@@ -18,24 +18,24 @@ typedef enum {
 
 // Structure d'une tuile utilisant l'enum
 typedef struct Tuile {
-    int id;
-    TypeTerrain haut;
-    TypeTerrain bas;
-    TypeTerrain gauche;
-    TypeTerrain droite;
-    TypeTerrain centre;
+    int id ;
+    TypeTerrain haut ;
+    TypeTerrain bas ;
+    TypeTerrain gauche ;
+    TypeTerrain droite ;
+    TypeTerrain centre ;
 } Tuile;
 
 typedef struct Coordonnees {
-    int x;
-    int y;
+    int x ;
+    int y ;
 } Coordonnees;
 
 typedef struct Meeple {
-    Tuile* localisation; 
-    char position_interne; // 'H', 'B', 'G', 'D', 'C'
-    int id_joueur;
-} Meeple;
+    Tuile* localisation ; 
+    char position_interne ; // 'H', 'B', 'G', 'D', 'C'
+    int id_joueur ;
+} Meeple ;
 
 typedef struct Zone {
     TypeTerrain type;   

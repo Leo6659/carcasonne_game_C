@@ -4,7 +4,7 @@
 #include "game_structures.h"
 
 // Règle spécifique : vérifie si deux terrains peuvent se toucher (gère l'exception Ville/Blason)
-int terrain_sont_compatibles(TypeTerrain t1, TypeTerrain t2);
+int terrains_sont_compatibles(TypeTerrain t1, TypeTerrain t2);
 
 // Vérifie si la position (x, y) est complètement isolée (4 cases adjacentes vides)
 int validation_tuile_est_isolee(Tuile* grille[TAILLE_GRILLE][TAILLE_GRILLE], int x, int y);

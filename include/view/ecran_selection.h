@@ -15,7 +15,7 @@ typedef struct ecran_select{
 
 ecran_select CreerEcranSelect(int largeur, int hauteur) ;
 void GererJoueurs(ecran_select* screen, Vector2 souris, int frame,int caractere_presse) ;
-int Entrer_Joueurs(ecran_select thisScreen, char** joueurs, int* erreur, char key, Vector2 souris) ;
+int Entrer_Joueurs(ecran_select* thisScreen, char** joueurs, int* erreur, char key, Vector2 souris) ;
 void EntrerJoueurs_Draw(ecran_select* SelectScreen,char** joueurs, int error, int frame_num, Vector2 souris) ;
 
 #endif
