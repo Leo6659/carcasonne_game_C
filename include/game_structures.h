@@ -55,4 +55,8 @@ typedef struct Zone {
     int meeples[5];
 } Zone;
 
+typedef struct Plateau {
+    Tuile*** grille ;
+} Plateau ;
+
 #endif // GAME_STRUCTURES_H

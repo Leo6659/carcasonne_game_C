@@ -3,12 +3,24 @@
 #include <string.h>
 #include "manette.h"
 
+#include "ecran_selection.h"
+#include "text.h"
+#include <string.h>
+
 ecran_select CreerEcranSelect(int largeur, int hauteur){
     //Background
         Image bg = LoadImage("data/images/ecran_selection.png") ; // met l'image d'arrière plan
         Texture2D arriere_plan = LoadTextureFromImage(bg) ;
     //OST
+<<<<<<< HEAD
         Music ost = LoadMusicStream("data/ost/carca.ogg") ;//temporaire
+=======
+<<<<<<< HEAD
+        Music ost = LoadMusicStream("./view/ost/carca.ogg") ;//temporaire
+=======
+        Music ost = LoadMusicStream("data/ost/carca.ogg") ;//temporaire
+>>>>>>> c2e394c (Placeholder du Makefile + projet fonctionnel)
+>>>>>>> c9da03c (Placeholder du Makefile + projet fonctionnel)
         PlayMusicStream(ost) ;
     //Sfx de taper au clavier
         //Pas pour l'instant

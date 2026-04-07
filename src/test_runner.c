@@ -27,7 +27,7 @@ void executer_tests_tuiles() {
     // Test 1 : Pivot
     Tuile t;
     t.haut = TERRAIN_VILLE; t.bas = TERRAIN_PRE; t.gauche = TERRAIN_ROUTE; t.droite = TERRAIN_ROUTE;
-    tuile_pivoter_horaire(&t);
+    tuile_pivoter_horaire(&t) ;
     
     EXPECT_EQUAL(t.haut, TERRAIN_ROUTE, "Pivot : Le haut doit devenir la gauche");
     EXPECT_EQUAL(t.droite, TERRAIN_VILLE, "Pivot : La droite doit devenir le haut");
