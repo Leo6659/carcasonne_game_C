@@ -13,6 +13,7 @@ ecran_select CreerEcranSelect(int largeur, int hauteur){
         Texture2D arriere_plan = LoadTextureFromImage(bg) ;
     //OST
 <<<<<<< HEAD
+<<<<<<< HEAD
         Music ost = LoadMusicStream("data/ost/carca.ogg") ;//temporaire
 =======
 <<<<<<< HEAD
@@ -21,6 +22,9 @@ ecran_select CreerEcranSelect(int largeur, int hauteur){
         Music ost = LoadMusicStream("data/ost/carca.ogg") ;//temporaire
 >>>>>>> c2e394c (Placeholder du Makefile + projet fonctionnel)
 >>>>>>> c9da03c (Placeholder du Makefile + projet fonctionnel)
+=======
+        Music ost = LoadMusicStream("data/ost/carca.ogg") ;//temporaire
+>>>>>>> 9ffc833 (correction de bugs)
         PlayMusicStream(ost) ;
     //Sfx de taper au clavier
         //Pas pour l'instant
