@@ -42,15 +42,8 @@ endif
 # Toutes les sources
 ALL_SOURCES = $(wildcard $(SRC_DIR)/*.c)
 
-<<<<<<< HEAD
-# Liste des sources
-SOURCES = main.c tuile_parseur.c tuile_operations.c tuile_validation.c \
-          view/base.c view/button.c view/menu.c view/acceuil.c view/ecran_selection.c \
-          view/text.c view/ecran_jeu.c
-=======
 # Mode normal : on enlève test_runner.c
 SOURCES = $(filter-out $(SRC_DIR)/test_runner.c,$(ALL_SOURCES))
->>>>>>> c2e394c (Placeholder du Makefile + projet fonctionnel)
 
 # Objets
 OBJS = $(patsubst $(SRC_DIR)/%.c,$(OBJ_DIR)/%.o,$(SOURCES))
