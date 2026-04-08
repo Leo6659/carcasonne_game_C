@@ -1,7 +1,7 @@
-// tuile_parser.c
 #include <stdio.h>
 #include <string.h>
 #include "game_structures.h"
+#include "tuile_parseur.h"
 
 void attribuer_id(Tuile* tuile, int i){
     if (i<4)
