@@ -35,10 +35,10 @@ void executer_tests_tuiles() {
     EXPECT_EQUAL(t.gauche, TERRAIN_PRE, "Pivot : La gauche doit devenir le bas");
 
     // Test 2 : Compatibilité des terrains (La règle Blason/Ville)
-    EXPECT_EQUAL(terrain_sont_compatibles(TERRAIN_PRE, TERRAIN_PRE), 1, "Compatibilite : Pre et Pre = OK");
-    EXPECT_EQUAL(terrain_sont_compatibles(TERRAIN_ROUTE, TERRAIN_PRE), 0, "Compatibilite : Route et Pre = FAIL");
-    EXPECT_EQUAL(terrain_sont_compatibles(TERRAIN_VILLE, TERRAIN_BLASON), 1, "Compatibilite : Ville et Blason = OK");
-    EXPECT_EQUAL(terrain_sont_compatibles(TERRAIN_BLASON, TERRAIN_VILLE), 1, "Compatibilite : Blason et Ville = OK");
+    EXPECT_EQUAL(terrains_sont_compatibles(TERRAIN_PRE, TERRAIN_PRE), 1, "Compatibilite : Pre et Pre = OK");
+    EXPECT_EQUAL(terrains_sont_compatibles(TERRAIN_ROUTE, TERRAIN_PRE), 0, "Compatibilite : Route et Pre = FAIL");
+    EXPECT_EQUAL(terrains_sont_compatibles(TERRAIN_VILLE, TERRAIN_BLASON), 1, "Compatibilite : Ville et Blason = OK");
+    EXPECT_EQUAL(terrains_sont_compatibles(TERRAIN_BLASON, TERRAIN_VILLE), 1, "Compatibilite : Blason et Ville = OK");
 }
 
 int main() {
