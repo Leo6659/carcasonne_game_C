@@ -6,7 +6,7 @@
 #include "text.h"
 #include <string.h>
 
-ecran_select CreerEcranSelect(int largeur, int hauteur){
+ecran_select CreerEcranSelect(int largeur_ecran, int hauteur_ecran){
     //Background
         Image bg = LoadImage("data/images/ecran_selection.png") ; // met l'image d'arrière plan
         Texture2D arriere_plan = LoadTextureFromImage(bg) ;
@@ -25,11 +25,11 @@ ecran_select CreerEcranSelect(int largeur, int hauteur){
     thisScreen.OST = ost ;
     thisScreen.nb_pl = nb_joueurs ;
     //Place les Zones de Texte pour les dessiner plus tard
-        thisScreen.textAreas[0] = (Rectangle){largeur/25,hauteur/50,largeur/4, hauteur/20} ;
-        thisScreen.textAreas[1] = (Rectangle){largeur/25,hauteur/25 + 2*hauteur/10,largeur/4, hauteur/20} ;
-        thisScreen.textAreas[2] = (Rectangle){largeur/25,hauteur/25 + 4*hauteur/10,largeur/4, hauteur/20} ;
-        thisScreen.textAreas[3] = (Rectangle){largeur/25,hauteur/25 + 6*hauteur/10,largeur/4, hauteur/20} ;
-        thisScreen.textAreas[4] = (Rectangle){largeur/25,hauteur/25 + 8*hauteur/10,largeur/4, hauteur/20} ;
+        thisScreen.textAreas[0] = (Rectangle){largeur_ecran/25,hauteur_ecran/50,largeur_ecran/4, hauteur_ecran/20} ;
+        thisScreen.textAreas[1] = (Rectangle){largeur_ecran/25,hauteur_ecran/25 + 2*hauteur_ecran/10,largeur_ecran/4, hauteur_ecran/20} ;
+        thisScreen.textAreas[2] = (Rectangle){largeur_ecran/25,hauteur_ecran/25 + 4*hauteur_ecran/10,largeur_ecran/4, hauteur_ecran/20} ;
+        thisScreen.textAreas[3] = (Rectangle){largeur_ecran/25,hauteur_ecran/25 + 6*hauteur_ecran/10,largeur_ecran/4, hauteur_ecran/20} ;
+        thisScreen.textAreas[4] = (Rectangle){largeur_ecran/25,hauteur_ecran/25 + 8*hauteur_ecran/10,largeur_ecran/4, hauteur_ecran/20} ;
         
     return thisScreen ;
 }

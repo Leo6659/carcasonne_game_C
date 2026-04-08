@@ -11,10 +11,17 @@ void tuile_melanger_tableau(Tuile* tableau_tuiles) {
     }
 }
 
-void tuile_pivoter(Tuile* tuile) {
-    TypeTerrain tmp = tuile->bas;
-    tuile->bas = tuile->droite;
-    tuile->droite = tuile->haut;
-    tuile->haut = tuile->gauche;
-    tuile->gauche = tmp;
+void tuile_pivoter_horaire(Tuile* tuile) {
+    TypeTerrain tmp = tuile->haut ;
+
+    tuile->haut = tuile->gauche ;
+    tuile->gauche = tuile->bas ;
+    tuile->bas = tuile->droite ;
+    tuile->droite = tmp ;
+}
+
+Tuile* piocher_tuile(Tuile* pile){
+    Tuile* tmp = pile ;
+    pile ++ ; // réduit la taille de la pile de 1, du dessus
+    return tmp ; // Retourne la tuile piochée
 }
