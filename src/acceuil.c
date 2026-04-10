@@ -17,8 +17,8 @@ ecran_acceuil CreerEcranAcceuil(int largeur, int hauteur){
 
     int posX = largeur - 350 ;
 
-    int playY = Placer(hauteur, 10) ;
-    int reglesY = Placer(hauteur, 25) ;
+    int playY = PourcentageDeNombre(hauteur, 10) ;
+    int reglesY = PourcentageDeNombre(hauteur, 25) ;
 
     button Play = create_button(buttonFX, "data/images/boutons/play_button.png", posX, playY) ;
     button Regles = create_button(buttonFX, "data/images/boutons/regles.png", posX, reglesY) ;

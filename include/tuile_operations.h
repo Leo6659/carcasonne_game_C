@@ -10,6 +10,12 @@ void tuile_melanger_tableau(Tuile* tableau_tuiles) ;
 void tuile_pivoter_horaire(Tuile* tuile) ;
 
 //Pioche 1 Tuile et retourne son addresse
-Tuile* piocher_tuile(Tuile* pile) ;
+Tuile* piocher_tuile(Tuile** pile) ;
+
+// Initalise le plateau
+Plateau* init_plateau() ;
+
+// Free le plateau
+void desallouer_plateau(Plateau** plateau_jeu) ;
 
 #endif // TUILE_OPERATIONS_H

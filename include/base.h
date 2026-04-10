@@ -3,11 +3,18 @@
 
 #include "raylib.h"
 #include "button.h"
+// Initialise une app
+void init_app(char* name, int w, int h, int fps) ;
+// Toggle la Musique en appuyant sur ²
+bool PlayPauseMusic(Music musique, bool state) ;
+// Retourne x% d'un nombre
+int PourcentageDeNombre(int nombre, int pourcentage) ;
+// Controle la Camera (touches directionnelles pour bouger, +/- pour Zoomer)
+void CameraControls(Camera2D* camera, char key_pressed, int hauteur_ecran, int largeur_ecran) ;
+// Désalloue un bouton
+void Close_button(button bt) ;
+// Ferme l'app
 
-void init_app(char* name, int w, int h, int fps);
-
-void Close_button(button bt);
-void Close();
-bool AltF4();
+void Close() ;
 
 #endif

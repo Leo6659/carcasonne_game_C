@@ -7,7 +7,6 @@
 #include "tuile_operations.h"
 #include "tuile_validation.h"
 #include "base.h"
-#include "menu.h"
 #include "acceuil.h"
 #include "ecran_selection.h"
 #include "text.h"
@@ -17,42 +16,64 @@
 typedef enum {homeMenu = 0, playOptions, game} ecran ;
 
 int main(){
-    init_app("Carcassonne", 0, 0, 60) ; // démarre en plein écran
-    SetMouseCursor(MOUSE_CURSOR_ARROW) ;
-    int frame_num ;
 
-    int hauteur = GetScreenHeight() ;
-    int largeur = GetScreenWidth() ;
+    // Initialisation de la base de l'application
+        init_app("Carcassonne", 0, 0, 60) ; // démarre en plein écran
+        srand(time(NULL)) ;
+        SetMouseCursor(MOUSE_CURSOR_ARROW) ;
+        int frame_num ;
 
-    ecran_acceuil HomeScreen = CreerEcranAcceuil(largeur, hauteur) ;
-    ecran_select SelectScreen = CreerEcranSelect(largeur, hauteur) ;
+        int hauteur = GetScreenHeight() ;
+        int largeur = GetScreenWidth() ;
 
-    Image t_verso = LoadImage("data/images/tuiles/Back.png") ;
-    Texture2D verso = LoadTextureFromImage(t_verso) ;
-    float t[4] = {0,0,0,0} ;
-    int etape_melange = 0 ;
+        bool pause = false ;
 
-    char* joueurs[5];
-    for (int i = 0; i < 5; i++) {
-        joueurs[i] = malloc(18) ;
-        sprintf(joueurs[i], "joueur %d", i+1) ;
-    }
+        Vector2 souris ;
 
-    int error = 0 ;
+        ecran screen = homeMenu ;
 
-    bool pause = false ;
+    // Initialisation de l'écran d'acceuil
+        ecran_acceuil HomeScreen = CreerEcranAcceuil(largeur, hauteur) ;
+    
+    // Initialisation des Variables nécessaires pour la séléction des joueurs
+        ecran_select SelectScreen = CreerEcranSelect(largeur, hauteur) ;
+        int error = 0 ;
 
-    ecran screen = homeMenu ;
+    // Initialisation des Joueurs
+        char* joueurs[5];
+        for (int i = 0; i < 5; i++) {
+            joueurs[i] = malloc(18) ;
+            sprintf(joueurs[i], "joueur %d", i+1) ;
+        }
+    
+    // Initialisation de l'écran de jeu
+        Camera2D camera = { 0 } ;
+        camera.offset = (Vector2){ largeur/2.0f, hauteur/2.0f } ; // Initialise la Camera au milieu
+        camera.target = (Vector2){ largeur/2.0f, hauteur/2.0f } ;
+        camera.rotation = 0.0f ;
+        camera.zoom = 1.0f ;
 
-    Vector2 souris ;
+        Tuile* paquet = (Tuile*)malloc(NB_TUILES_TOTAL*sizeof(Tuile)) ; // initialisation pioche
+        parser_charger_tuiles_csv("data/tuiles_base_simplifiees.csv",paquet) ;
 
-    Tuile* paquet = (Tuile*)malloc(NB_TUILES_TOTAL*sizeof(Tuile)) ; // initialisation pioche
-    parser_charger_tuiles_csv("data/tuiles_base_simplifiees.csv",paquet) ;
+        Texture2D* texture_pack = InitImagesTuiles() ;
 
-    /*Tuile** Plateau = (Tuile**)malloc(TAILLE_GRILLE*sizeof(Tuile*)) ; // alloc plateau
-    for (int i = 0; i<TAILLE_GRILLE; i++)
-        Plateau[i] = (Tuile*)malloc(TAILLE_GRILLE*sizeof(Tuile)) ;*/
+        Plateau* board = init_plateau() ;
 
+        board->grille[NB_TUILES_TOTAL][NB_TUILES_TOTAL] = piocher_tuile(&paquet) ; // Set la tuile de départ qui est en 1er dans le .csv
+        Tuile* tuile_actuelle ;
+        tuile_melanger_tableau(paquet) ;
+
+        //Création des Variables nécessaires pour l'animation de mélange des tuiles
+            Image t_verso = LoadImage("data/images/tuiles/Back.png") ;
+            Texture2D verso = LoadTextureFromImage(t_verso) ;
+            float t[4] = {0,0,0,0} ;
+            int etape_melange = 0 ;
+            int step = 0 ; // step reset l'animation de mélange
+            bool first_time = true ;
+
+        // Initialisation des phases d'un tour :
+            int phase = 1 ; // Phase 1 : Pioche, Phase 2 : Poser Tuile
 
     while(!WindowShouldClose()){
         souris = GetMousePosition() ;
@@ -73,7 +94,21 @@ int main(){
                 break;
             
             case game:
-
+                if (phase == 1){
+                    if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON)){
+                        phase = 2 ;
+                        if (phase == 1)
+                            step = 0 ;
+                    }
+                    else if (step == 2 && first_time == true){
+                        tuile_actuelle = piocher_tuile(&paquet) ;
+                        first_time = false ;
+                    }
+                }
+                else if (phase == 2){
+                    CameraControls(&camera,key,hauteur,largeur) ;
+                }
+                
             default:
                 break;
         }
@@ -93,13 +128,36 @@ int main(){
 
             case game :
                 ClearBackground(BROWN) ;
-                // Reset au clic sur une touche (temporaire)
-                if (GetKeyPressed()){
-                    etape_melange = 0 ;
-                    t[0] = t[1] = t[2] = t[3] = 0 ;
+                // phase 1 (pioche)
+                if (phase == 1){
+                    if (step == 0){
+                        etape_melange = 0 ;
+                        t[0] = t[1] = t[2] = t[3] = 0 ;
+                        step = 1 ;
+                    }
+                    bool etape_finie = false ;
+                    AnimationMelange(verso,&etape_melange, largeur, hauteur, t, &etape_finie) ;
+                    if (etape_melange >= 4 && step == 1){
+                        step = 2 ;
+                        t[0] = 0 ;
+                    }
+                    if (step == 2){
+                        if(Slide(verso,1,largeur/2,largeur/2,hauteur/2,hauteur+200,t,0.05f)){
+                            step = 3 ;
+                            t[1] = 0 ;
+                        }
+                    }
+                    if (step == 3){
+                        Slide(texture_pack[tuile_actuelle->id - 1],3,largeur/2,largeur/2,hauteur+200,hauteur/2,t+1,0.05f) ;
+                        first_time = true ;
+                    }
                 }
-                bool etape_finie = false ;
-                AnimationMelange(verso,&etape_melange, largeur, hauteur, t, &etape_finie) ;
+                if (phase == 2){
+                    BeginMode2D(camera) ;
+                        DrawTextureEx(texture_pack[board->grille[NB_TUILES_TOTAL][NB_TUILES_TOTAL]->id -1],(Vector2){largeur/2, hauteur/2},0,2,WHITE) ;
+                    EndMode2D() ;
+                }
+                
 
             break ;
 
@@ -115,5 +173,6 @@ int main(){
 
     UnloadMusicStream(HomeScreen.OST) ;
     UnloadMusicStream(SelectScreen.OST) ;
+    CloseImagesTuiles(texture_pack,24) ;
     Close() ;
 }
