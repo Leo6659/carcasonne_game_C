@@ -4,6 +4,7 @@
 // Constantes globales du jeu
 #define TAILLE_GRILLE 143
 #define NB_TUILES_TOTAL 72
+#define TAILLE_IMAGE_TUILE 110
 
 // Énumération explicite des types de terrain
 typedef enum {

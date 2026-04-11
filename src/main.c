@@ -2,7 +2,6 @@
 #include <stdlib.h>
 #include <time.h>
 
-#include "game_structures.h"
 #include "tuile_parseur.h"
 #include "tuile_operations.h"
 #include "tuile_validation.h"
@@ -49,9 +48,9 @@ int main(){
     // Initialisation de l'écran de jeu
         Camera2D camera = { 0 } ;
         camera.offset = (Vector2){ largeur/2.0f, hauteur/2.0f } ; // Initialise la Camera au milieu
-        camera.target = (Vector2){ largeur/2.0f, hauteur/2.0f } ;
+        camera.target = (Vector2){ 0.0f, 0.0f }; ;
         camera.rotation = 0.0f ;
-        camera.zoom = 1.0f ;
+        camera.zoom = 2.0f ;
 
         Tuile* paquet = (Tuile*)malloc(NB_TUILES_TOTAL*sizeof(Tuile)) ; // initialisation pioche
         parser_charger_tuiles_csv("data/tuiles_base_simplifiees.csv",paquet) ;
@@ -60,7 +59,7 @@ int main(){
 
         Plateau* board = init_plateau() ;
 
-        board->grille[NB_TUILES_TOTAL][NB_TUILES_TOTAL] = piocher_tuile(&paquet) ; // Set la tuile de départ qui est en 1er dans le .csv
+        board->grille[TAILLE_GRILLE / 2][TAILLE_GRILLE / 2] = piocher_tuile(&paquet) ; // Set la tuile de départ qui est en 1er dans le .csv
         Tuile* tuile_actuelle ;
         tuile_melanger_tableau(paquet) ;
 
@@ -130,31 +129,18 @@ int main(){
                 ClearBackground(BROWN) ;
                 // phase 1 (pioche)
                 if (phase == 1){
-                    if (step == 0){
-                        etape_melange = 0 ;
-                        t[0] = t[1] = t[2] = t[3] = 0 ;
-                        step = 1 ;
-                    }
-                    bool etape_finie = false ;
-                    AnimationMelange(verso,&etape_melange, largeur, hauteur, t, &etape_finie) ;
-                    if (etape_melange >= 4 && step == 1){
-                        step = 2 ;
-                        t[0] = 0 ;
-                    }
-                    if (step == 2){
-                        if(Slide(verso,1,largeur/2,largeur/2,hauteur/2,hauteur+200,t,0.05f)){
-                            step = 3 ;
-                            t[1] = 0 ;
-                        }
-                    }
-                    if (step == 3){
-                        Slide(texture_pack[tuile_actuelle->id - 1],3,largeur/2,largeur/2,hauteur+200,hauteur/2,t+1,0.05f) ;
-                        first_time = true ;
-                    }
+                    step = DrawPhase1(step,&etape_melange,t,largeur,hauteur,&first_time,tuile_actuelle,texture_pack,verso) ;
                 }
                 if (phase == 2){
+                    // Lance la caméra
                     BeginMode2D(camera) ;
-                        DrawTextureEx(texture_pack[board->grille[NB_TUILES_TOTAL][NB_TUILES_TOTAL]->id -1],(Vector2){largeur/2, hauteur/2},0,2,WHITE) ;
+                        Vector2 souris_monde = GetScreenToWorld2D(souris, camera) ;
+
+                        AfficherTuilesPosees(board, texture_pack) ;
+
+                        DrawTextureEx(texture_pack[tuile_actuelle->id -1],BoardToScreen(ScreenToBoard(souris_monde).x,ScreenToBoard(souris_monde).y),0,1,TRANSPARENT) ;
+
+                        DrawTextureEx(texture_pack[tuile_actuelle->id -1],souris_monde,0,1,WHITE) ;
                     EndMode2D() ;
                 }
                 

@@ -1,4 +1,5 @@
 #include "ecran_jeu.h"
+#include "game_structures.h"
 #include <stdlib.h>
 #include <stdio.h>
 
@@ -59,5 +60,56 @@ void AnimationMelange(Texture2D image, int* etape_melange, int largeur_ecran, in
         *etape_finie = Slide(image,1,largeur_ecran/2,largeur_ecran/2,hauteur_ecran/2+50,hauteur_ecran/2,etat_etape+3,0.3f) ;
         if (*etape_finie)
             (*etape_melange)++ ;
+    }
+}
+
+Vector2 BoardToScreen(int x, int y){
+    return (Vector2){
+        (x - TAILLE_GRILLE / 2) * TAILLE_IMAGE_TUILE,
+        (y - TAILLE_GRILLE / 2) * TAILLE_IMAGE_TUILE } ;
+}
+
+Vector2 ScreenToBoard(Vector2 endroit){
+    int x = (int)((endroit.x / TAILLE_IMAGE_TUILE) + TAILLE_GRILLE / 2) ;
+    int y = (int)((endroit.y / TAILLE_IMAGE_TUILE) + TAILLE_GRILLE / 2) ;
+    return (Vector2){x,y} ;
+}
+
+int DrawPhase1(int etape,int* etape_melange, float*t, int largeur_ecran, int hauteur_ecran, bool* first_time,Tuile* tile,Texture2D* pack, Texture2D verso){
+    if (etape == 0){
+        *etape_melange = 0 ;
+        t[0] = t[1] = t[2] = t[3] = 0 ;
+        etape = 1 ;
+    }
+    bool etape_finie = false ;
+    AnimationMelange(verso,etape_melange, largeur_ecran, hauteur_ecran, t, &etape_finie) ;
+    if (*etape_melange >= 4 && etape == 1){
+        etape = 2 ;
+        t[0] = 0 ;
+    }
+    if (etape == 2){
+        if(Slide(verso,1,largeur_ecran/2,largeur_ecran/2,hauteur_ecran/2,hauteur_ecran+200,t,0.05f)){
+            etape = 3 ;
+            t[1] = 0 ;
+        }
+    }
+    if (etape == 3){
+        Slide(pack[tile->id - 1],3,largeur_ecran/2,largeur_ecran/2,hauteur_ecran+200,hauteur_ecran/2,t+1,0.05f) ;
+        *first_time = true ;
+    }
+    return etape ;
+}
+
+void AfficherTuilesPosees(Plateau* board, Texture2D* texture_pack){
+    int taille = TAILLE_IMAGE_TUILE * 2 ;
+
+    for (int y = 0; y < TAILLE_GRILLE; y++){
+        for (int x = 0; x < TAILLE_GRILLE; x++){
+                if (board->grille[y][x] != NULL){
+                    Vector2 pos = BoardToScreen(x, y) ;
+                    DrawTextureEx(texture_pack[board->grille[y][x]->id - 1],
+                        (Vector2){pos.x - taille/2, pos.y - taille/2},0,1,WHITE) ;
+            }
+        }
     }
 }

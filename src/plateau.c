@@ -1,6 +1,5 @@
 #include <stdlib.h>
 #include "raylib.h"
-#include "game_structures.h"
 #include "tuile_operations.h"
 
 Plateau* init_plateau(){
