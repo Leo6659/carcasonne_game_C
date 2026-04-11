@@ -92,7 +92,9 @@ void parser_charger_tuiles_csv(const char* nom_fichier, Tuile* pile_tuiles) {
             fscanf(fic, "%15[^,\n]%*[, \n]", tmp) ;
             pile_tuiles[i].centre = parser_convertir_texte_vers_terrain(tmp) ;
         // attribution id
-            attribuer_id(pile_tuiles+i,i) ;     
+            attribuer_id(pile_tuiles+i,i) ;  
+        // tuiles tournées à 0° par defaut
+            pile_tuiles[i].rota = 0 ;   
     }
     fclose(fic) ;
 }

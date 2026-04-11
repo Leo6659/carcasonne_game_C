@@ -19,6 +19,8 @@ void tuile_pivoter_horaire(Tuile* tuile) {
     tuile->gauche = tuile->bas ;
     tuile->bas = tuile->droite ;
     tuile->droite = tmp ;
+
+    tuile->rota = (tuile->rota+90)%360 ;
 }
 
 Tuile* piocher_tuile(Tuile** pile){

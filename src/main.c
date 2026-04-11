@@ -48,7 +48,7 @@ int main(){
     // Initialisation de l'écran de jeu
         Camera2D camera = { 0 } ;
         camera.offset = (Vector2){ largeur/2.0f, hauteur/2.0f } ; // Initialise la Camera au milieu
-        camera.target = (Vector2){ 0.0f, 0.0f }; ;
+        camera.target = (Vector2){ TAILLE_IMAGE_TUILE/2, TAILLE_IMAGE_TUILE/2 } ;
         camera.rotation = 0.0f ;
         camera.zoom = 2.0f ;
 
@@ -138,9 +138,14 @@ int main(){
 
                         AfficherTuilesPosees(board, texture_pack) ;
 
-                        DrawTextureEx(texture_pack[tuile_actuelle->id -1],BoardToScreen(ScreenToBoard(souris_monde).x,ScreenToBoard(souris_monde).y),0,1,TRANSPARENT) ;
+                        if (key == 'r' || key == 'R')
+                            tuile_pivoter_horaire(tuile_actuelle) ;
 
-                        DrawTextureEx(texture_pack[tuile_actuelle->id -1],souris_monde,0,1,WHITE) ;
+                        Vector2 case_board = ScreenToBoard(souris_monde) ;
+                        Vector2 pos = BoardToScreen(case_board.x, case_board.y) ;
+
+                        AfficherTuileTournee(texture_pack[tuile_actuelle->id-1],pos,tuile_actuelle->rota,TRANSPARENT) ;
+                        
                     EndMode2D() ;
                 }
                 

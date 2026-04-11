@@ -25,4 +25,7 @@ Vector2 ScreenToBoard(Vector2 endroit) ;
 
 // Affiche le board avec toutes les tuiles déjà posées
 void AfficherTuilesPosees(Plateau* board, Texture2D* texture_pack) ;
+
+// Affiche une tuile tounée (ou pas), clarification de DrawTexturePro
+void AfficherTuileTournee(Texture2D tex, Vector2 destination, int rota, Color couleur) ;
 #endif

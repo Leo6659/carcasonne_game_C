@@ -6,6 +6,10 @@
 #define NB_TUILES_TOTAL 72
 #define TAILLE_IMAGE_TUILE 110
 
+// Couleurs custom
+#define TRANSPARENT (Color){255, 255, 255, 150}
+#define GREEN_TRANSPARENT (Color){0,255,0,150}
+
 // Énumération explicite des types de terrain
 typedef enum {
     TERRAIN_INCONNU = 0,
@@ -20,6 +24,7 @@ typedef enum {
 // Structure d'une tuile utilisant l'enum
 typedef struct Tuile {
     int id ;
+    int rota ;
     TypeTerrain haut ;
     TypeTerrain bas ;
     TypeTerrain gauche ;
