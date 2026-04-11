@@ -28,4 +28,7 @@ void AfficherTuilesPosees(Plateau* board, Texture2D* texture_pack) ;
 
 // Affiche une tuile tounée (ou pas), clarification de DrawTexturePro
 void AfficherTuileTournee(Texture2D tex, Vector2 destination, int rota, Color couleur) ;
+
+// Met la Tuile sur le Plateau
+void PoserTuile(Tuile* tuile, Plateau* tableau, Vector2 position) ;
 #endif

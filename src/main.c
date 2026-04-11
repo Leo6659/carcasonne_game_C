@@ -73,6 +73,8 @@ int main(){
 
         // Initialisation des phases d'un tour :
             int phase = 1 ; // Phase 1 : Pioche, Phase 2 : Poser Tuile
+        // Création des variables nécessaires pour rendre la Phase 2 du tour jouable :
+            int wait = 0 ;
 
     while(!WindowShouldClose()){
         souris = GetMousePosition() ;
@@ -136,6 +138,8 @@ int main(){
                     BeginMode2D(camera) ;
                         Vector2 souris_monde = GetScreenToWorld2D(souris, camera) ;
 
+                        wait++ ;
+
                         AfficherTuilesPosees(board, texture_pack) ;
 
                         if (key == 'r' || key == 'R')
@@ -146,6 +150,13 @@ int main(){
 
                         AfficherTuileTournee(texture_pack[tuile_actuelle->id-1],pos,tuile_actuelle->rota,TRANSPARENT) ;
                         
+                        if(IsMouseButtonPressed(MOUSE_LEFT_BUTTON) && wait >= 5){
+                            PoserTuile(tuile_actuelle,board,souris_monde) ;
+                            wait = 0 ;
+                            step = 1 ;
+                            phase = 1 ;
+                        }
+
                     EndMode2D() ;
                 }
                 
