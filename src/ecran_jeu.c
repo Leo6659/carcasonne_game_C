@@ -65,8 +65,9 @@ void AnimationMelange(Texture2D image, int* etape_melange, int largeur_ecran, in
 
 Vector2 BoardToScreen(int x, int y){
     return (Vector2){
-        (x - TAILLE_GRILLE / 2) * TAILLE_IMAGE_TUILE,
-        (y - TAILLE_GRILLE / 2) * TAILLE_IMAGE_TUILE } ;
+        (x - TAILLE_GRILLE / 2) * TAILLE_IMAGE_TUILE + TAILLE_IMAGE_TUILE/2.0f,
+        (y - TAILLE_GRILLE / 2) * TAILLE_IMAGE_TUILE + TAILLE_IMAGE_TUILE/2.0f
+    } ;
 }
 
 Vector2 ScreenToBoard(Vector2 endroit){
@@ -101,15 +102,20 @@ int DrawPhase1(int etape,int* etape_melange, float*t, int largeur_ecran, int hau
 }
 
 void AfficherTuilesPosees(Plateau* board, Texture2D* texture_pack){
-    int taille = TAILLE_IMAGE_TUILE * 2 ;
-
     for (int y = 0; y < TAILLE_GRILLE; y++){
         for (int x = 0; x < TAILLE_GRILLE; x++){
                 if (board->grille[y][x] != NULL){
                     Vector2 pos = BoardToScreen(x, y) ;
-                    DrawTextureEx(texture_pack[board->grille[y][x]->id - 1],
-                        (Vector2){pos.x - taille/2, pos.y - taille/2},0,1,WHITE) ;
+                    AfficherTuileTournee(texture_pack[board->grille[y][x]->id-1],pos,board->grille[y][x]->rota,WHITE) ;
             }
         }
     }
+}
+
+void AfficherTuileTournee(Texture2D tex, Vector2 destination, int rota, Color couleur){
+    Rectangle source = { 0, 0, tex.width, tex.height };
+    Rectangle dest = {destination.x,destination.y,TAILLE_IMAGE_TUILE,TAILLE_IMAGE_TUILE} ;
+    Vector2 origin = {TAILLE_IMAGE_TUILE / 2,TAILLE_IMAGE_TUILE / 2} ;
+
+    DrawTexturePro(tex, source, dest, origin, rota, couleur);
 }
