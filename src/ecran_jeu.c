@@ -112,6 +112,11 @@ void AfficherTuilesPosees(Plateau* board, Texture2D* texture_pack){
     }
 }
 
+void PoserTuile(Tuile* tuile, Plateau* tableau, Vector2 position){
+    Vector2 position_tab = ScreenToBoard(position) ;
+    tableau->grille[(int)position_tab.y][(int)position_tab.x] = tuile ;
+}
+
 void AfficherTuileTournee(Texture2D tex, Vector2 destination, int rota, Color couleur){
     Rectangle source = { 0, 0, tex.width, tex.height };
     Rectangle dest = {destination.x,destination.y,TAILLE_IMAGE_TUILE,TAILLE_IMAGE_TUILE} ;
