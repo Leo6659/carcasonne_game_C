@@ -3,6 +3,8 @@
 
 #include "raylib.h"
 #include "button.h"
+#define TRANSPARENT (Color){255, 255, 255, 150}
+#define GREEN_TRANSPARENT (Color){0,255,0,150}
 // Initialise une app
 void init_app(char* name, int w, int h, int fps) ;
 // Toggle la Musique en appuyant sur ²
