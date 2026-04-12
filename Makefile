@@ -51,6 +51,9 @@ $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
 
 # Nettoyage
 clean:
-	rm -rf $(OBJ_DIR) $(TARGET) $(TEST_TARGET)
+	rm -f obj/*.o
+	rm -f bin/*
+
+.PHONY: clean
 
 re: clean all
