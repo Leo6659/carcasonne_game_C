@@ -1,8 +1,7 @@
-#ifndef NUM_FRAMES
-#define NUM_FRAMES  3
-#endif
 #ifndef BUTTON
 #define BUTTON
+
+#define NUM_FRAMES  3
 
 #include "raylib.h"
 #include "button_struct.h"

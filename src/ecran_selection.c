@@ -5,6 +5,7 @@
 
 #include "ecran_selection.h"
 #include "text.h"
+#include "manette.h"
 #include <string.h>
 
 ecran_select CreerEcranSelect(int largeur, int hauteur){
@@ -100,9 +101,29 @@ void GererJoueurs(ecran_select* screen, Vector2 souris, int frame, int caractere
     }
 }
 
+<<<<<<< HEAD
 int Entrer_Joueurs(ecran_select thisScreen, char** joueurs, int* erreur, char key, Vector2 souris){
     for (int i = 0; i<thisScreen.nb_pl; i++){
         if(CheckCollisionPointRec(souris,thisScreen.textAreas[i])){
+=======
+int GererJoueursManette(ecran_select* screen, int tmp){
+    if (screen->nb_pl < 2){
+        if (IsGamepadButtonPressed(0,BAS))
+            tmp = (tmp+1) % 4 + 2 ;
+        else if (IsGamepadButtonPressed(0,HAUT))
+            tmp = (tmp-1) % 4 + 2 ;
+        screen->pl_selected[0] = '0' + tmp ;
+        screen->pl_selected[1] = '\0' ;
+        if (IsGamepadButtonPressed(0,CROIX)||IsGamepadButtonPressed(0,ROND))
+            screen->nb_pl = tmp ;
+    }
+    return tmp ;
+}
+
+int EntrerJoueurs(ecran_select* thisScreen, char** joueurs, int* erreur, char key, Vector2 souris){
+    for (int i = 0; i<thisScreen->nb_pl; i++){
+        if(CheckCollisionPointRec(souris,thisScreen->textAreas[i])){
+>>>>>>> bc3e31a (Enorme commit :)
             size_t len = strlen(joueurs[i]) ;
             if (IsKeyPressed(KEY_BACKSPACE)){ // gestion de l'effacement
                 if (len > 0){
@@ -122,6 +143,16 @@ int Entrer_Joueurs(ecran_select thisScreen, char** joueurs, int* erreur, char ke
             }
         }
         
+<<<<<<< HEAD
+=======
+        if (IsKeyDown(KEY_LEFT_CONTROL)||IsKeyDown(KEY_RIGHT_CONTROL)){ // Ctrl+Entree pour changer le nombre de joueurs
+            if (IsKeyPressed(KEY_BACKSPACE)){
+                thisScreen->nb_pl = 0 ;
+                return 1 ; // Va à l'écran de séléction de nombre de joueurs
+            }
+        }
+
+>>>>>>> bc3e31a (Enorme commit :)
         if (IsKeyPressed(KEY_ENTER)){
                 return 2 ; // Va à l'écran de jeu
         }
@@ -129,8 +160,13 @@ int Entrer_Joueurs(ecran_select thisScreen, char** joueurs, int* erreur, char ke
     return 1 ; // Retoune l'écran actuel
 }
 
+<<<<<<< HEAD
 int EntrerJoueursManette(ecran_select* this_screen, int combo){
     if (IsGamepadButtonPressed(0,START) && this_screen->nb_pl >= 2 && combo != 10)
+=======
+int EntrerJoueursManette(){
+    if (IsGamepadButtonPressed(0,START))
+>>>>>>> bc3e31a (Enorme commit :)
         return 2 ;
     return 1 ;
 }

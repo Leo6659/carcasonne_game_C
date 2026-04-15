@@ -3,57 +3,8 @@
 #include "game_structures.h"
 #include "tuile_parseur.h"
 
-void attribuer_id(Tuile* tuile, int i){
-    if (i<4)
-        tuile->id = 1 ;
-    else if (i<8)
-        tuile->id = 2 ;
-    else if (i<9)
-        tuile->id = 3 ;
-    else if (i<11)
-        tuile->id = 4 ;
-    else if (i<16)
-        tuile->id = 5 ;
-    else if (i<18)
-        tuile->id = 6 ;
-    else if (i<19)
-        tuile->id = 7 ;
-    else if (i<22)
-        tuile->id = 8 ;
-    else if (i<24)
-        tuile->id = 9 ;
-    else if (i<27)
-        tuile->id = 10 ;
-    else if (i<30)
-        tuile->id = 11 ;
-    else if (i<33)
-        tuile->id = 12 ;
-    else if (i<35)
-        tuile->id = 13 ;
-    else if (i<38)
-        tuile->id = 14 ;
-    else if (i<40)
-        tuile->id = 15 ;
-    else if (i<43)
-        tuile->id = 16 ;
-    else if (i<44)
-        tuile->id = 17 ;
-    else if (i<47)
-        tuile->id = 18 ;
-    else if (i<49)
-        tuile->id = 19 ;
-    else if (i<50)
-        tuile->id = 20 ;
-    else if (i<58)
-        tuile->id = 21 ;
-    else if (i<67)
-        tuile->id = 22 ;
-    else if (i<71)
-        tuile->id = 23 ;
-    else if (i<72)
-        tuile->id = 24 ;
-    else
-        tuile->id = 33 ; // tuile inconnue
+int tuiles_identiques(Tuile t1, Tuile t2){
+    return (t1.bas == t2.bas && t1.haut == t2.haut && t1.droite == t2.droite && t1.gauche == t2.gauche && t1.centre == t2.centre) ;
 }
 
 TypeTerrain parser_convertir_texte_vers_terrain(const char* texte) {
@@ -71,20 +22,20 @@ TypeTerrain parser_convertir_texte_vers_terrain(const char* texte) {
 
 void parser_charger_tuiles_csv(const char* nom_fichier, Tuile* pile_tuiles) {
     char tmp[16];
+    int id = 1 ;
     FILE* fic = fopen(nom_fichier, "r");
     if (fic == NULL) return; 
 
     for (int i = 0; i < NB_TUILES_TOTAL; i++) {
-        pile_tuiles[i].id = i ;
-        // droite    
-            fscanf(fic, "%15[^,\n]%*[, \n]", tmp) ;
-            pile_tuiles[i].droite = parser_convertir_texte_vers_terrain(tmp) ;
-        // haut
-            fscanf(fic, "%15[^,\n]%*[, \n]", tmp) ;
-            pile_tuiles[i].haut = parser_convertir_texte_vers_terrain(tmp) ;
         // gauche
             fscanf(fic, "%15[^,\n]%*[, \n]", tmp) ;
             pile_tuiles[i].gauche = parser_convertir_texte_vers_terrain(tmp) ;
+        // haut
+            fscanf(fic, "%15[^,\n]%*[, \n]", tmp) ;
+            pile_tuiles[i].haut = parser_convertir_texte_vers_terrain(tmp) ;
+        // droite    
+            fscanf(fic, "%15[^,\n]%*[, \n]", tmp) ;
+            pile_tuiles[i].droite = parser_convertir_texte_vers_terrain(tmp) ;
         // bas    
             fscanf(fic, "%15[^,\n]%*[, \n]", tmp) ;
             pile_tuiles[i].bas = parser_convertir_texte_vers_terrain(tmp) ;
@@ -92,7 +43,9 @@ void parser_charger_tuiles_csv(const char* nom_fichier, Tuile* pile_tuiles) {
             fscanf(fic, "%15[^,\n]%*[, \n]", tmp) ;
             pile_tuiles[i].centre = parser_convertir_texte_vers_terrain(tmp) ;
         // attribution id
-            attribuer_id(pile_tuiles+i,i) ;  
+            if (i>0 && !tuiles_identiques(pile_tuiles[i],pile_tuiles[i-1]))
+                id ++ ;
+            pile_tuiles[i].id = id ;
         // tuiles tournées à 0° par defaut
             pile_tuiles[i].rota = 0 ;   
     }

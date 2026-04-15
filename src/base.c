@@ -1,5 +1,6 @@
 #include "base.h"
 #include "ecran_jeu.h"
+#include "manette.h"
 
 void init_app(char* name, int w, int h, int fps){
     InitWindow(w, h, name) ;
@@ -27,10 +28,23 @@ void CameraControls(Camera2D* camera, char key_pressed, int hauteur_ecran, int l
         camera->zoom = camera->zoom/1.1 ;
 }
 
+void CameraControlsManette(Camera2D* camera, manette controller, int hauteur_ecran, int largeur_ecran){
+    camera->target.x += PourcentageDeNombre(largeur_ecran,controller.droit.x)/2 ;
+    camera->target.y += PourcentageDeNombre(largeur_ecran,controller.droit.y)/2 ;
+    if (IsGamepadButtonDown(0,GAMEPAD_BUTTON_RIGHT_TRIGGER_1))
+        camera->zoom = camera->zoom*1.05 ;
+    else if (IsGamepadButtonDown(0,GAMEPAD_BUTTON_RIGHT_TRIGGER_2))
+        camera->zoom = camera->zoom/1.05 ;
+    else if (IsGamepadButtonPressed(0,TOUCHE_R3)){ // Reset la cam avec R3
+        camera->zoom = 2 ;
+        camera->target = (Vector2){ TAILLE_IMAGE_TUILE/2, TAILLE_IMAGE_TUILE/2 } ;
+    }
+}
+
 typedef enum {acceuil, jeu, parametres} state ;
 
 bool PlayPauseMusic(Music musique, bool pause){
-    if (IsKeyPressed(KEY_GRAVE)){
+    if (IsKeyPressed(KEY_GRAVE)||IsGamepadButtonPressed(0,SELECT)){
         if (pause)
             ResumeMusicStream(musique) ;
         else

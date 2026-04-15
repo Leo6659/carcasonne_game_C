@@ -2,7 +2,8 @@
 #include "raylib.h"
 #include "button_struct.h"
 #include "button.h"
-#include "menu.h"
+#include "base.h"
+#include "manette.h"
 
 ecran_acceuil CreerEcranAcceuil(int largeur, int hauteur){
     //Background
@@ -57,7 +58,6 @@ void DessinerEcranAcceuil(ecran_acceuil* screen, Vector2 souris){
 int CheckAcceuil(ecran_acceuil* screen){
     if (screen->Regles.action){
             OpenURL("https://media.play-in.com/pdf/rules_games/carcassonne_jeu_de_base_-_nouvelle_edition_regles_fr.pdf") ;
-            DrawText("lien ouvert", 500,500,30,RED) ;
         }
     if (screen->Play.action){
         screen->Regles.action = false ;
@@ -68,4 +68,19 @@ int CheckAcceuil(ecran_acceuil* screen){
     screen->Regles.action = false ;
     screen->Play.action = false ;
     return 0 ;
+}
+
+void CheckAcceuilManette(Vector2* souris, int largeur, int hauteur){
+    if (IsGamepadButtonPressed(0,HAUT)){
+        if (souris->y == PourcentageDeNombre(hauteur, 10))
+            *souris = (Vector2){largeur-350, PourcentageDeNombre(hauteur, 25)} ;
+        else
+            *souris = (Vector2){largeur-350, PourcentageDeNombre(hauteur, 10)} ;
+    }
+    else if (IsGamepadButtonPressed(0,BAS)){
+        if (souris->y == PourcentageDeNombre(hauteur, 25))
+            *souris = (Vector2){largeur-350, PourcentageDeNombre(hauteur, 10)} ;
+        else
+            *souris = (Vector2){largeur-350, PourcentageDeNombre(hauteur, 25)} ;
+    }
 }

@@ -3,8 +3,6 @@
 #include "raylib.h"
 
 // Affiche une citation de M.Sriraman aléatoire en effectuant le Konami code
-bool KonamiCode(int *combo) ;
-// Affichage de l'écran Sriraman
-void EcranSecret(int selcetion) ;
+bool KonamiCode(int combo) ;
 
 #endif
