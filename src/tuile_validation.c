@@ -46,12 +46,8 @@ int validation_bord_droite(Tuile*** grille, Tuile* tuile, int x, int y) {
 int validation_placement_autorise(Tuile*** grille, Tuile* tuile, int x, int y) {
     if (validation_tuile_est_isolee(grille, x, y)) return 0 ;
 
-    printf("CHECK [%d,%d] tile H=%d B=%d vs neighbor\n",
-       x, y,
-       tuile->haut,
-       grille[y-1][x] ? grille[y-1][x]->bas : -1);
-
-    return validation_bord_haut(grille, tuile, x, y) &&
+    return grille[y][x] == NULL &&
+           validation_bord_haut(grille, tuile, x, y) &&
            validation_bord_bas(grille, tuile, x, y) &&
            validation_bord_gauche(grille, tuile, x, y) &&
            validation_bord_droite(grille, tuile, x, y) ;
