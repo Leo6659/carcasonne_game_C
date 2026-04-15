@@ -31,4 +31,5 @@ void AfficherTuileTournee(Texture2D tex, Vector2 destination, int rota, Color co
 
 // Met la Tuile sur le Plateau
 void PoserTuile(Tuile* tuile, Plateau* tableau, Vector2 position) ;
+
 #endif
