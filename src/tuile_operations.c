@@ -4,7 +4,7 @@
 #include "tuile_operations.h"
 
 void tuile_melanger_tableau(Tuile* tableau_tuiles) {
-    for (int i = NB_TUILES_TOTAL -1; i > 0; i--) { // la 1ère tuile est celle de départ : elle doit rester au-dessus du paquet()
+    for (int i = NB_TUILES_TOTAL -1; i > 0; i--) {
         int j = 0 ;
         while (j == 0) // empêche la tuile de départ de bouger
             j = rand() % (i + 1) ;
