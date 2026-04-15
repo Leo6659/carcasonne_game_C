@@ -4,6 +4,7 @@
 
 #include "ecran_selection.h"
 #include "text.h"
+#include "manette.h"
 #include <string.h>
 
 ecran_select CreerEcranSelect(int largeur, int hauteur){
@@ -53,13 +54,11 @@ void GererJoueurs(ecran_select* screen, Vector2 souris, int frame, int caractere
                 sur_texte = 1 ;
             if (sur_texte){
                 DrawBlinking_((Rectangle){w/2 - 150, h/2 - 30, 300, 80}, "8", frame,RED) ;
-                if (caractere_presse) // GetCharPressed() retourne 0 si aucun caractère n'est tapé
-                screen->pl_selected[0] = (char)caractere_presse ;
-                screen->pl_selected[1] = '\0' ;
+                if (caractere_presse){ // GetCharPressed() retourne 0 si aucun caractère n'est tapé
+                    screen->pl_selected[0] = (char)caractere_presse ;
+                    screen->pl_selected[1] = '\0' ;
+                }
             }
-
-            //avec manette : haut pour augmenter, bas pour baisser
-            // o ou x pour selectionner
         }
 
         else {
@@ -89,7 +88,21 @@ void GererJoueurs(ecran_select* screen, Vector2 souris, int frame, int caractere
     }
 }
 
-int Entrer_Joueurs(ecran_select* thisScreen, char** joueurs, int* erreur, char key, Vector2 souris){
+int GererJoueursManette(ecran_select* screen, int tmp){
+    if (screen->nb_pl < 2){
+        if (IsGamepadButtonPressed(0,BAS))
+            tmp = (tmp+1) % 4 + 2 ;
+        else if (IsGamepadButtonPressed(0,HAUT))
+            tmp = (tmp-1) % 4 + 2 ;
+        screen->pl_selected[0] = '0' + tmp ;
+        screen->pl_selected[1] = '\0' ;
+        if (IsGamepadButtonPressed(0,CROIX)||IsGamepadButtonPressed(0,ROND))
+            screen->nb_pl = tmp ;
+    }
+    return tmp ;
+}
+
+int EntrerJoueurs(ecran_select* thisScreen, char** joueurs, int* erreur, char key, Vector2 souris){
     for (int i = 0; i<thisScreen->nb_pl; i++){
         if(CheckCollisionPointRec(souris,thisScreen->textAreas[i])){
             size_t len = strlen(joueurs[i]) ;
@@ -114,7 +127,7 @@ int Entrer_Joueurs(ecran_select* thisScreen, char** joueurs, int* erreur, char k
         if (IsKeyDown(KEY_LEFT_CONTROL)||IsKeyDown(KEY_RIGHT_CONTROL)){ // Ctrl+Entree pour changer le nombre de joueurs
             if (IsKeyPressed(KEY_BACKSPACE)){
                 thisScreen->nb_pl = 0 ;
-                return 1 ; // Va à l'écran de jeu
+                return 1 ; // Va à l'écran de séléction de nombre de joueurs
             }
         }
 
@@ -123,6 +136,12 @@ int Entrer_Joueurs(ecran_select* thisScreen, char** joueurs, int* erreur, char k
         }
     }
     return 1 ; // Retoune l'écran actuel
+}
+
+int EntrerJoueursManette(){
+    if (IsGamepadButtonPressed(0,START))
+        return 2 ;
+    return 1 ;
 }
 
 void EntrerJoueurs_Draw(ecran_select* SelectScreen,char** joueurs, int error, int frame_num, Vector2 souris){

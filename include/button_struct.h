@@ -1,5 +1,5 @@
-#ifndef STRUCT_BUTTON
-#define STRUCT_BUTTON
+#ifndef STRUCT_BOUTON
+#define STRUCT_BOUTON
 
 typedef struct frame {
     float h ; // height

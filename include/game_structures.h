@@ -8,7 +8,7 @@
 
 // Couleurs custom
 #define TRANSPARENT (Color){255, 255, 255, 150}
-#define GREEN_TRANSPARENT (Color){0,255,0,150}
+#define RED_TRANSPARENT (Color){200, 80, 80, 130}
 
 // Énumération explicite des types de terrain
 typedef enum {

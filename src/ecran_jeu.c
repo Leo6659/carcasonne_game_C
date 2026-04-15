@@ -1,5 +1,6 @@
 #include "ecran_jeu.h"
 #include "game_structures.h"
+#include "tuile_operations.h"
 #include <stdlib.h>
 #include <stdio.h>
 
@@ -106,7 +107,7 @@ void AfficherTuilesPosees(Plateau* board, Texture2D* texture_pack){
         for (int x = 0; x < TAILLE_GRILLE; x++){
                 if (board->grille[y][x] != NULL){
                     Vector2 pos = BoardToScreen(x, y) ;
-                    AfficherTuileTournee(texture_pack[board->grille[y][x]->id-1],pos,board->grille[y][x]->rota,WHITE) ;
+                    AfficherTuileTournee(texture_pack[board->grille[y][x]->id -1],pos,board->grille[y][x]->rota,WHITE) ;
             }
         }
     }

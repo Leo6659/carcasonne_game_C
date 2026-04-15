@@ -1,0 +1,67 @@
+#ifndef MANETTE_INPUTS
+#define MANETTE_INPUTS
+#include <math.h>
+
+// Definit les noms des boutons PlaySation pour être plus clair
+    #define TRIANGLE GAMEPAD_BUTTON_RIGHT_FACE_UP
+    #define CARRE GAMEPAD_BUTTON_RIGHT_FACE_LEFT
+    #define ROND GAMEPAD_BUTTON_RIGHT_FACE_RIGHT
+    #define CROIX GAMEPAD_BUTTON_RIGHT_FACE_DOWN
+
+    #define HAUT GAMEPAD_BUTTON_LEFT_FACE_UP
+    #define BAS GAMEPAD_BUTTON_LEFT_FACE_DOWN
+    #define GAUCHE GAMEPAD_BUTTON_LEFT_FACE_LEFT
+    #define DROITE GAMEPAD_BUTTON_LEFT_FACE_RIGHT
+
+    #define TOUCHE_L3 GAMEPAD_BUTTON_LEFT_THUMB
+    #define TOUCHE_R3 GAMEPAD_BUTTON_RIGHT_THUMB
+
+    #define START GAMEPAD_BUTTON_MIDDLE_RIGHT
+    #define SELECT GAMEPAD_BUTTON_MIDDLE_LEFT
+    #define INCONNU GAMEPAD_BUTTON_UNKNOWN
+
+// Macros pour savoir si on est en mode manette ou clavier
+    #define CLAVIER 0
+    #define MANETTE 1
+    
+// Definit les structures propres à la manette, étant une partie optionnelle du projet, elle ne se retrouve pas dans game_structures.h
+    
+    typedef struct AnglesMorts{
+        float x ;
+        float y ;
+    } AnglesMorts ;
+
+    typedef struct JoyStick {
+        AnglesMorts DeadZone ;
+        float x ;
+        float y ;
+    } JoyStick ;
+
+    typedef struct Gachette {
+        AnglesMorts DeadZone ;
+        float val ;
+    } Gachette ;
+
+    typedef struct manette{
+        JoyStick gauche ;
+        JoyStick droit ;
+        Gachette L2 ;
+        Gachette R2 ;
+    } manette ;
+
+// Initialise les angles morts des Joystick et des Gachettes
+manette InitGamepad() ;
+
+// Met à jour la rotation des joysticks et la pression des gachettes
+void UpdateManette(manette* controller) ;
+
+// Vérifie si la moindre touche est pressée ou le moindre joystick tourné
+int IsAnyGamepadInput() ;
+
+// Passer à clavier/souris : TAB ou clic gauche, Passer à manette : START
+int SwitchClavierManette(int mode_actuel) ;
+
+// Fait apparaître/disparaître le curseur selon le mode de saisie
+void AdaptCursor(int mode) ;
+
+#endif

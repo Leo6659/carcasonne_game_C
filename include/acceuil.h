@@ -15,5 +15,6 @@ typedef struct home{
 ecran_acceuil CreerEcranAcceuil(int largeur, int hauteur) ;
 void DessinerEcranAcceuil(ecran_acceuil* screen, Vector2 souris) ;
 int CheckAcceuil(ecran_acceuil* screen) ;
+void CheckAcceuilManette(Vector2* souris, int largeur, int hauteur) ;
 
 #endif

@@ -26,7 +26,7 @@ void Check_Button_State(button* bt, Vector2 mouse){
             if (IsMouseButtonDown(MOUSE_BUTTON_LEFT)) bt->state = 2 ;
             else bt->state = 1 ;
 
-            if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) bt->action = true ;
+            if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)||IsGamepadButtonPressed(0,6) || IsGamepadButtonPressed(0,7)) bt->action = true ;
         }
         else bt->state = 0 ;
 
