@@ -12,6 +12,7 @@
 #include "ecran_jeu.h"
 #include "manette.h"
 #include "raylib.h"
+#include "sriraman.h"
 
 typedef enum {homeMenu = 0, playOptions, game} ecran ;
 
@@ -46,6 +47,10 @@ int main(){
             joueurs[i] = malloc(18) ;
             sprintf(joueurs[i], "joueur %d", i+1) ;
         }
+
+    // Initialisation de l'écran Secret
+        int konami = 0 ;
+        int selection = rand()%11 ;
     
     // Initialisation de l'écran de jeu
         Camera2D camera = { 0 } ;
@@ -145,7 +150,10 @@ int main(){
             case playOptions:
                 GererJoueurs(&SelectScreen,souris,frame_num,key) ;
                 EntrerJoueurs_Draw(&SelectScreen,joueurs, error, frame_num, souris) ;
-                break;
+                
+                if (KonamiCode(&konami))
+                    EcranSriraman(selection) ;
+                break ;
 
             case game :
                 ClearBackground(BROWN) ;
