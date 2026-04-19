@@ -18,11 +18,11 @@ LDFLAGS = $(RAYLIB_DIR)/lib/libraylib.a -lGL -lm -lpthread -ldl -lrt -lX11
 TARGET = $(BIN_DIR)/carcassonne
 TEST_TARGET = $(BIN_DIR)/test_runner
 
-# Toutes les sources
-ALL_SOURCES = $(wildcard $(SRC_DIR)/*.c)
+# Toutes les sources (model / view / controller)
+ALL_SOURCES = $(wildcard $(SRC_DIR)/model/*.c) $(wildcard $(SRC_DIR)/view/*.c) $(wildcard $(SRC_DIR)/controller/*.c)
 
 # Mode normal : on enlève test_runner.c
-SOURCES = $(filter-out $(SRC_DIR)/test_runner.c,$(ALL_SOURCES))
+SOURCES = $(filter-out $(SRC_DIR)/controller/test_runner.c,$(ALL_SOURCES))
 
 # Objets
 OBJS = $(patsubst $(SRC_DIR)/%.c,$(OBJ_DIR)/%.o,$(SOURCES))
@@ -35,7 +35,7 @@ $(TARGET): $(OBJS)
 	$(CC) $(CFLAGS) -o $@ $(OBJS) $(LDFLAGS)
 
 # ===== MODE TEST =====
-TEST_SOURCES = $(filter-out $(SRC_DIR)/main.c,$(ALL_SOURCES))
+TEST_SOURCES = $(filter-out $(SRC_DIR)/controller/main.c,$(ALL_SOURCES))
 TEST_OBJS = $(patsubst $(SRC_DIR)/%.c,$(OBJ_DIR)/%.o,$(TEST_SOURCES))
 
 test: $(TEST_TARGET)
@@ -46,12 +46,12 @@ $(TEST_TARGET): $(TEST_OBJS)
 
 # Compilation
 $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
-	@mkdir -p $(OBJ_DIR)
+	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 # Nettoyage
 clean:
-	rm -f obj/*.o
+	rm -rf $(OBJ_DIR)/model $(OBJ_DIR)/view $(OBJ_DIR)/controller
 	rm -f bin/*
 
 .PHONY: clean
