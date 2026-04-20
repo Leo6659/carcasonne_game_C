@@ -23,9 +23,6 @@ Plateau*  init_plateau(){
 void desallouer_plateau(Plateau  **plateau_jeu)
 {
   for(int i = 0; i < TAILLE_GRILLE; i++) {
-    for(int y= 0 ; y < TAILLE_GRILLE; y++)
-      if((*plateau_jeu)->grille[i][y] != NULL)
-	free((*plateau_jeu)->grille[i][y]);
     free((*plateau_jeu)->grille[i]);
   }
   free((*plateau_jeu)->grille);

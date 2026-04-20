@@ -6,6 +6,7 @@
 #include "model/tuile_parseur.h"
 #include "model/tuile_operations.h"
 #include "model/tuile_validation.h"
+#include "pioche.h"
 #include "view/base.h"
 #include "view/menu.h"
 #include "view/acceuil.h"
@@ -48,8 +49,7 @@ int main(){
 
     Vector2 souris ;
 
-    Tuile* paquet = (Tuile*)malloc(NB_TUILES_TOTAL*sizeof(Tuile)) ; // initialisation pioche
-    parser_charger_tuiles_csv("data/tuiles_base_simplifiees.csv",paquet) ;
+    Pioche* pioche = init_pioche("data/tuiles_base_simplifiees.csv");
 
     /*Tuile** Plateau = (Tuile**)malloc(TAILLE_GRILLE*sizeof(Tuile*)) ; // alloc plateau
     for (int i = 0; i<TAILLE_GRILLE; i++)
@@ -121,5 +121,6 @@ int main(){
 
     UnloadMusicStream(HomeScreen.OST) ;
     UnloadMusicStream(SelectScreen.OST) ;
+    detruire_pioche(&pioche);
     Close() ;
 }

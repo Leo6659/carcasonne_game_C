@@ -46,6 +46,8 @@ typedef struct Zone {
     int meeples[5];
 } Zone;
 
+// Les pointeurs de grille sont observateurs (non-owning).
+// La durée de vie des Tuile* est gérée par la Pioche.
 typedef struct Plateau {
     Tuile*** grille ;
 } Plateau ;
