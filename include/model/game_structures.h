@@ -48,8 +48,9 @@ typedef struct Zone {
 
 // Les pointeurs de grille sont observateurs (non-owning).
 // La durée de vie des Tuile* est gérée par la Pioche.
+// Les pointeurs sont non-owning. Les Tuile* appartiennent a la Pioche.
 typedef struct Plateau {
-    Tuile*** grille ;
+    Tuile* grille[TAILLE_GRILLE][TAILLE_GRILLE];
 } Plateau ;
 
 #endif // GAME_STRUCTURES_H

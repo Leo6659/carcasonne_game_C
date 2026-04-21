@@ -44,12 +44,15 @@ $(TARGET): $(OBJS)
 # ===== MODE TEST =====
 
 TEST_MODEL_SOURCES = \
+	$(SRC_DIR)/model/plateau.c \
+	$(SRC_DIR)/model/plateau_validation.c \
 	$(SRC_DIR)/model/tuile_operations.c \
 	$(SRC_DIR)/model/tuile_parseur.c \
 	$(SRC_DIR)/model/tuile_validation.c \
 	$(SRC_DIR)/model/pioche.c
 
 TEST_SUITE_SOURCES = \
+	tests/plateau/test_plateau.c \
 	tests/tuile/test_tuile_compatibilite.c \
 	tests/tuile/test_tuile_rotation.c \
 	tests/tuile/test_tuile_id.c \

@@ -4,6 +4,7 @@
 #include "tests/tuile/test_tuile_id.h"
 #include "tests/tuile/test_tuile_validation.h"
 #include "tests/tuile/test_tuile_pioche.h"
+#include "tests/plateau/test_plateau.h"
 
 /*
  * --- FUTURS MODULES (decommenter au fur et a mesure) ---
@@ -40,6 +41,12 @@ int main(void) {
 
     resultat_suite = run_suite_tuile_pioche();
     afficher_bilan_suite("tuile_pioche", resultat_suite);
+    total = combiner_resultats(total, resultat_suite);
+
+    printf("\n--- MODULE : PLATEAU ---\n");
+
+    resultat_suite = run_suite_plateau();
+    afficher_bilan_suite("plateau", resultat_suite);
     total = combiner_resultats(total, resultat_suite);
 
     printf("=============================================\n");
