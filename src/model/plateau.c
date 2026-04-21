@@ -20,7 +20,7 @@ Plateau*  init_plateau(){
     return plateau_jeu ;
 }
 
-void desallouer_plateau(Plateau  **plateau_jeu)
+void desallouer_plateau(Plateau **plateau_jeu)
 {
   for(int i = 0; i < TAILLE_GRILLE; i++) {
     free((*plateau_jeu)->grille[i]);
