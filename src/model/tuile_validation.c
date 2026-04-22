@@ -37,11 +37,35 @@ int validation_bord_droite(Tuile* grille[TAILLE_GRILLE][TAILLE_GRILLE], int x, i
     return terrains_sont_compatibles(grille[x][y]->droite, grille[x+1][y]->gauche);
 }
 
-int validation_placement_autorise(Tuile* grille[TAILLE_GRILLE][TAILLE_GRILLE], int x, int y) {
-    if (validation_tuile_est_isolee(grille, x, y)) return 0;
-    
-    return validation_bord_haut(grille, x, y) &&
-           validation_bord_bas(grille, x, y) &&
-           validation_bord_gauche(grille, x, y) &&
-           validation_bord_droite(grille, x, y);
+int validation_placement_autorise(
+    Tuile* grille[TAILLE_GRILLE][TAILLE_GRILLE],
+    const Tuile* tuile_a_poser,
+    int x,
+    int y,
+    int est_premiere_tuile
+) {
+    if (tuile_a_poser == NULL) return 0;
+    if (x < 0 || x >= TAILLE_GRILLE || y < 0 || y >= TAILLE_GRILLE) return 0;
+
+    // La case de pose doit être vide
+    if (grille[x][y] != NULL) return 0;
+
+    // Première tuile : autorisée même sans voisin
+    if (est_premiere_tuile == 1) return 1;
+
+    // On place temporairement la tuile pour réutiliser les validations de bords existantes
+    grille[x][y] = (Tuile*)tuile_a_poser;
+
+    int ok = 1;
+    if (validation_tuile_est_isolee(grille, x, y)) {
+        ok = 0;
+    } else {
+        ok = validation_bord_haut(grille, x, y) &&
+             validation_bord_bas(grille, x, y) &&
+             validation_bord_gauche(grille, x, y) &&
+             validation_bord_droite(grille, x, y);
+    }
+
+    grille[x][y] = NULL;
+    return ok;
 }
