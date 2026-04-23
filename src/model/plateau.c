@@ -2,7 +2,7 @@
 #include <string.h>
 
 #include "model/game_structures.h"
-#include "plateau.h"
+#include "model/plateau.h"
 
 Plateau* init_plateau() {
     Plateau* plateau_jeu = (Plateau*)malloc(sizeof(Plateau));

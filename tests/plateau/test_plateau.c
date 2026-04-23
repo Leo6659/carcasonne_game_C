@@ -4,8 +4,8 @@
 
 #include "model/game_structures.h"
 #include "model/tuile_validation.h"
-#include "plateau.h"
-#include "plateau_validation.h"
+#include "model/plateau.h"
+#include "model/plateau_validation.h"
 
 static Tuile tuile_make(TypeTerrain h, TypeTerrain b, TypeTerrain g, TypeTerrain d) {
     Tuile t;

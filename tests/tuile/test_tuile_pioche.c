@@ -1,7 +1,7 @@
 #include "tests/test_utils.h"
 
 #include "model/game_structures.h"
-#include "pioche.h"
+#include "model/pioche.h"
 
 TestResult run_suite_tuile_pioche(void) {
     TestResult res = {0, 0};

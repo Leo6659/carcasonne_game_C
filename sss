@@ -1,0 +1,67 @@
+ Makefile                                   | 180 [32m+++++++++++++++++++++++++++++++++++++++++++++++++[m[31m------------------------[m
+ bin/carcassonne                            | Bin [31m1713400[m -> [32m1728456[m bytes
+ bin/test_runner                            | Bin [31m0[m -> [32m80952[m bytes
+ include/model/game_structures.h            |  13 [32m+++[m[31m---[m
+ include/model/pioche.h                     |   6 [32m+++[m
+ include/model/tuile_operations.h           |   6 [32m++[m[31m-[m
+ include/model/tuile_validation.h           |   8 [32m+++[m[31m-[m
+ include/pioche.h                           |  17 [32m+++++++[m
+ include/plateau.h                          |  23 [32m++++++++++[m
+ include/plateau_validation.h               |  10 [32m+++++[m
+ obj/acceuil.o                              | Bin [31m12512[m -> [32m0[m bytes
+ obj/base.o                                 | Bin [31m6728[m -> [32m0[m bytes
+ obj/button.o                               | Bin [31m8584[m -> [32m0[m bytes
+ obj/controller/main.o                      | Bin [31m17120[m -> [32m18752[m bytes
+ obj/controller/test_runner.o               | Bin [31m10608[m -> [32m0[m bytes
+ obj/ecran_jeu.o                            | Bin [31m6976[m -> [32m0[m bytes
+ obj/ecran_selection.o                      | Bin [31m22376[m -> [32m0[m bytes
+ obj/main.o                                 | Bin [31m17056[m -> [32m0[m bytes
+ obj/menu.o                                 | Bin [31m10048[m -> [32m0[m bytes
+ obj/model/pioche.o                         | Bin [31m0[m -> [32m7096[m bytes
+ obj/model/plateau.o                        | Bin [31m6496[m -> [32m11032[m bytes
+ obj/model/plateau_validation.o             | Bin [31m0[m -> [32m6152[m bytes
+ obj/model/tuile_operations.o               | Bin [31m5816[m -> [32m7856[m bytes
+ obj/model/tuile_parseur.o                  | Bin [31m12032[m -> [32m13024[m bytes
+ obj/model/tuile_validation.o               | Bin [31m8160[m -> [32m8616[m bytes
+ obj/plateau.o                              | Bin [31m6480[m -> [32m0[m bytes
+ obj/test_runner.o                          | Bin [31m10584[m -> [32m0[m bytes
+ obj/tests/model/pioche.o                   | Bin [31m0[m -> [32m7096[m bytes
+ obj/tests/model/plateau.o                  | Bin [31m0[m -> [32m11032[m bytes
+ obj/tests/model/plateau_validation.o       | Bin [31m0[m -> [32m6152[m bytes
+ obj/tests/model/tuile_operations.o         | Bin [31m0[m -> [32m7856[m bytes
+ obj/tests/model/tuile_parseur.o            | Bin [31m0[m -> [32m13024[m bytes
+ obj/tests/model/tuile_validation.o         | Bin [31m0[m -> [32m8616[m bytes
+ obj/tests/plateau/test_plateau.o           | Bin [31m0[m -> [32m29256[m bytes
+ obj/tests/test_runner.o                    | Bin [31m0[m -> [32m7920[m bytes
+ obj/tests/tuile/test_tuile_compatibilite.o | Bin [31m0[m -> [32m9760[m bytes
+ obj/tests/tuile/test_tuile_id.o            | Bin [31m0[m -> [32m13352[m bytes
+ obj/tests/tuile/test_tuile_pioche.o        | Bin [31m0[m -> [32m11416[m bytes
+ obj/tests/tuile/test_tuile_rotation.o      | Bin [31m0[m -> [32m12920[m bytes
+ obj/tests/tuile/test_tuile_validation.o    | Bin [31m0[m -> [32m18584[m bytes
+ obj/text.o                                 | Bin [31m5224[m -> [32m0[m bytes
+ obj/tuile_operations.o                     | Bin [31m5800[m -> [32m0[m bytes
+ obj/tuile_parseur.o                        | Bin [31m12008[m -> [32m0[m bytes
+ obj/tuile_validation.o                     | Bin [31m8144[m -> [32m0[m bytes
+ src/controller/main.c                      |  34 [32m+++++++++[m[31m-----[m
+ src/controller/test_runner.c               | 169 [32m++++++++++++++[m[31m------------------------------------------------------[m
+ src/model/pioche.c                         |  35 [32m+++++++++++++++[m
+ src/model/plateau.c                        | 145 [32m+++++++++++++++++++++++++++++++++++++++++++++[m[31m--------------[m
+ src/model/plateau_validation.c             |  41 [32m+++++++++++++++++[m
+ src/model/tuile_operations.c               |  33 [32m+++++++++++[m[31m---[m
+ src/model/tuile_parseur.c                  | 261 [32m+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++[m[31m---------------------------[m
+ src/model/tuile_validation.c               |  38 [32m+++++++++++++[m[31m---[m
+ tests/plateau/test_plateau.c               | 128 [32m++++++++++++++++++++++++++++++++++++++++++++++++++++[m
+ tests/plateau/test_plateau.h               |   8 [32m++++[m
+ tests/test_runner.c                        |  61 [32m+++++++++++++++++++++++++[m
+ tests/test_utils.h                         |  47 [32m+++++++++++++++++++[m
+ tests/tuile/test_tuile_compatibilite.c     |  29 [32m++++++++++++[m
+ tests/tuile/test_tuile_compatibilite.h     |   8 [32m++++[m
+ tests/tuile/test_tuile_id.c                |  64 [32m++++++++++++++++++++++++++[m
+ tests/tuile/test_tuile_id.h                |   8 [32m++++[m
+ tests/tuile/test_tuile_pioche.c            |  37 [32m+++++++++++++++[m
+ tests/tuile/test_tuile_pioche.h            |   8 [32m++++[m
+ tests/tuile/test_tuile_rotation.c          |  65 [32m+++++++++++++++++++++++++++[m
+ tests/tuile/test_tuile_rotation.h          |   8 [32m++++[m
+ tests/tuile/test_tuile_validation.c        | 106 [32m+++++++++++++++++++++++++++++++++++++++++++[m
+ tests/tuile/test_tuile_validation.h        |   8 [32m++++[m
+ 66 files changed, 1281 insertions(+), 323 deletions(-)
