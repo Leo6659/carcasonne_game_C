@@ -7,19 +7,12 @@
 #include "tests/plateau/test_plateau.h"
 #include "tests/zones/test_zones.h"
 
-/*
- * --- FUTURS MODULES (decommenter au fur et a mesure) ---
- * #include "plateau/test_plateau.h"
- * #include "zones/test_zones.h"
- * #include "scoring/test_scoring.h"
- */
-
 int main(void) {
     TestResult total = (TestResult){0, 0};
     TestResult resultat_suite;
 
     printf("=============================================\n");
-    printf("   CARCASSONNE - TESTS AUTOMATISES           \n");
+    printf("   CARCASSONNE - TESTS AUTOMATISES\n");
     printf("=============================================\n");
 
     printf("\n--- MODULE : TUILE ---\n");

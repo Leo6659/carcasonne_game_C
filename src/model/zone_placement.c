@@ -15,7 +15,11 @@ static TypeTerrain zone_obtenir_terrain_slot(const Tuile* tuile, SlotTuile slot)
 }
 
 static void zone_logger_fermeture(Zone* z) {
+#ifdef VERBOSE
     printf("Zone fermee : type=%d taille=%d\n", z->type, z->taille);
+#else
+    (void)z;
+#endif
 }
 
 static int zone_abbaye_est_entouree(const Plateau* plateau, int x, int y) {
