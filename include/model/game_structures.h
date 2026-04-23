@@ -38,14 +38,6 @@ typedef struct Meeple {
     int id_joueur ;
 } Meeple ;
 
-typedef struct Zone {
-    TypeTerrain type;
-    int taille;
-    int bords_ouverts;
-    int blasons;
-    int meeples[5];
-} Zone;
-
 // Les pointeurs de grille sont observateurs (non-owning).
 // La durée de vie des Tuile* est gérée par la Pioche.
 // Les pointeurs sont non-owning. Les Tuile* appartiennent a la Pioche.
