@@ -1,6 +1,6 @@
 #include <stdio.h>
 
-#include "joueur.h"
+#include "model/joueur.h"
 
 static int partie_id_joueur_valide(const Partie* p, int id_joueur) {
     return p != NULL && id_joueur >= 0 && id_joueur < p->nb_joueurs;

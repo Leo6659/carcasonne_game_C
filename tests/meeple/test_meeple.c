@@ -2,8 +2,8 @@
 
 #include "tests/test_utils.h"
 
-#include "joueur.h"
-#include "meeple.h"
+#include "model/joueur.h"
+#include "model/meeple.h"
 #include "model/game_structures.h"
 #include "model/plateau.h"
 #include "model/zone.h"
