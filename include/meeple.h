@@ -5,11 +5,12 @@
 #include "model/plateau.h"
 #include "model/zone.h"
 #include "model/zone_identification.h"
-#include "model/zone_placement.h"
+
+typedef struct PlateauZones PlateauZones;
 
 #define MEEPLES_POSES_MAX (NB_JOUEURS_MAX * NB_MEEPLES_INITIAL)
 
-typedef struct {
+typedef struct MeeplePos {
     int       id_joueur;
     int       x;
     int       y;
@@ -18,7 +19,7 @@ typedef struct {
     int       actif;
 } MeeplePos;
 
-typedef struct {
+typedef struct MeepleRegistre {
     MeeplePos meeples[MEEPLES_POSES_MAX];
     int       nb_actifs;
 } MeepleRegistre;

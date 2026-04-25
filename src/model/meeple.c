@@ -3,45 +3,20 @@
 
 #include "meeple.h"
 
-static int meeple_id_joueur_valide(const Partie* partie, int id_joueur) {
-    return partie != NULL && id_joueur >= 0 && id_joueur < partie->nb_joueurs;
-}
+static int meeple_zone_est_libre(Zone* zone) {
+    Zone* racine;
+    int somme_meeples = 0;
 
-static int meeple_slot_valide(SlotTuile slot) {
-    return slot >= SLOT_HAUT && slot <= SLOT_CENTRE;
-}
-
-static Zone* meeple_obtenir_zone(PlateauZones* pz, int x, int y, SlotTuile slot) {
-    int idx_x;
-    int idx_y;
-    Zone* zone;
-
-    if (pz == NULL || !plateau_coordonnees_valides(x, y) || !meeple_slot_valide(slot)) {
-        return NULL;
-    }
-
-    idx_x = plateau_log_vers_idx(x);
-    idx_y = plateau_log_vers_idx(y);
-    zone = pz->zones[idx_y][idx_x].slots[slot];
     if (zone == NULL) {
-        return NULL;
+        return 0;
     }
 
-    return zone_trouver_racine(zone);
-}
-
-static int meeple_zone_est_revendiquee(const Zone* zone) {
-    if (zone == NULL) {
-        return 1;
-    }
-
+    racine = zone_trouver_racine(zone);
     for (int i = 0; i < NB_JOUEURS_MAX; i++) {
-        if (zone->meeples[i] > 0) {
-            return 1;
-        }
+        somme_meeples += racine->meeples[i];
     }
 
-    return 0;
+    return somme_meeples == 0;
 }
 
 static MeeplePos* meeple_trouver_slot_libre(MeepleRegistre* reg) {
@@ -75,25 +50,39 @@ int meeple_poser(
     int             y,
     SlotTuile       slot
 ) {
-    Joueur* joueur;
-    Zone* zone;
+    int idx_x;
+    int idx_y;
+    ZonesLocales zones_locales;
+    Zone* cible;
+    Zone* racine;
     MeeplePos* emplacement;
 
     if (reg == NULL || partie == NULL || pz == NULL) {
         return 0;
     }
 
-    if (!meeple_id_joueur_valide(partie, id_joueur)) {
+    if (id_joueur < 0 || id_joueur >= NB_JOUEURS_MAX) {
         return 0;
     }
 
-    joueur = &partie->joueurs[id_joueur];
-    if (!joueur_a_meeple_disponible(joueur)) {
+    if (!joueur_a_meeple_disponible(&partie->joueurs[id_joueur])) {
         return 0;
     }
 
-    zone = meeple_obtenir_zone(pz, x, y, slot);
-    if (zone == NULL || meeple_zone_est_revendiquee(zone)) {
+    if (!plateau_coordonnees_valides(x, y) || slot < SLOT_HAUT || slot > SLOT_CENTRE) {
+        return 0;
+    }
+
+    idx_x = plateau_log_vers_idx(x);
+    idx_y = plateau_log_vers_idx(y);
+    zones_locales = pz->zones[idx_y][idx_x];
+    cible = zones_locales.slots[slot];
+
+    if (cible == NULL) {
+        return 0;
+    }
+
+    if (!meeple_zone_est_libre(cible)) {
         return 0;
     }
 
@@ -102,16 +91,17 @@ int meeple_poser(
         return 0;
     }
 
+    racine = zone_trouver_racine(cible);
     emplacement->id_joueur = id_joueur;
     emplacement->x = x;
     emplacement->y = y;
     emplacement->slot = slot;
-    emplacement->zone = zone;
+    emplacement->zone = cible;
     emplacement->actif = 1;
 
-    zone->meeples[id_joueur]++;
-    joueur->meeples_restants--;
     reg->nb_actifs++;
+    partie->joueurs[id_joueur].meeples_restants--;
+    racine->meeples[id_joueur]++;
 
     return 1;
 }
@@ -126,30 +116,32 @@ void meeple_restituer_zone(MeepleRegistre* reg, Partie* partie, Zone* zone) {
     racine = zone_trouver_racine(zone);
 
     for (int i = 0; i < MEEPLES_POSES_MAX; i++) {
-        MeeplePos* meeple = &reg->meeples[i];
+        MeeplePos* mp = &reg->meeples[i];
 
-        if (!meeple->actif || meeple->zone == NULL) {
+        if (!mp->actif || mp->zone == NULL) {
             continue;
         }
 
-        if (zone_trouver_racine(meeple->zone) != racine) {
+        if (zone_trouver_racine(mp->zone) != racine) {
             continue;
         }
 
-        if (meeple_id_joueur_valide(partie, meeple->id_joueur) && racine->meeples[meeple->id_joueur] > 0) {
-            racine->meeples[meeple->id_joueur]--;
-            joueur_restituer_meeples(partie, meeple->id_joueur, 1);
+        if (mp->id_joueur >= 0 && mp->id_joueur < NB_JOUEURS_MAX) {
+            joueur_restituer_meeples(partie, mp->id_joueur, 1);
         }
-
-        meeple->actif = 0;
+        mp->actif = 0;
         reg->nb_actifs--;
+    }
+
+    for (int i = 0; i < NB_JOUEURS_MAX; i++) {
+        racine->meeples[i] = 0;
     }
 }
 
 int meeple_nb_poses(const MeepleRegistre* reg, int id_joueur) {
     int nb_poses = 0;
 
-    if (reg == NULL || id_joueur < 0 || id_joueur >= NB_JOUEURS_MAX) {
+    if (reg == NULL) {
         return 0;
     }
 
@@ -177,11 +169,10 @@ void meeple_registre_afficher_debug(const MeepleRegistre* reg) {
             continue;
         }
 
-        printf("  Meeple joueur=%d tuile=(%d,%d) slot=%d zone=%d\n",
+        printf("  Joueur %d -> (%d,%d) slot=%d\n",
                meeple->id_joueur,
                meeple->x,
                meeple->y,
-               meeple->slot,
-               meeple->zone != NULL ? zone_trouver_racine(meeple->zone)->id : -1);
+               meeple->slot);
     }
 }

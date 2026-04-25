@@ -1,5 +1,4 @@
-#include <stdio.h>
-
+#include "meeple.h"
 #include "model/zone_placement.h"
 #include "model/tuile_validation.h"
 
@@ -12,14 +11,6 @@ static TypeTerrain zone_obtenir_terrain_slot(const Tuile* tuile, SlotTuile slot)
         case SLOT_CENTRE: return tuile->centre;
         default: return TERRAIN_INCONNU;
     }
-}
-
-static void zone_logger_fermeture(Zone* z) {
-#ifdef VERBOSE
-    printf("Zone fermee : type=%d taille=%d\n", z->type, z->taille);
-#else
-    (void)z;
-#endif
 }
 
 static int zone_abbaye_est_entouree(const Plateau* plateau, int x, int y) {
@@ -39,6 +30,8 @@ static int zone_abbaye_est_entouree(const Plateau* plateau, int x, int y) {
 static void zone_verifier_fermeture_abbaye(
     const Plateau* plateau,
     const PlateauZones* pz,
+    MeepleRegistre* reg,
+    Partie* partie,
     int x,
     int y
 ) {
@@ -61,17 +54,21 @@ static void zone_verifier_fermeture_abbaye(
     if (!zone_abbaye_est_entouree(plateau, x, y)) return;
 
     racine->est_fermee = 1;
-    zone_logger_fermeture(racine);
-    // TODO: appeler scoring_zone_fermee(z, joueurs)
+    if (reg != NULL && partie != NULL) {
+        meeple_restituer_zone(reg, partie, racine);
+    }
+    // TODO: scoring_zone_fermee(z, partie)
 }
 
 void zone_poser_tuile(
-    const Plateau* plateau,
-    PlateauZones* pz,
-    ZonePool* pool,
-    const Tuile* tuile,
-    int x,
-    int y
+    const Plateau*  plateau,
+    PlateauZones*   pz,
+    ZonePool*       pool,
+    const Tuile*    tuile,
+    int             x,
+    int             y,
+    MeepleRegistre* reg,
+    Partie*         partie
 ) {
     static const SlotTuile slots_nouvelle[4] = {
         SLOT_HAUT, SLOT_BAS, SLOT_GAUCHE, SLOT_DROITE
@@ -158,20 +155,22 @@ void zone_poser_tuile(
 
         if (z->type == ZONE_ABBAYE) continue;
 
-        if (zone_est_fermee(z) && !z->est_fermee) {
-            z->est_fermee = 1;
-            zone_logger_fermeture(z);
-            // TODO: appeler scoring_zone_fermee(z, joueurs)
+        if (zone_est_fermee(z) && !zone_trouver_racine(z)->est_fermee) {
+            zone_trouver_racine(z)->est_fermee = 1;
+            if (reg != NULL && partie != NULL) {
+                meeple_restituer_zone(reg, partie, z);
+            }
+            // TODO: scoring_zone_fermee(z, partie)
         }
     }
 
-    zone_verifier_fermeture_abbaye(plateau, pz, x, y);
-    zone_verifier_fermeture_abbaye(plateau, pz, x, y + 1);
-    zone_verifier_fermeture_abbaye(plateau, pz, x, y - 1);
-    zone_verifier_fermeture_abbaye(plateau, pz, x - 1, y);
-    zone_verifier_fermeture_abbaye(plateau, pz, x + 1, y);
-    zone_verifier_fermeture_abbaye(plateau, pz, x - 1, y + 1);
-    zone_verifier_fermeture_abbaye(plateau, pz, x + 1, y + 1);
-    zone_verifier_fermeture_abbaye(plateau, pz, x - 1, y - 1);
-    zone_verifier_fermeture_abbaye(plateau, pz, x + 1, y - 1);
+    zone_verifier_fermeture_abbaye(plateau, pz, reg, partie, x, y);
+    zone_verifier_fermeture_abbaye(plateau, pz, reg, partie, x, y + 1);
+    zone_verifier_fermeture_abbaye(plateau, pz, reg, partie, x, y - 1);
+    zone_verifier_fermeture_abbaye(plateau, pz, reg, partie, x - 1, y);
+    zone_verifier_fermeture_abbaye(plateau, pz, reg, partie, x + 1, y);
+    zone_verifier_fermeture_abbaye(plateau, pz, reg, partie, x - 1, y + 1);
+    zone_verifier_fermeture_abbaye(plateau, pz, reg, partie, x + 1, y + 1);
+    zone_verifier_fermeture_abbaye(plateau, pz, reg, partie, x - 1, y - 1);
+    zone_verifier_fermeture_abbaye(plateau, pz, reg, partie, x + 1, y - 1);
 }

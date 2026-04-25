@@ -9,7 +9,7 @@ typedef enum {
     JOUEUR_BOT
 } TypeJoueur;
 
-typedef struct {
+typedef struct Joueur {
     int        id;
     char       nom[32];
     TypeJoueur type;
@@ -17,7 +17,7 @@ typedef struct {
     int        meeples_restants;
 } Joueur;
 
-typedef struct {
+typedef struct Partie {
     Joueur joueurs[NB_JOUEURS_MAX];
     int    nb_joueurs;
     int    joueur_actif;
