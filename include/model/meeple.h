@@ -1,7 +1,7 @@
 #ifndef MEEPLE_H
 #define MEEPLE_H
 
-#include "joueur.h"
+#include "model/joueur.h"
 #include "model/plateau.h"
 #include "model/zone.h"
 #include "model/zone_identification.h"

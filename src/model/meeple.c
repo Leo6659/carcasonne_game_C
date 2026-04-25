@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 
-#include "meeple.h"
+#include "model/meeple.h"
 #include "model/zone_placement.h"
 
 static int meeple_zone_est_libre(Zone* zone) {
