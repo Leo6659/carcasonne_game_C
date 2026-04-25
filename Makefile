@@ -41,12 +41,15 @@ TEST_MODEL_SOURCES = \
 	$(SRC_DIR)/model/tuile_parseur.c \
 	$(SRC_DIR)/model/tuile_validation.c \
 	$(SRC_DIR)/model/pioche.c \
+	$(SRC_DIR)/model/joueur.c \
+	$(SRC_DIR)/model/meeple.c \
 	$(SRC_DIR)/model/zone.c \
 	$(SRC_DIR)/model/zone_identification.c \
 	$(SRC_DIR)/model/zone_placement.c
 
 TEST_SUITE_SOURCES = \
 	tests/plateau/test_plateau.c \
+	tests/meeple/test_meeple.c \
 	tests/zones/test_zones.c \
 	tests/tuile/test_tuile_compatibilite.c \
 	tests/tuile/test_tuile_rotation.c \
