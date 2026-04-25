@@ -1,3 +1,5 @@
+#include <stddef.h>
+
 #include "meeple.h"
 #include "model/zone_placement.h"
 #include "model/tuile_validation.h"
