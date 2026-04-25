@@ -1,6 +1,6 @@
 #include <string.h>
 
-#include "zone.h"
+#include "model/zone.h"
 
 void zone_pool_init(ZonePool* pool) {
     memset(pool, 0, sizeof(ZonePool));

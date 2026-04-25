@@ -4,9 +4,9 @@
 
 #include "model/game_structures.h"
 #include "model/plateau.h"
-#include "zone.h"
-#include "zone_identification.h"
-#include "zone_placement.h"
+#include "model/zone.h"
+#include "model/zone_identification.h"
+#include "model/zone_placement.h"
 
 static Tuile tuile_make5(
     TypeTerrain h,
@@ -42,7 +42,7 @@ static void poser_tuile_avec_zones(
     int y
 ) {
     plateau_placer_tuile(plateau, tuile, x, y);
-    zone_poser_tuile(plateau, pz, pool, tuile, x, y);
+    zone_poser_tuile(plateau, pz, pool, tuile, x, y, NULL, NULL);
 }
 
 TestResult run_suite_zones(void) {

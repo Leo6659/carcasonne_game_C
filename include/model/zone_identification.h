@@ -1,7 +1,7 @@
 #ifndef ZONE_IDENTIFICATION_H
 #define ZONE_IDENTIFICATION_H
 
-#include "zone.h"
+#include "model/zone.h"
 #include "model/game_structures.h"
 
 typedef enum {
