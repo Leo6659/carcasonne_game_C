@@ -8,32 +8,43 @@ typedef struct {
     int totaux;
 } TestResult;
 
-// EXPECT_EQUAL(expr, attendu, nom, res)
-// - res doit être un pointeur vers TestResult (ex: &res)
-#define EXPECT_EQUAL(expr, attendu, nom, res)                              \
-    do {                                                                   \
-        (res)->totaux++;                                                   \
-        int _obtenu = (int)(expr);                                         \
-        int _attendu = (int)(attendu);                                     \
-        if (_obtenu == _attendu) {                                         \
-            (res)->reussis++;                                              \
-            printf("[ \033[1;32mOK\033[0m ] %-40s\n", (nom));              \
-        } else {                                                           \
-            printf("[\033[1;31mFAIL\033[0m] %-40s (Attendu: %d, Obtenu: %d)\n", \
-                   (nom), _attendu, _obtenu);                              \
-        }                                                                  \
+#ifdef VERBOSE
+#define EXPECT_EQUAL(expr, attendu, nom, res)                                  \
+    do {                                                                       \
+        int _obtenu = (int)(expr);                                             \
+        int _attendu = (int)(attendu);                                         \
+        (res)->totaux++;                                                       \
+        if (_obtenu == _attendu) {                                             \
+            (res)->reussis++;                                                  \
+            printf("  [ \033[1;32mOK\033[0m ] %s\n", (nom));                   \
+        } else {                                                               \
+            printf("  [\033[1;31mFAIL\033[0m] %s (Attendu: %d, Obtenu: %d)\n", \
+                   (nom), _attendu, _obtenu);                                  \
+        }                                                                      \
     } while (0)
+#else
+#define EXPECT_EQUAL(expr, attendu, nom, res) \
+    do {                                      \
+        int _obtenu = (int)(expr);            \
+        int _attendu = (int)(attendu);        \
+        (void)(nom);                          \
+        (res)->totaux++;                      \
+        if (_obtenu == _attendu) {            \
+            (res)->reussis++;                 \
+        }                                     \
+    } while (0)
+#endif
 
 static inline void afficher_bilan_suite(const char* nom_suite, TestResult res) {
     if (res.totaux == 0) {
-        printf("  %s : 0/0 tests passes\n", nom_suite);
+        printf("  %s : 0/0\n", nom_suite);
         return;
     }
 
     if (res.reussis == res.totaux) {
-        printf("  \033[1;32m%s : %d/%d tests passes\033[0m\n", nom_suite, res.reussis, res.totaux);
+        printf("  \033[1;32m%s : %d/%d\033[0m\n", nom_suite, res.reussis, res.totaux);
     } else {
-        printf("  \033[1;31m%s : %d/%d tests passes\033[0m\n", nom_suite, res.reussis, res.totaux);
+        printf("  \033[1;31m%s : %d/%d\033[0m\n", nom_suite, res.reussis, res.totaux);
     }
 }
 

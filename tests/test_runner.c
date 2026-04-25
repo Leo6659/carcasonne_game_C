@@ -5,20 +5,14 @@
 #include "tests/tuile/test_tuile_validation.h"
 #include "tests/tuile/test_tuile_pioche.h"
 #include "tests/plateau/test_plateau.h"
-
-/*
- * --- FUTURS MODULES (decommenter au fur et a mesure) ---
- * #include "plateau/test_plateau.h"
- * #include "zones/test_zones.h"
- * #include "scoring/test_scoring.h"
- */
+#include "tests/zones/test_zones.h"
 
 int main(void) {
     TestResult total = (TestResult){0, 0};
     TestResult resultat_suite;
 
     printf("=============================================\n");
-    printf("   CARCASSONNE - TESTS AUTOMATISES           \n");
+    printf("   CARCASSONNE - TESTS AUTOMATISES\n");
     printf("=============================================\n");
 
     printf("\n--- MODULE : TUILE ---\n");
@@ -47,6 +41,12 @@ int main(void) {
 
     resultat_suite = run_suite_plateau();
     afficher_bilan_suite("plateau", resultat_suite);
+    total = combiner_resultats(total, resultat_suite);
+
+    printf("\n--- MODULE : ZONES ---\n");
+
+    resultat_suite = run_suite_zones();
+    afficher_bilan_suite("zones", resultat_suite);
     total = combiner_resultats(total, resultat_suite);
 
     printf("=============================================\n");

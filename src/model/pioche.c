@@ -1,6 +1,6 @@
 #include <stdlib.h>
 
-#include "pioche.h"
+#include "model/pioche.h"
 #include "model/tuile_parseur.h"
 #include "model/tuile_operations.h"
 

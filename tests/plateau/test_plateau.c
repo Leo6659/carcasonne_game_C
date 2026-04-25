@@ -4,8 +4,8 @@
 
 #include "model/game_structures.h"
 #include "model/tuile_validation.h"
-#include "plateau.h"
-#include "plateau_validation.h"
+#include "model/plateau.h"
+#include "model/plateau_validation.h"
 
 static Tuile tuile_make(TypeTerrain h, TypeTerrain b, TypeTerrain g, TypeTerrain d) {
     Tuile t;
@@ -33,6 +33,7 @@ TestResult run_suite_plateau(void) {
     TestResult res = {0, 0};
     Plateau p;
     Tuile* voisins[4];
+    Tuile* voisins8[8];
     Coord2D cases[4 * NB_TUILES_TOTAL];
 
     plateau_reset(&p);
@@ -63,6 +64,13 @@ TestResult run_suite_plateau(void) {
 
     {
         Tuile haut = tuile_make(TERRAIN_PRE, TERRAIN_PRE, TERRAIN_PRE, TERRAIN_PRE);
+        Tuile bas = tuile_make(TERRAIN_PRE, TERRAIN_PRE, TERRAIN_PRE, TERRAIN_PRE);
+        Tuile gauche = tuile_make(TERRAIN_PRE, TERRAIN_PRE, TERRAIN_PRE, TERRAIN_PRE);
+        Tuile droite = tuile_make(TERRAIN_PRE, TERRAIN_PRE, TERRAIN_PRE, TERRAIN_PRE);
+        Tuile haut_gauche = tuile_make(TERRAIN_PRE, TERRAIN_PRE, TERRAIN_PRE, TERRAIN_PRE);
+        Tuile haut_droite = tuile_make(TERRAIN_PRE, TERRAIN_PRE, TERRAIN_PRE, TERRAIN_PRE);
+        Tuile bas_gauche = tuile_make(TERRAIN_PRE, TERRAIN_PRE, TERRAIN_PRE, TERRAIN_PRE);
+        Tuile bas_droite = tuile_make(TERRAIN_PRE, TERRAIN_PRE, TERRAIN_PRE, TERRAIN_PRE);
 
         plateau_reset(&p);
         plateau_get_voisins(&p, 0, 0, voisins);
@@ -77,6 +85,50 @@ TestResult run_suite_plateau(void) {
         EXPECT_EQUAL(voisins[1] == NULL, 1, "Plateau : voisin bas reste NULL", &res);
         EXPECT_EQUAL(voisins[2] == NULL, 1, "Plateau : voisin gauche reste NULL", &res);
         EXPECT_EQUAL(voisins[3] == NULL, 1, "Plateau : voisin droite reste NULL", &res);
+
+        plateau_reset(&p);
+        plateau_get_voisins_8(&p, 0, 0, voisins8);
+        EXPECT_EQUAL(voisins8[0] == NULL, 1, "Plateau : voisin8 haut NULL sur plateau vide", &res);
+        EXPECT_EQUAL(voisins8[1] == NULL, 1, "Plateau : voisin8 bas NULL sur plateau vide", &res);
+        EXPECT_EQUAL(voisins8[2] == NULL, 1, "Plateau : voisin8 gauche NULL sur plateau vide", &res);
+        EXPECT_EQUAL(voisins8[3] == NULL, 1, "Plateau : voisin8 droite NULL sur plateau vide", &res);
+        EXPECT_EQUAL(voisins8[4] == NULL, 1, "Plateau : voisin8 haut-gauche NULL sur plateau vide", &res);
+        EXPECT_EQUAL(voisins8[5] == NULL, 1, "Plateau : voisin8 haut-droite NULL sur plateau vide", &res);
+        EXPECT_EQUAL(voisins8[6] == NULL, 1, "Plateau : voisin8 bas-gauche NULL sur plateau vide", &res);
+        EXPECT_EQUAL(voisins8[7] == NULL, 1, "Plateau : voisin8 bas-droite NULL sur plateau vide", &res);
+
+        EXPECT_EQUAL(plateau_placer_tuile(&p, &haut, 0, 1), 1, "Plateau : placement voisin8 haut en (0,1)", &res);
+        EXPECT_EQUAL(plateau_placer_tuile(&p, &bas, 0, -1), 1, "Plateau : placement voisin8 bas en (0,-1)", &res);
+        EXPECT_EQUAL(plateau_placer_tuile(&p, &gauche, -1, 0), 1, "Plateau : placement voisin8 gauche en (-1,0)", &res);
+        EXPECT_EQUAL(plateau_placer_tuile(&p, &droite, 1, 0), 1, "Plateau : placement voisin8 droite en (1,0)", &res);
+        EXPECT_EQUAL(plateau_placer_tuile(&p, &haut_gauche, -1, 1), 1, "Plateau : placement voisin8 haut-gauche en (-1,1)", &res);
+        EXPECT_EQUAL(plateau_placer_tuile(&p, &haut_droite, 1, 1), 1, "Plateau : placement voisin8 haut-droite en (1,1)", &res);
+        EXPECT_EQUAL(plateau_placer_tuile(&p, &bas_gauche, -1, -1), 1, "Plateau : placement voisin8 bas-gauche en (-1,-1)", &res);
+        EXPECT_EQUAL(plateau_placer_tuile(&p, &bas_droite, 1, -1), 1, "Plateau : placement voisin8 bas-droite en (1,-1)", &res);
+
+        plateau_get_voisins_8(&p, 0, 0, voisins8);
+        EXPECT_EQUAL(voisins8[0] != NULL, 1, "Plateau : voisin8 haut detecte", &res);
+        EXPECT_EQUAL(voisins8[1] != NULL, 1, "Plateau : voisin8 bas detecte", &res);
+        EXPECT_EQUAL(voisins8[2] != NULL, 1, "Plateau : voisin8 gauche detecte", &res);
+        EXPECT_EQUAL(voisins8[3] != NULL, 1, "Plateau : voisin8 droite detecte", &res);
+        EXPECT_EQUAL(voisins8[4] != NULL, 1, "Plateau : voisin8 haut-gauche detecte", &res);
+        EXPECT_EQUAL(voisins8[5] != NULL, 1, "Plateau : voisin8 haut-droite detecte", &res);
+        EXPECT_EQUAL(voisins8[6] != NULL, 1, "Plateau : voisin8 bas-gauche detecte", &res);
+        EXPECT_EQUAL(voisins8[7] != NULL, 1, "Plateau : voisin8 bas-droite detecte", &res);
+    }
+
+    {
+        Tuile t1 = tuile_make(TERRAIN_PRE, TERRAIN_PRE, TERRAIN_PRE, TERRAIN_PRE);
+        Tuile t2 = tuile_make(TERRAIN_ROUTE, TERRAIN_ROUTE, TERRAIN_ROUTE, TERRAIN_ROUTE);
+        Tuile t3 = tuile_make(TERRAIN_VILLE, TERRAIN_VILLE, TERRAIN_VILLE, TERRAIN_VILLE);
+
+        plateau_reset(&p);
+        EXPECT_EQUAL(plateau_nb_tuiles_posees(&p), 0, "Plateau : 0 tuile posee sur plateau vide", &res);
+
+        EXPECT_EQUAL(plateau_placer_tuile(&p, &t1, 0, 0), 1, "Plateau : placement comptage en (0,0)", &res);
+        EXPECT_EQUAL(plateau_placer_tuile(&p, &t2, 1, 0), 1, "Plateau : placement comptage en (1,0)", &res);
+        EXPECT_EQUAL(plateau_placer_tuile(&p, &t3, 0, 1), 1, "Plateau : placement comptage en (0,1)", &res);
+        EXPECT_EQUAL(plateau_nb_tuiles_posees(&p), 3, "Plateau : 3 tuiles posees apres 3 placements", &res);
     }
 
     {

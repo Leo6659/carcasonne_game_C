@@ -2,8 +2,8 @@
 
 #include "model/game_structures.h"
 #include "model/tuile_validation.h"
-#include "plateau.h"
-#include "plateau_validation.h"
+#include "model/plateau.h"
+#include "model/plateau_validation.h"
 
 int plateau_placement_autorise(const Plateau* p, const Tuile* t,
                                int x, int y, int est_premiere_tuile) {
