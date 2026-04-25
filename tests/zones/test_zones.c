@@ -4,9 +4,9 @@
 
 #include "model/game_structures.h"
 #include "model/plateau.h"
-#include "zone.h"
-#include "zone_identification.h"
-#include "zone_placement.h"
+#include "model/zone.h"
+#include "model/zone_identification.h"
+#include "model/zone_placement.h"
 
 static Tuile tuile_make5(
     TypeTerrain h,

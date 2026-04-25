@@ -2,8 +2,8 @@
 #define ZONE_PLACEMENT_H
 
 #include "model/plateau.h"
-#include "zone.h"
-#include "zone_identification.h"
+#include "model/zone.h"
+#include "model/zone_identification.h"
 #include "model/game_structures.h"
 
 typedef struct {

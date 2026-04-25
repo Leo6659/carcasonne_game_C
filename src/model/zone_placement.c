@@ -1,6 +1,6 @@
 #include <stdio.h>
 
-#include "zone_placement.h"
+#include "model/zone_placement.h"
 #include "model/tuile_validation.h"
 
 static TypeTerrain zone_obtenir_terrain_slot(const Tuile* tuile, SlotTuile slot) {
