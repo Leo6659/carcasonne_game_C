@@ -3,11 +3,6 @@
 #include <string.h>
 #include "manette.h"
 
-#include "ecran_selection.h"
-#include "text.h"
-#include "manette.h"
-#include <string.h>
-
 ecran_select CreerEcranSelect(int largeur, int hauteur){
     //Background
         Image bg = LoadImage("data/images/ecran_selection.png") ; // met l'image d'arrière plan
@@ -161,12 +156,17 @@ int EntrerJoueurs(ecran_select* thisScreen, char** joueurs, int* erreur, char ke
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 int EntrerJoueursManette(ecran_select* this_screen, int combo){
     if (IsGamepadButtonPressed(0,START) && this_screen->nb_pl >= 2 && combo != 10)
 =======
 int EntrerJoueursManette(){
     if (IsGamepadButtonPressed(0,START))
 >>>>>>> bc3e31a (Enorme commit :)
+=======
+int EntrerJoueursManette(ecran_select* this_screen, int combo){
+    if (IsGamepadButtonPressed(0,START) && this_screen->nb_pl >= 2 && combo != 10)
+>>>>>>> 7ec1a62 (avancement du projet)
         return 2 ;
     return 1 ;
 }
