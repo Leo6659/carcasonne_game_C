@@ -8,19 +8,7 @@ ecran_select CreerEcranSelect(int largeur, int hauteur){
         Image bg = LoadImage("data/images/ecran_selection.png") ; // met l'image d'arrière plan
         Texture2D arriere_plan = LoadTextureFromImage(bg) ;
     //OST
-<<<<<<< HEAD
-<<<<<<< HEAD
         Music ost = LoadMusicStream("data/ost/carca.ogg") ;//temporaire
-=======
-<<<<<<< HEAD
-        Music ost = LoadMusicStream("./view/ost/carca.ogg") ;//temporaire
-=======
-        Music ost = LoadMusicStream("data/ost/carca.ogg") ;//temporaire
->>>>>>> c2e394c (Placeholder du Makefile + projet fonctionnel)
->>>>>>> c9da03c (Placeholder du Makefile + projet fonctionnel)
-=======
-        Music ost = LoadMusicStream("data/ost/carca.ogg") ;//temporaire
->>>>>>> 9ffc833 (correction de bugs)
         PlayMusicStream(ost) ;
     //Sfx de taper au clavier
         //Pas pour l'instant
@@ -96,11 +84,6 @@ void GererJoueurs(ecran_select* screen, Vector2 souris, int frame, int caractere
     }
 }
 
-<<<<<<< HEAD
-int Entrer_Joueurs(ecran_select thisScreen, char** joueurs, int* erreur, char key, Vector2 souris){
-    for (int i = 0; i<thisScreen.nb_pl; i++){
-        if(CheckCollisionPointRec(souris,thisScreen.textAreas[i])){
-=======
 int GererJoueursManette(ecran_select* screen, int tmp){
     if (screen->nb_pl < 2){
         if (IsGamepadButtonPressed(0,BAS))
@@ -118,7 +101,6 @@ int GererJoueursManette(ecran_select* screen, int tmp){
 int EntrerJoueurs(ecran_select* thisScreen, char** joueurs, int* erreur, char key, Vector2 souris){
     for (int i = 0; i<thisScreen->nb_pl; i++){
         if(CheckCollisionPointRec(souris,thisScreen->textAreas[i])){
->>>>>>> bc3e31a (Enorme commit :)
             size_t len = strlen(joueurs[i]) ;
             if (IsKeyPressed(KEY_BACKSPACE)){ // gestion de l'effacement
                 if (len > 0){
@@ -138,8 +120,6 @@ int EntrerJoueurs(ecran_select* thisScreen, char** joueurs, int* erreur, char ke
             }
         }
         
-<<<<<<< HEAD
-=======
         if (IsKeyDown(KEY_LEFT_CONTROL)||IsKeyDown(KEY_RIGHT_CONTROL)){ // Ctrl+Entree pour changer le nombre de joueurs
             if (IsKeyPressed(KEY_BACKSPACE)){
                 thisScreen->nb_pl = 0 ;
@@ -147,7 +127,6 @@ int EntrerJoueurs(ecran_select* thisScreen, char** joueurs, int* erreur, char ke
             }
         }
 
->>>>>>> bc3e31a (Enorme commit :)
         if (IsKeyPressed(KEY_ENTER)){
                 return 2 ; // Va à l'écran de jeu
         }
@@ -155,18 +134,8 @@ int EntrerJoueurs(ecran_select* thisScreen, char** joueurs, int* erreur, char ke
     return 1 ; // Retoune l'écran actuel
 }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
 int EntrerJoueursManette(ecran_select* this_screen, int combo){
     if (IsGamepadButtonPressed(0,START) && this_screen->nb_pl >= 2 && combo != 10)
-=======
-int EntrerJoueursManette(){
-    if (IsGamepadButtonPressed(0,START))
->>>>>>> bc3e31a (Enorme commit :)
-=======
-int EntrerJoueursManette(ecran_select* this_screen, int combo){
-    if (IsGamepadButtonPressed(0,START) && this_screen->nb_pl >= 2 && combo != 10)
->>>>>>> 7ec1a62 (avancement du projet)
         return 2 ;
     return 1 ;
 }
