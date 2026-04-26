@@ -15,15 +15,18 @@ bool KonamiCode(int* combo){
         (*combo)++ ;
     else if (IsGamepadButtonPressed(0,ROND) && *combo == 9) // A
         (*combo)++ ;
-    else if (IsGamepadButtonPressed(0,SELECT) && *combo == 10){ // START
+    else if (IsGamepadButtonPressed(0,START) && *combo == 10) // START
         (*combo)++ ;
+    else if ((IsGamepadButtonPressed(0,START)||IsKeyPressed(KEY_ENTER)) && *combo == 11){
+        (*combo) = 0 ;
+        return false ;
     }
     else if (*combo == 11)
         return true ;
     return false ;
 }
 
-void EcranSriraman(int selection){
+void EcranSecret(int selection){
     DrawRectangle(0,0,GetScreenWidth(),GetScreenHeight(),WHITE) ;
     char citations[11][60] = {"\"Dessin vaut mieux que long discours\"", "\"L'union fait la force comme l'union fait la soupe!\"",
         "\"Sois pas radin, Alloue plus d'espace stp\"", "\"Ne soyez pas arbre binaire\"", "\"Petit mange costaud\"", "\"Hakuna Matata\"",
@@ -32,4 +35,5 @@ void EcranSriraman(int selection){
 
     DrawText(citations[selection],500,300,30,BLACK) ;
     DrawText("SRIDHARAN Sriraman",670,360,12,DARKGRAY) ;
+    DrawText("Appuyez sur START ou Entrée pour commencer le jeu", 800,1000,30,BLACK) ;
 }

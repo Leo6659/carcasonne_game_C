@@ -1,11 +1,7 @@
 #include "ecran_selection.h"
 #include "text.h"
 #include <string.h>
-
-#include "ecran_selection.h"
-#include "text.h"
 #include "manette.h"
-#include <string.h>
 
 ecran_select CreerEcranSelect(int largeur, int hauteur){
     //Background
@@ -138,8 +134,8 @@ int EntrerJoueurs(ecran_select* thisScreen, char** joueurs, int* erreur, char ke
     return 1 ; // Retoune l'écran actuel
 }
 
-int EntrerJoueursManette(){
-    if (IsGamepadButtonPressed(0,START))
+int EntrerJoueursManette(ecran_select* this_screen, int combo){
+    if (IsGamepadButtonPressed(0,START) && this_screen->nb_pl >= 2 && combo != 10)
         return 2 ;
     return 1 ;
 }

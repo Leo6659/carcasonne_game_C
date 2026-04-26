@@ -5,7 +5,7 @@
 int terrains_sont_compatibles(TypeTerrain t1, TypeTerrain t2) {
     if (t1 == t2) return 1;
     if ((t1 == TERRAIN_VILLE && t2 == TERRAIN_BLASON) || 
-        (t1 == TERRAIN_BLASON && t2 == TERRAIN_VILLE)) return 1;
+        (t1 == TERRAIN_BLASON && t2 == TERRAIN_VILLE)) return 1 ;
     return 0 ;
 }
 
@@ -18,7 +18,7 @@ int validation_tuile_est_isolee(Tuile*** grille, int x, int y) {
 }
 
 int validation_bord_haut(Tuile*** grille, Tuile* tuile, int x, int y) {
-    if (y - 1 < 0 || grille[y - 1][x] == NULL) return 1;
+    if (y - 1 < 0 || grille[y - 1][x] == NULL) return 1 ;
     return terrains_sont_compatibles(
         tuile->haut,
         grille[y - 1][x]->bas
@@ -26,11 +26,11 @@ int validation_bord_haut(Tuile*** grille, Tuile* tuile, int x, int y) {
 }
 
 int validation_bord_bas(Tuile*** grille, Tuile* tuile, int x, int y) {
-    if (y + 1 >= TAILLE_GRILLE || grille[y + 1][x] == NULL) return 1;
+    if (y + 1 >= TAILLE_GRILLE || grille[y + 1][x] == NULL) return 1 ;
     return terrains_sont_compatibles(
         tuile->bas,
         grille[y + 1][x]->haut
-    );
+    ) ;
 }
 
 int validation_bord_gauche(Tuile*** grille, Tuile* tuile, int x, int y) {

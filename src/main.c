@@ -116,7 +116,7 @@ int main(){
                 pause = PlayPauseMusic(SelectScreen.OST, pause) ;
                 if (mode == CLAVIER)
                     screen = (ecran)EntrerJoueurs(&SelectScreen, joueurs, &error, key, souris) ;
-                else screen = (ecran)EntrerJoueursManette(&SelectScreen, joueurs, &error, key, souris) ;
+                else screen = (ecran)EntrerJoueursManette(&SelectScreen, konami) ;
                 break;
             
             case game:
@@ -152,7 +152,7 @@ int main(){
                 EntrerJoueurs_Draw(&SelectScreen,joueurs, error, frame_num, souris) ;
                 
                 if (KonamiCode(&konami))
-                    EcranSriraman(selection) ;
+                    EcranSecret(selection) ;
                 break ;
 
             case game :
@@ -203,7 +203,8 @@ int main(){
                         
 
                         if((IsMouseButtonPressed(MOUSE_LEFT_BUTTON)
-                        || IsGamepadButtonPressed(0,CROIX) || IsGamepadButtonPressed(0,ROND)) && wait >= 5){
+                        || IsGamepadButtonPressed(0,CROIX) || IsGamepadButtonPressed(0,ROND)) &&
+                        validation_placement_autorise(board->grille, tuile_actuelle, case_board.x, case_board.y) && wait >= 5){
                             PoserTuile(tuile_actuelle,board,souris_monde) ;
                             wait = 0 ;
                             step = 1 ;
