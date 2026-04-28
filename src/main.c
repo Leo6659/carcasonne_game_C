@@ -62,6 +62,7 @@ int main(){
         camera.zoom = 2.0f ;
 
         int tour = 1 ;
+        int joueur_du_tour = 0 ;
 
         Vector2 souris_monde = (Vector2){0,0} ;
 
@@ -98,7 +99,7 @@ int main(){
 
         if (mode == CLAVIER)
             souris = GetMousePosition() ;
-        int key = GetCharPressed() ; //Gère la saisie au clavier de tout le code
+        int key = GetCharPressed() ; // Gère la saisie au clavier de tout le code
 
 //Controller
         switch (screen) {
@@ -122,21 +123,17 @@ int main(){
                 break;
             
             case game:
+                joueur_du_tour = (tour-1) % SelectScreen.nb_pl ;
+
                 if (!joueurs_initialises){
                     liste_joueurs = init_joueurs(joueurs, SelectScreen.nb_pl) ;
                     joueurs_initialises = true ;
                 }
+
                 if (phase == 1){
-                    if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON)|| IsGamepadButtonPressed(0,CROIX)){
-                        phase = 2 ;
-                        if (phase == 1)
-                            step = 0 ;
-                    }
-                    else if (step == 2 && first_time == true){
-                        tuile_actuelle = piocher_tuile(paquet, tour) ;
-                        first_time = false ;
-                    }
+                    phase = GererPhase1(phase,&step,tour,&tuile_actuelle,paquet,&first_time) ;
                 }
+
                 else if (phase == 2){
                     CameraControls(&camera,key,hauteur,largeur) ;
 
@@ -181,9 +178,10 @@ int main(){
                 if (phase == 2){
                     if (mode == MANETTE)
                         UpdateManette(&controller) ;
-                    // Lance la caméra
-                    BeginMode2D(camera) ;
                     if (tour < NB_TUILES_TOTAL){
+                        // Lance la caméra
+                        BeginMode2D(camera) ;
+
                         if (mode == MANETTE)
                             CameraControlsManette(&camera,controller,hauteur,largeur) ;
 
@@ -217,10 +215,13 @@ int main(){
                             // Transparent-Rouge sinon
                             else
                                 AfficherTuileTournee(texture_pack[tuile_actuelle->id-1],pos,tuile_actuelle->rota,RED_TRANSPARENT) ;
-                    }
-                    EndMode2D() ;
+                            EndMode2D() ;
 
-                    AfficherJoueurs(liste_joueurs,SelectScreen.nb_pl,hauteur,largeur) ;
+                            AfficherJoueurs(liste_joueurs,SelectScreen.nb_pl,joueur_du_tour,hauteur,largeur) ;
+                    }
+                    else {
+                        DrawText("Partie Terminée", 100,100,60,BLACK) ;
+                    }
                 }
                 
 

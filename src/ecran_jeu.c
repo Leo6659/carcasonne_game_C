@@ -1,6 +1,7 @@
 #include "ecran_jeu.h"
 #include "game_structures.h"
 #include "tuile_operations.h"
+#include "manette.h"
 #include <stdlib.h>
 #include <stdio.h>
 
@@ -113,6 +114,19 @@ int DrawPhase1(int etape,int* etape_melange, float*t, int largeur_ecran, int hau
     return etape ;
 }
 
+int GererPhase1(int phase, int* step, int tour, Tuile** tuile_actuelle, Tuile* paquet, bool* first_time){
+    if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON) || IsGamepadButtonPressed(0,CROIX)){
+        phase = 2 ;
+        if (phase == 1)
+            *step = 0 ;
+    }
+    else if (*step == 2 && *first_time == true){
+        *tuile_actuelle = piocher_tuile(paquet, tour) ;
+        *first_time = false ;
+    }
+    return phase ;
+}
+
 Vector2 BoardToScreen(int x, int y){
     return (Vector2){
         (x - TAILLE_GRILLE / 2) * TAILLE_IMAGE_TUILE + TAILLE_IMAGE_TUILE/2.0f,
@@ -150,12 +164,12 @@ void AfficherTuileTournee(Texture2D tex, Vector2 destination, int rota, Color co
     DrawTexturePro(tex, source, dest, origin, rota, couleur);
 }
 
-void AfficherJoueurs(Joueur* joueurs, int nombre_joueurs, int hauteur, int largeur){
+void AfficherJoueurs(Joueur* joueurs, int nombre_joueurs, int joueur_du_tour, int hauteur, int largeur){
     // Définir la taille des rectangles
     Vector2 taille_rectangle = {largeur * 0.2, hauteur * 0.1} ;
 
     // Afficher les rectangles et les noms des joueurs
-    for (int i = 0; i < nombre_joueurs; i++) {
+    for (int i = 0; i < nombre_joueurs; i++){
         // Calculer la position des rectangles
         float x_pos = 0 ;
         float y_pos = 0 ;
@@ -177,6 +191,9 @@ void AfficherJoueurs(Joueur* joueurs, int nombre_joueurs, int hauteur, int large
             x_pos = largeur * 0.99 - taille_rectangle.x ;
             y_pos = hauteur * 0.99 - taille_rectangle.y ;
         }
+
+        if (i == joueur_du_tour)
+            DrawRectangle(x_pos - largeur*0.01 ,y_pos - hauteur*0.01 ,taille_rectangle.x + largeur*0.02, taille_rectangle.y + hauteur*0.02, WHITE) ;
 
         // Dessiner le rectangle avec la couleur LIGHTGREEN
         DrawRectangle(x_pos, y_pos, taille_rectangle.x, taille_rectangle.y, LIGHTGREEN) ;
@@ -203,4 +220,81 @@ void AfficherJoueurs(Joueur* joueurs, int nombre_joueurs, int hauteur, int large
         float meeple_y = score_y + text_size + hauteur/216 ;
         DrawText(meeple_text, meeple_x, meeple_y, text_size, BLACK) ;
     }
+}
+
+bool PlacerMeeple(Tuile* tuile_placee, Joueur* joueur, Meeple* meeple_a_placer, int char_pressed, int mode_jeu){
+    if (mode_jeu == MANETTE){
+        if (IsGamepadButtonPressed(0,CROIX)){
+            meeple_a_placer->position_interne = 'B' ;
+            meeple_a_placer->localisation = tuile_placee ;
+            meeple_a_placer->id_joueur = joueur->id ;
+            joueur->meeples_restants -- ;
+            return true ;
+        }
+        if (IsGamepadButtonPressed(0,CARRE)){
+            meeple_a_placer->position_interne = 'G' ;
+            meeple_a_placer->localisation = tuile_placee ;
+            meeple_a_placer->id_joueur = joueur->id ;
+            joueur->meeples_restants -- ;
+            return true ;
+        }
+        if (IsGamepadButtonPressed(0,TRIANGLE)){
+            meeple_a_placer->position_interne = 'H' ;
+            meeple_a_placer->localisation = tuile_placee ;
+            meeple_a_placer->id_joueur = joueur->id ;
+            joueur->meeples_restants -- ;
+            return true ;
+        }
+        if (IsGamepadButtonPressed(0,ROND)){
+            meeple_a_placer->position_interne = 'D' ;
+            meeple_a_placer->localisation = tuile_placee ;
+            meeple_a_placer->id_joueur = joueur->id ;
+            joueur->meeples_restants -- ;
+            return true ;
+        }
+        if (IsGamepadButtonPressed(0,TOUCHE_L3)){
+            meeple_a_placer->position_interne = 'C' ;
+            meeple_a_placer->localisation = tuile_placee ;
+            meeple_a_placer->id_joueur = joueur->id ;
+            joueur->meeples_restants -- ;
+            return true ;
+        }
+    }
+    else {
+        if (char_pressed == 'z' || char_pressed == 'Z'){
+            meeple_a_placer->position_interne = 'H' ;
+            meeple_a_placer->localisation = tuile_placee ;
+            meeple_a_placer->id_joueur = joueur->id ;
+            joueur->meeples_restants -- ;
+        }
+        if (char_pressed == 'q' || char_pressed == 'Q'){
+            meeple_a_placer->position_interne = 'G' ;
+            meeple_a_placer->localisation = tuile_placee ;
+            meeple_a_placer->id_joueur = joueur->id ;
+            joueur->meeples_restants -- ;
+            return true ;
+        }
+        if (char_pressed == 's' || char_pressed == 'S'){
+            meeple_a_placer->position_interne = 'B' ;
+            meeple_a_placer->localisation = tuile_placee ;
+            meeple_a_placer->id_joueur = joueur->id ;
+            joueur->meeples_restants -- ;
+            return true ;
+        }
+        if (char_pressed == 'd' || char_pressed == 'D'){
+            meeple_a_placer->position_interne = 'D' ;
+            meeple_a_placer->localisation = tuile_placee ;
+            meeple_a_placer->id_joueur = joueur->id ;
+            joueur->meeples_restants -- ;
+            return true ;
+        }
+        if (char_pressed == ' '){
+            meeple_a_placer->position_interne = 'C' ;
+            meeple_a_placer->localisation = tuile_placee ;
+            meeple_a_placer->id_joueur = joueur->id ;
+            joueur->meeples_restants -- ;
+            return true ;
+        }
+    }
+    return false ;
 }

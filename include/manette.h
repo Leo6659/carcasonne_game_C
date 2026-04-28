@@ -19,10 +19,6 @@
     #define START GAMEPAD_BUTTON_MIDDLE_RIGHT
     #define SELECT GAMEPAD_BUTTON_MIDDLE_LEFT
     #define INCONNU GAMEPAD_BUTTON_UNKNOWN
-
-// Macros pour savoir si on est en mode manette ou clavier
-    #define CLAVIER 0
-    #define MANETTE 1
     
 // Definit les structures propres à la manette, étant une partie optionnelle du projet, elle ne se retrouve pas dans game_structures.h
     

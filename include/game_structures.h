@@ -6,6 +6,10 @@
 #define NB_TUILES_TOTAL 72
 #define TAILLE_IMAGE_TUILE 110
 
+// Macros pour savoir si on est en mode manette ou clavier
+#define CLAVIER 0
+#define MANETTE 1
+
 // Couleurs custom
 #define TRANSPARENT (Color){255, 255, 255, 150}
 #define RED_TRANSPARENT (Color){200, 80, 80, 130}

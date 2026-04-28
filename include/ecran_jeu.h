@@ -20,6 +20,9 @@ void CloseImagesTuiles(Texture2D* tilepack,int n) ;
 // Affiche la phase 1 (pioche) d'un tour de Carcassonne, return la step de la phase
 int DrawPhase1(int etape,int* etape_melange, float*t, int largeur_ecran, int hauteur_ecran, bool* first_time,Tuile* tile,Texture2D* pack, Texture2D verso) ;
 
+// Gère toute la phase 1 d'un tour de Carcassonne
+int GererPhase1(int phase, int* step,int tour, Tuile** tuile_actuelle, Tuile* paquet, bool* first_time) ;
+
 // Donne des coordonnées en pixels pour un tableau[y][x]
 Vector2 BoardToScreen(int x, int y) ;
 
@@ -35,7 +38,10 @@ void AfficherTuileTournee(Texture2D tex, Vector2 destination, int rota, Color co
 // Met la Tuile sur le Plateau
 void PoserTuile(Tuile* tuile, Plateau* tableau, Vector2 position) ;
 
+// Pose un meeple sur une zone de la tuile courante (z,q,s,d,espace ou croix,triangle,carre,rond,L3), return true si l'opération est finie
+bool PlacerMeeple(Tuile* tuile_placee, Joueur* joueur, Meeple* meeple_a_placer, int char_pressed, int mode_jeu) ;
+
 // Affiche tous les joueurs et leurs infos à l'écran
-void AfficherJoueurs(Joueur* joueurs, int nombre_joueurs, int hauteur, int largeur) ;
+void AfficherJoueurs(Joueur* joueurs, int nombre_joueurs, int joueur_du_tour, int hauteur, int largeur) ;
 
 #endif
