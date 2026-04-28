@@ -9,6 +9,7 @@
 // Couleurs custom
 #define TRANSPARENT (Color){255, 255, 255, 150}
 #define RED_TRANSPARENT (Color){200, 80, 80, 130}
+#define LIGHTGREEN (Color){34, 139, 34, 255}
 
 // Énumération explicite des types de terrain
 typedef enum {
@@ -36,6 +37,14 @@ typedef struct Coordonnees {
     int x ;
     int y ;
 } Coordonnees;
+
+typedef struct Joueur {
+    int id ;
+    char nom[18] ;
+    int score ;
+    int meeples_restants ;
+} Joueur ;
+
 
 typedef struct Meeple {
     Tuile* localisation ; 

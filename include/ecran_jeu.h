@@ -2,6 +2,9 @@
 #define GAME_SCREEN
 #include "button.h"
 #include "game_structures.h"
+// Initialise les joueurs
+Joueur* init_joueurs(char** noms_joueurs, int nb_joueurs) ;
+
 // Animation pour glisser un Sprite de depart vers arrivée
 bool Slide(Texture2D img,float zoom, int x_dep, int x_arrivee,int y_dep, int y_arrivee,float* t, float vitesse) ;
 
@@ -31,5 +34,8 @@ void AfficherTuileTournee(Texture2D tex, Vector2 destination, int rota, Color co
 
 // Met la Tuile sur le Plateau
 void PoserTuile(Tuile* tuile, Plateau* tableau, Vector2 position) ;
+
+// Affiche tous les joueurs et leurs infos à l'écran
+void AfficherJoueurs(Joueur* joueurs, int nombre_joueurs, int hauteur, int largeur) ;
 
 #endif

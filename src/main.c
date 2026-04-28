@@ -47,6 +47,8 @@ int main(){
             joueurs[i] = malloc(18) ;
             sprintf(joueurs[i], "joueur %d", i+1) ;
         }
+        bool joueurs_initialises = false ;
+        Joueur* liste_joueurs = NULL ;
 
     // Initialisation de l'écran Secret
         int konami = 0 ;
@@ -120,6 +122,10 @@ int main(){
                 break;
             
             case game:
+                if (!joueurs_initialises){
+                    liste_joueurs = init_joueurs(joueurs, SelectScreen.nb_pl) ;
+                    joueurs_initialises = true ;
+                }
                 if (phase == 1){
                     if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON)|| IsGamepadButtonPressed(0,CROIX)){
                         phase = 2 ;
@@ -133,6 +139,17 @@ int main(){
                 }
                 else if (phase == 2){
                     CameraControls(&camera,key,hauteur,largeur) ;
+
+                    Vector2 case_board = ScreenToBoard(souris_monde) ; // Renvoie l'endroit pointé par la souris vers une case de tableau
+                    if((IsMouseButtonPressed(MOUSE_LEFT_BUTTON)
+                        || IsGamepadButtonPressed(0,CROIX) || IsGamepadButtonPressed(0,ROND)) &&
+                        validation_placement_autorise(board->grille, tuile_actuelle, case_board.x, case_board.y) && wait >= 5){
+                            PoserTuile(tuile_actuelle,board,souris_monde) ;
+                            wait = 0 ;
+                            step = 1 ;
+                            phase = 1 ;
+                            tour ++ ;
+                        }
                 }
                 
             default:
@@ -200,19 +217,10 @@ int main(){
                             // Transparent-Rouge sinon
                             else
                                 AfficherTuileTournee(texture_pack[tuile_actuelle->id-1],pos,tuile_actuelle->rota,RED_TRANSPARENT) ;
-                        
-
-                        if((IsMouseButtonPressed(MOUSE_LEFT_BUTTON)
-                        || IsGamepadButtonPressed(0,CROIX) || IsGamepadButtonPressed(0,ROND)) &&
-                        validation_placement_autorise(board->grille, tuile_actuelle, case_board.x, case_board.y) && wait >= 5){
-                            PoserTuile(tuile_actuelle,board,souris_monde) ;
-                            wait = 0 ;
-                            step = 1 ;
-                            phase = 1 ;
-                            tour++ ;
-                        }
                     }
                     EndMode2D() ;
+
+                    AfficherJoueurs(liste_joueurs,SelectScreen.nb_pl,hauteur,largeur) ;
                 }
                 
 

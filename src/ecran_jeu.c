@@ -4,6 +4,30 @@
 #include <stdlib.h>
 #include <stdio.h>
 
+Joueur* init_joueurs(char** noms_joueurs, int nb_joueurs){
+    // Allocation mémoire pour la liste de joueurs
+    Joueur* liste_joueurs = malloc(nb_joueurs * sizeof(Joueur)) ;
+    
+    // Initialisation des joueurs
+    for (int i = 0; i < nb_joueurs; i++) {
+        liste_joueurs[i].id = i ;
+        
+        // Initialiser le nom du joueur
+        int j = 0 ;
+        while (noms_joueurs[i][j] != '\0') {
+            liste_joueurs[i].nom[j] = noms_joueurs[i][j] ;
+            j++ ;
+        }
+        liste_joueurs[i].nom[j] = '\0' ; // Ajouter un caractère de fin de chaîne
+        
+        // Initialiser le score et le nombre de meeples
+        liste_joueurs[i].score = 0 ;
+        liste_joueurs[i].meeples_restants = 7 ;
+    }
+    
+    return liste_joueurs ;
+}
+
 Texture2D* InitImagesTuiles(){
     Texture2D* tilepack = (Texture2D*)malloc(24*sizeof(Texture2D)) ;
     char nom_fichier[26] ; // Taille de "data/images/tuiles/23.png", chaîne la plus longue possible + "\0"
@@ -64,19 +88,6 @@ void AnimationMelange(Texture2D image, int* etape_melange, int largeur_ecran, in
     }
 }
 
-Vector2 BoardToScreen(int x, int y){
-    return (Vector2){
-        (x - TAILLE_GRILLE / 2) * TAILLE_IMAGE_TUILE + TAILLE_IMAGE_TUILE/2.0f,
-        (y - TAILLE_GRILLE / 2) * TAILLE_IMAGE_TUILE + TAILLE_IMAGE_TUILE/2.0f
-    } ;
-}
-
-Vector2 ScreenToBoard(Vector2 endroit){
-    int x = (int)((endroit.x / TAILLE_IMAGE_TUILE) + TAILLE_GRILLE / 2) ;
-    int y = (int)((endroit.y / TAILLE_IMAGE_TUILE) + TAILLE_GRILLE / 2) ;
-    return (Vector2){x,y} ;
-}
-
 int DrawPhase1(int etape,int* etape_melange, float*t, int largeur_ecran, int hauteur_ecran, bool* first_time,Tuile* tile,Texture2D* pack, Texture2D verso){
     if (etape == 0){
         *etape_melange = 0 ;
@@ -102,6 +113,19 @@ int DrawPhase1(int etape,int* etape_melange, float*t, int largeur_ecran, int hau
     return etape ;
 }
 
+Vector2 BoardToScreen(int x, int y){
+    return (Vector2){
+        (x - TAILLE_GRILLE / 2) * TAILLE_IMAGE_TUILE + TAILLE_IMAGE_TUILE/2.0f,
+        (y - TAILLE_GRILLE / 2) * TAILLE_IMAGE_TUILE + TAILLE_IMAGE_TUILE/2.0f
+    } ;
+}
+
+Vector2 ScreenToBoard(Vector2 endroit){
+    int x = (int)((endroit.x / TAILLE_IMAGE_TUILE) + TAILLE_GRILLE / 2) ;
+    int y = (int)((endroit.y / TAILLE_IMAGE_TUILE) + TAILLE_GRILLE / 2) ;
+    return (Vector2){x,y} ;
+}
+
 void AfficherTuilesPosees(Plateau* board, Texture2D* texture_pack){
     for (int y = 0; y < TAILLE_GRILLE; y++){
         for (int x = 0; x < TAILLE_GRILLE; x++){
@@ -124,4 +148,59 @@ void AfficherTuileTournee(Texture2D tex, Vector2 destination, int rota, Color co
     Vector2 origin = {TAILLE_IMAGE_TUILE / 2,TAILLE_IMAGE_TUILE / 2} ;
 
     DrawTexturePro(tex, source, dest, origin, rota, couleur);
+}
+
+void AfficherJoueurs(Joueur* joueurs, int nombre_joueurs, int hauteur, int largeur){
+    // Définir la taille des rectangles
+    Vector2 taille_rectangle = {largeur * 0.2, hauteur * 0.1} ;
+
+    // Afficher les rectangles et les noms des joueurs
+    for (int i = 0; i < nombre_joueurs; i++) {
+        // Calculer la position des rectangles
+        float x_pos = 0 ;
+        float y_pos = 0 ;
+
+        // Placement des rectangles en fonction du nombre de joueurs
+        if (i == 0) {
+            x_pos = largeur * 0.01 ;
+            y_pos = hauteur * 0.01 ;
+        } else if (i == 1) {
+            x_pos = largeur * 0.5 - taille_rectangle.x / 2 ;
+            y_pos = hauteur * 0.01;
+        } else if (i == 2) {
+            x_pos = largeur * 0.99 - taille_rectangle.x ;
+            y_pos = hauteur * 0.01;
+        } else if (i == 3) {
+            x_pos = largeur * 0.01;
+            y_pos = hauteur * 0.99 - taille_rectangle.y ;
+        } else if (i == 4) {
+            x_pos = largeur * 0.99 - taille_rectangle.x ;
+            y_pos = hauteur * 0.99 - taille_rectangle.y ;
+        }
+
+        // Dessiner le rectangle avec la couleur LIGHTGREEN
+        DrawRectangle(x_pos, y_pos, taille_rectangle.x, taille_rectangle.y, LIGHTGREEN) ;
+
+        // Afficher le nom du joueur dans le coin supérieur gauche du rectangle
+        int text_size = hauteur/42 ;  // Taille du texte (25px sur un écran 1080p)
+        float text_x = x_pos + largeur/192 ; // 10px sur un écran 1080p
+        float text_y = y_pos + hauteur/216 ; // 5px sur un écran 1080p
+        DrawText(joueurs[i].nom, text_x, text_y, text_size, BLACK) ;
+
+        // Afficher le score juste en dessous du nom
+        char score_text[20] ;
+        snprintf(score_text, sizeof(score_text), "Score: %d", joueurs[i].score) ;
+        
+        float score_x = x_pos + largeur/192 ;
+        float score_y = text_y + text_size + hauteur/216 ;
+        DrawText(score_text, score_x, score_y, text_size, BLACK) ;
+
+        // Afficher le nombre de meeples restants juste en dessous du score
+        char meeple_text[20] ;
+        snprintf(meeple_text, sizeof(score_text), "Meeples restants: %d", joueurs[i].meeples_restants) ;
+        
+        float meeple_x = x_pos + largeur/192 ;
+        float meeple_y = score_y + text_size + hauteur/216 ;
+        DrawText(meeple_text, meeple_x, meeple_y, text_size, BLACK) ;
+    }
 }
