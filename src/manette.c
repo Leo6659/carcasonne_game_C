@@ -1,5 +1,6 @@
 #include "manette.h"
 #include "raylib.h"
+#include "game_structures.h"
 
 manette InitGamepad(){
     JoyStick gauche ;

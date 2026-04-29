@@ -35,12 +35,7 @@ typedef struct Tuile {
     TypeTerrain gauche ;
     TypeTerrain droite ;
     TypeTerrain centre ;
-} Tuile;
-
-typedef struct Coordonnees {
-    int x ;
-    int y ;
-} Coordonnees;
+} Tuile ;
 
 typedef struct Joueur {
     int id ;
