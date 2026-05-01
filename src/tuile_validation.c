@@ -1,10 +1,11 @@
 #include <stddef.h>
 #include "game_structures.h"
 #include <stdio.h>
+
 // Règle du jeu : Une ville et un blason peuvent se connecter
 int terrains_sont_compatibles(TypeTerrain t1, TypeTerrain t2) {
     if (t1 == t2) return 1;
-    if ((t1 == TERRAIN_VILLE && t2 == TERRAIN_BLASON) || 
+    if ((t1 == TERRAIN_VILLE && t2 == TERRAIN_BLASON) ||
         (t1 == TERRAIN_BLASON && t2 == TERRAIN_VILLE)) return 1 ;
     return 0 ;
 }
@@ -20,27 +21,33 @@ int validation_tuile_est_isolee(Tuile*** grille, int x, int y) {
 int validation_bord_haut(Tuile*** grille, Tuile* tuile, int x, int y) {
     if (y - 1 < 0 || grille[y - 1][x] == NULL) return 1 ;
     return terrains_sont_compatibles(
-        tuile->haut,
-        grille[y - 1][x]->bas
+        tuile->cotes[HAUT],
+        grille[y - 1][x]->cotes[BAS]
     );
 }
 
 int validation_bord_bas(Tuile*** grille, Tuile* tuile, int x, int y) {
     if (y + 1 >= TAILLE_GRILLE || grille[y + 1][x] == NULL) return 1 ;
     return terrains_sont_compatibles(
-        tuile->bas,
-        grille[y + 1][x]->haut
+        tuile->cotes[BAS],
+        grille[y + 1][x]->cotes[HAUT]
     ) ;
 }
 
 int validation_bord_gauche(Tuile*** grille, Tuile* tuile, int x, int y) {
     if (x - 1 < 0 || grille[y][x-1] == NULL) return 1 ;
-    return terrains_sont_compatibles(tuile->gauche, grille[y][x-1]->droite) ;
+    return terrains_sont_compatibles(
+        tuile->cotes[GAUCHE],
+        grille[y][x-1]->cotes[DROITE]
+    ) ;
 }
 
 int validation_bord_droite(Tuile*** grille, Tuile* tuile, int x, int y) {
     if (x + 1 >= TAILLE_GRILLE || grille[y][x+1] == NULL) return 1 ;
-    return terrains_sont_compatibles(tuile->droite, grille[y][x+1]->gauche) ;
+    return terrains_sont_compatibles(
+        tuile->cotes[DROITE],
+        grille[y][x+1]->cotes[GAUCHE]
+    ) ;
 }
 
 int validation_placement_autorise(Tuile*** grille, Tuile* tuile, int x, int y) {

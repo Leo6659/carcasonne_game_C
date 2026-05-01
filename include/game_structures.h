@@ -26,17 +26,29 @@ typedef enum {
     TERRAIN_ABBAYE
 } TypeTerrain;
 
-// Structure d'une tuile utilisant l'enum
-typedef struct Tuile {
-    int id ;
-    int rota ;
-    TypeTerrain haut ;
-    TypeTerrain bas ;
-    TypeTerrain gauche ;
-    TypeTerrain droite ;
-    TypeTerrain centre ;
-} Tuile ;
+typedef enum {
+    HAUT = 0,
+    BAS = 1,
+    GAUCHE = 2,
+    DROITE = 3,
+    CENTRE = 4
+} Direction;
 
+typedef struct Zone {
+    TypeTerrain type;
+    int taille;
+    int bords_ouverts;
+    int blasons;
+    int meeples[5];
+    struct Zone* parent ;
+} Zone;
+
+typedef struct Tuile {
+    int id;
+    int rota;
+    TypeTerrain cotes[5]; // ca va simplifier la vie pour les itérations de boucle si probléme pendant le merge c'est surement qu'a la place de tuile -> haut il faudra mettre tuile->cotes[haut] par exemple j'espere ca va pas foutre le zbeul
+    Zone* zone_cote[5];
+} Tuile;
 typedef struct Joueur {
     int id ;
     char nom[18] ;
@@ -46,18 +58,10 @@ typedef struct Joueur {
 
 
 typedef struct Meeple {
-    Tuile* localisation ; 
+    Tuile* localisation ;
     char position_interne ; // 'H', 'B', 'G', 'D', 'C'
     int id_joueur ;
 } Meeple ;
-
-typedef struct Zone {
-    TypeTerrain type;
-    int taille;
-    int bords_ouverts;
-    int blasons;
-    int meeples[5];
-} Zone;
 
 typedef struct Plateau {
     Tuile*** grille ;
