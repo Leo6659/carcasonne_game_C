@@ -1,6 +1,7 @@
 #include "game_structures.h"
 #include "tuile_validation.h"
 #include <stdlib.h>
+#define MAX(a,b) ((a) > (b) ? (a) : (b))
 
 Zone* init_zone(TypeTerrain type)
 {
@@ -45,4 +46,42 @@ void fusion_zones(Zone* zone1 , Zone* zone2)
     Zone* racine1 = trouver_racine(zone1);
     Zone* racine2 = trouver_racine(zone2);
 
+    if(racine1 == racine2) return ; //NPDSTP
+    racine2->parent = racine1 ;
+    racine1 -> taille += racine2->taille ;
+    racine1 -> blasons += racine2 ->blasons ;
+    for(int i = 0 ; i < 5 ; i++)racine1->meeples[i]+=racine2->meeples[i];
+    racine1 -> bords_ouverts += (racine2 -> bords_ouverts ) - 2 ;
+
 }
+
+int calcul_points(Zone* racine)
+{
+    int res = 0 ;
+    switch(racine->type){
+        case(TERRAIN_ROUTE):
+            res = racine->taille ;
+            return res ;
+        case(TERRAIN_VILLE):
+            res = (racine->taille)*2 + (racine->blasons)*2 ;
+            return res ;
+        default:
+            return 0 ;
+    }
+}
+
+void attribuer_points_et_meeples(Zone* racine,Joueur* liste_joueur,int points_zones)
+{
+    int maxi = 0 ;
+    for(int i = 0 ; i < 5 ; i++)
+    {
+        maxi = MAX(racine->meeples[i] ,maxi);
+    }
+    if(maxi == 0)return ;
+    for(int i = 0 ; i < 5 ; i++)
+    {
+        if(racine->meeples[i] == maxi)(liste_joueur[i].score)+=points_zones ;
+        liste_joueur[i].meeples_restants += racine->meeples[i];
+    }
+}
+
