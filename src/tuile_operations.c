@@ -8,19 +8,19 @@ void tuile_melanger_tableau(Tuile* tableau_tuiles) {
         int j = 0 ;
         while (j == 0) // empêche la tuile de départ de bouger
             j = rand() % (i + 1) ;
-        Tuile tmp = tableau_tuiles[i] ; 
+        Tuile tmp = tableau_tuiles[i] ;
         tableau_tuiles[i] = tableau_tuiles[j] ;
         tableau_tuiles[j] = tmp ;
     }
 }
 
 void tuile_pivoter_horaire(Tuile* tuile) {
-    TypeTerrain tmp = tuile->haut ;
+    TypeTerrain tmp = tuile->cotes[HAUT] ;
 
-    tuile->haut = tuile->gauche ;
-    tuile->gauche = tuile->bas ;
-    tuile->bas = tuile->droite ;
-    tuile->droite = tmp ;
+    tuile->cotes[HAUT] = tuile->cotes[GAUCHE] ;
+    tuile->cotes[GAUCHE] = tuile->cotes[BAS] ;
+    tuile->cotes[BAS] = tuile->cotes[DROITE] ;
+    tuile->cotes[DROITE] = tmp ;
 
     tuile->rota = (tuile->rota+90)%360 ;
 }
