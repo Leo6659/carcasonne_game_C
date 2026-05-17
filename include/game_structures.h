@@ -35,20 +35,20 @@ typedef enum {
 } Direction;
 
 typedef struct Zone {
-    TypeTerrain type;
-    int taille;
-    int bords_ouverts;
-    int blasons;
-    int meeples[5];
+    TypeTerrain type ;
+    int taille ;
+    int bords_ouverts ;
+    int blasons ;
+    int meeples[5] ;
     struct Zone* parent ;
-} Zone;
+} Zone ;
 
 typedef struct Tuile {
     int id;
     int rota;
     TypeTerrain cotes[5]; // ca va simplifier la vie pour les itérations de boucle si probléme pendant le merge c'est surement qu'a la place de tuile -> haut il faudra mettre tuile->cotes[haut] par exemple j'espere ca va pas foutre le zbeul
     Zone* zone_cote[5];
-} Tuile;
+} Tuile ;
 typedef struct Joueur {
     int id ;
     char nom[18] ;

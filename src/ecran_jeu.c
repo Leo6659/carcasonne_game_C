@@ -222,37 +222,47 @@ void AfficherJoueurs(Joueur* joueurs, int nombre_joueurs, int joueur_du_tour, in
     }
 }
 
+bool autorisation_placer_meeple(Joueur* joueur, Tuile* tuile, Direction cote){
+    if (joueur->meeples_restants < 1)
+        return false ;
+    for (int i = 0; i<5; i++){
+        if (tuile->zone_cote[cote]->meeples[i] > 0)
+            return false ;
+    }
+    return true ;
+}
+
 bool PlacerMeeple(Tuile* tuile_placee, Joueur* joueur, Meeple* meeple_a_placer, int char_pressed, int mode_jeu){
     if (mode_jeu == MANETTE){
-        if (IsGamepadButtonPressed(0,CROIX)){
+        if (IsGamepadButtonPressed(0,CROIX) && autorisation_placer_meeple(tuile_placee, joueur, BAS)){
             meeple_a_placer->position_interne = 'B' ;
             meeple_a_placer->localisation = tuile_placee ;
             meeple_a_placer->id_joueur = joueur->id ;
             joueur->meeples_restants -- ;
             return true ;
         }
-        if (IsGamepadButtonPressed(0,CARRE)){
+        if (IsGamepadButtonPressed(0,CARRE) && autorisation_placer_meeple(tuile_placee, joueur, GAUCHE)){
             meeple_a_placer->position_interne = 'G' ;
             meeple_a_placer->localisation = tuile_placee ;
             meeple_a_placer->id_joueur = joueur->id ;
             joueur->meeples_restants -- ;
             return true ;
         }
-        if (IsGamepadButtonPressed(0,TRIANGLE)){
+        if (IsGamepadButtonPressed(0,TRIANGLE) && autorisation_placer_meeple(tuile_placee, joueur, HAUT)){
             meeple_a_placer->position_interne = 'H' ;
             meeple_a_placer->localisation = tuile_placee ;
             meeple_a_placer->id_joueur = joueur->id ;
             joueur->meeples_restants -- ;
             return true ;
         }
-        if (IsGamepadButtonPressed(0,ROND)){
+        if (IsGamepadButtonPressed(0,ROND) && autorisation_placer_meeple(tuile_placee, joueur, DROITE)){
             meeple_a_placer->position_interne = 'D' ;
             meeple_a_placer->localisation = tuile_placee ;
             meeple_a_placer->id_joueur = joueur->id ;
             joueur->meeples_restants -- ;
             return true ;
         }
-        if (IsGamepadButtonPressed(0,TOUCHE_L3)){
+        if (IsGamepadButtonPressed(0,TOUCHE_L3) && autorisation_placer_meeple(tuile_placee, joueur, CENTRE)){
             meeple_a_placer->position_interne = 'C' ;
             meeple_a_placer->localisation = tuile_placee ;
             meeple_a_placer->id_joueur = joueur->id ;
@@ -261,34 +271,34 @@ bool PlacerMeeple(Tuile* tuile_placee, Joueur* joueur, Meeple* meeple_a_placer, 
         }
     }
     else {
-        if (char_pressed == 'z' || char_pressed == 'Z'){
+        if ((char_pressed == 'z' || char_pressed == 'Z') && autorisation_placer_meeple(tuile_placee, joueur, HAUT)){
             meeple_a_placer->position_interne = 'H' ;
             meeple_a_placer->localisation = tuile_placee ;
             meeple_a_placer->id_joueur = joueur->id ;
             joueur->meeples_restants -- ;
         }
-        if (char_pressed == 'q' || char_pressed == 'Q'){
+        if ((char_pressed == 'q' || char_pressed == 'Q') && autorisation_placer_meeple(tuile_placee, joueur, GAUCHE)){
             meeple_a_placer->position_interne = 'G' ;
             meeple_a_placer->localisation = tuile_placee ;
             meeple_a_placer->id_joueur = joueur->id ;
             joueur->meeples_restants -- ;
             return true ;
         }
-        if (char_pressed == 's' || char_pressed == 'S'){
+        if ((char_pressed == 's' || char_pressed == 'S') && autorisation_placer_meeple(tuile_placee, joueur, BAS)){
             meeple_a_placer->position_interne = 'B' ;
             meeple_a_placer->localisation = tuile_placee ;
             meeple_a_placer->id_joueur = joueur->id ;
             joueur->meeples_restants -- ;
             return true ;
         }
-        if (char_pressed == 'd' || char_pressed == 'D'){
+        if ((char_pressed == 'd' || char_pressed == 'D') && autorisation_placer_meeple(tuile_placee, joueur, DROITE)){
             meeple_a_placer->position_interne = 'D' ;
             meeple_a_placer->localisation = tuile_placee ;
             meeple_a_placer->id_joueur = joueur->id ;
             joueur->meeples_restants -- ;
             return true ;
         }
-        if (char_pressed == ' '){
+        if ((char_pressed == ' ') && autorisation_placer_meeple(tuile_placee, joueur, CENTRE)){
             meeple_a_placer->position_interne = 'C' ;
             meeple_a_placer->localisation = tuile_placee ;
             meeple_a_placer->id_joueur = joueur->id ;
