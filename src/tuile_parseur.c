@@ -8,12 +8,12 @@ int tuiles_identiques(Tuile t1, Tuile t2){
 }
 
 TypeTerrain parser_convertir_texte_vers_terrain(const char* texte) {
-    if (strcmp(texte, "village") == 0) return TERRAIN_VILLAGE;
-    if (strcmp(texte, "ville") == 0) return TERRAIN_VILLE;
-    if (strcmp(texte, "pre") == 0) return TERRAIN_PRE;
-    if (strcmp(texte, "route") == 0) return TERRAIN_ROUTE;
-    if (strcmp(texte, "blason") == 0) return TERRAIN_BLASON;
-    if (strcmp(texte, "abbaye") == 0) return TERRAIN_ABBAYE;
+    if (strcmp(texte, "village") == 0) return TERRAIN_VILLAGE ;
+    if (strcmp(texte, "ville") == 0) return TERRAIN_VILLE ;
+    if (strcmp(texte, "pre") == 0) return TERRAIN_PRE ;
+    if (strcmp(texte, "route") == 0) return TERRAIN_ROUTE ;
+    if (strcmp(texte, "blason") == 0) return TERRAIN_BLASON ;
+    if (strcmp(texte, "abbaye") == 0) return TERRAIN_ABBAYE ;
     return TERRAIN_INCONNU;
 }
 

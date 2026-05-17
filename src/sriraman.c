@@ -3,13 +3,13 @@
 #include <stdlib.h>
 
 bool KonamiCode(int* combo){
-    if (IsGamepadButtonPressed(0, HAUT) && *combo < 2) // HAUT HAUT
+    if (IsGamepadButtonPressed(0, UP) && *combo < 2) // HAUT HAUT
         (*combo)++ ;
-    else if (IsGamepadButtonPressed(0,BAS) && *combo >= 2 && *combo < 4) // BAS BAS
+    else if (IsGamepadButtonPressed(0,DOWN) && *combo >= 2 && *combo < 4) // BAS BAS
         (*combo)++ ;
-    else if (IsGamepadButtonPressed(0,GAUCHE) && (*combo == 4 || *combo == 6)) // GAUCHE DROITE GAUCHE DROITE
+    else if (IsGamepadButtonPressed(0,LEFT) && (*combo == 4 || *combo == 6)) // GAUCHE DROITE GAUCHE DROITE
         (*combo)++ ;
-    else if (IsGamepadButtonPressed(0,DROITE) && (*combo == 5 || *combo == 7))
+    else if (IsGamepadButtonPressed(0,RIGHT) && (*combo == 5 || *combo == 7))
         (*combo) ++ ;
     else if (IsGamepadButtonPressed(0,CROIX) && *combo == 8) // B
         (*combo)++ ;

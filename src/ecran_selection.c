@@ -86,9 +86,9 @@ void GererJoueurs(ecran_select* screen, Vector2 souris, int frame, int caractere
 
 int GererJoueursManette(ecran_select* screen, int tmp){
     if (screen->nb_pl < 2){
-        if (IsGamepadButtonPressed(0,BAS))
+        if (IsGamepadButtonPressed(0,DOWN))
             tmp = (tmp+1) % 4 + 2 ;
-        else if (IsGamepadButtonPressed(0,HAUT))
+        else if (IsGamepadButtonPressed(0,UP))
             tmp = (tmp-1) % 4 + 2 ;
         screen->pl_selected[0] = '0' + tmp ;
         screen->pl_selected[1] = '\0' ;

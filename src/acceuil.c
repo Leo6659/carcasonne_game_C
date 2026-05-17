@@ -71,13 +71,13 @@ int CheckAcceuil(ecran_acceuil* screen){
 }
 
 void CheckAcceuilManette(Vector2* souris, int largeur, int hauteur){
-    if (IsGamepadButtonPressed(0,HAUT)){
+    if (IsGamepadButtonPressed(0,UP)){
         if (souris->y == PourcentageDeNombre(hauteur, 10))
             *souris = (Vector2){largeur-350, PourcentageDeNombre(hauteur, 25)} ;
         else
             *souris = (Vector2){largeur-350, PourcentageDeNombre(hauteur, 10)} ;
     }
-    else if (IsGamepadButtonPressed(0,BAS)){
+    else if (IsGamepadButtonPressed(0,DOWN)){
         if (souris->y == PourcentageDeNombre(hauteur, 25))
             *souris = (Vector2){largeur-350, PourcentageDeNombre(hauteur, 10)} ;
         else
