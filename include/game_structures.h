@@ -46,9 +46,10 @@ typedef struct Zone {
 typedef struct Tuile {
     int id;
     int rota;
-    TypeTerrain cotes[5]; // ca va simplifier la vie pour les itérations de boucle si probléme pendant le merge c'est surement qu'a la place de tuile -> haut il faudra mettre tuile->cotes[haut] par exemple j'espere ca va pas foutre le zbeul
-    Zone* zone_cote[5];
+    TypeTerrain cotes[5] ;
+    Zone* zone_cote[5] ;
 } Tuile ;
+
 typedef struct Joueur {
     int id ;
     char nom[18] ;

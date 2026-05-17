@@ -13,6 +13,7 @@
 #include "manette.h"
 #include "raylib.h"
 #include "sriraman.h"
+#include "zone.h"
 
 typedef enum {homeMenu = 0, playOptions, game} ecran ;
 
@@ -74,6 +75,7 @@ int main(){
         Plateau* board = init_plateau() ;
 
         board->grille[TAILLE_GRILLE / 2][TAILLE_GRILLE / 2] = piocher_tuile(paquet, 0) ; // Set la tuile de départ qui est en 1er dans le .csv
+        zone_interne_tuile(board->grille[TAILLE_GRILLE / 2][TAILLE_GRILLE / 2]) ; // init la zone de la tuile de départ
         Tuile* tuile_actuelle = NULL ;
         tuile_melanger_tableau(paquet) ;
 
@@ -92,6 +94,10 @@ int main(){
     // Manette
         manette controller = InitGamepad() ;
         int mode = CLAVIER ;
+
+        int initialise = 0 ;
+        int X_pose = 0 ;
+        int Y_pose = 0 ;
 
     while(!WindowShouldClose()){
         mode = SwitchClavierManette(mode) ;
@@ -143,10 +149,32 @@ int main(){
                         validation_placement_autorise(board->grille, tuile_actuelle, case_board.x, case_board.y) && wait >= 5){
                             PoserTuile(tuile_actuelle,board,souris_monde) ;
                             wait = 0 ;
-                            step = 1 ;
-                            phase = 1 ;
-                            tour ++ ;
+                            X_pose = case_board.x ;
+                            Y_pose = case_board.y ;
+                            phase = 3 ;
                         }
+                }
+                else if (phase == 3){
+                    if (!initialise){
+                        zone_interne_tuile(tuile_actuelle) ;
+                        initialise = true ;
+                    }
+                    
+                    if (X_pose > 0 && board->grille[Y_pose][X_pose-1] != NULL)
+                        fusion_zones(tuile_actuelle->zone_cote[GAUCHE], board->grille[Y_pose][X_pose-1]->zone_cote[DROITE]) ;
+                    if (X_pose < TAILLE_GRILLE && board->grille[Y_pose][X_pose+1] != NULL)
+                        fusion_zones(tuile_actuelle->zone_cote[DROITE], board->grille[Y_pose][X_pose-1]->zone_cote[GAUCHE]) ;
+                    if (Y_pose > 0 && board->grille[Y_pose-1][X_pose] != NULL)
+                        fusion_zones(tuile_actuelle->zone_cote[HAUT], board->grille[Y_pose-1][X_pose]->zone_cote[BAS]) ;
+                    if (Y_pose < TAILLE_GRILLE && board->grille[Y_pose+1][X_pose] != NULL)
+                        fusion_zones(tuile_actuelle->zone_cote[BAS], board->grille[Y_pose][X_pose-1]->zone_cote[HAUT]) ;
+                    
+                    if (PlacerMeeple(tuile_actuelle,joueur_du_tour,a,key,mode)){
+                        wait = 0 ;
+                        step = 1 ;
+                        phase = 1 ;
+                        tour ++ ;
+                    }
                 }
                 
             default:
