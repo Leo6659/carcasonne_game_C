@@ -8,11 +8,11 @@
 Joueur* init_joueurs(char** noms_joueurs, int nb_joueurs){
     // Allocation mémoire pour la liste de joueurs
     Joueur* liste_joueurs = malloc(nb_joueurs * sizeof(Joueur)) ;
-    
+
     // Initialisation des joueurs
     for (int i = 0; i < nb_joueurs; i++) {
         liste_joueurs[i].id = i ;
-        
+
         // Initialiser le nom du joueur
         int j = 0 ;
         while (noms_joueurs[i][j] != '\0') {
@@ -20,12 +20,12 @@ Joueur* init_joueurs(char** noms_joueurs, int nb_joueurs){
             j++ ;
         }
         liste_joueurs[i].nom[j] = '\0' ; // Ajouter un caractère de fin de chaîne
-        
+
         // Initialiser le score et le nombre de meeples
         liste_joueurs[i].score = 0 ;
         liste_joueurs[i].meeples_restants = 7 ;
     }
-    
+
     return liste_joueurs ;
 }
 
@@ -48,7 +48,7 @@ void CloseImagesTuiles(Texture2D* tilepack, int n){
 }
 
 bool Slide(Texture2D img,float zoom, int x_dep, int x_arrivee,int y_dep, int y_arrivee,float* t, float vitesse){
-    
+
     if (*t < 1.0f) *t += vitesse ;
     if (*t > 1.0f) *t = 1.0f ;
 
@@ -207,7 +207,7 @@ void AfficherJoueurs(Joueur* joueurs, int nombre_joueurs, int joueur_du_tour, in
         // Afficher le score juste en dessous du nom
         char score_text[20] ;
         snprintf(score_text, sizeof(score_text), "Score: %d", joueurs[i].score) ;
-        
+
         float score_x = x_pos + largeur/192 ;
         float score_y = text_y + text_size + hauteur/216 ;
         DrawText(score_text, score_x, score_y, text_size, BLACK) ;
@@ -215,14 +215,14 @@ void AfficherJoueurs(Joueur* joueurs, int nombre_joueurs, int joueur_du_tour, in
         // Afficher le nombre de meeples restants juste en dessous du score
         char meeple_text[20] ;
         snprintf(meeple_text, sizeof(score_text), "Meeples restants: %d", joueurs[i].meeples_restants) ;
-        
+
         float meeple_x = x_pos + largeur/192 ;
         float meeple_y = score_y + text_size + hauteur/216 ;
         DrawText(meeple_text, meeple_x, meeple_y, text_size, BLACK) ;
     }
 }
 
-bool autorisation_placer_meeple(Joueur* joueur, Tuile* tuile, Direction cote){
+bool autorisation_placer_meeple( Tuile* tuile, Joueur* joueur , Direction cote){
     if (joueur->meeples_restants < 1)
         return false ;
     for (int i = 0; i<5; i++){
