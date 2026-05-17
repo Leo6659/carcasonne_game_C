@@ -1,6 +1,7 @@
 #include "game_structures.h"
 #include "tuile_validation.h"
 #include <stdlib.h>
+#include <zone.h>
 #define MAX(a,b) ((a) > (b) ? (a) : (b))
 
 Zone* init_zone(TypeTerrain type)
