@@ -59,7 +59,7 @@ typedef struct Joueur {
 
 
 typedef struct Meeple {
-    Tuile* localisation ;
+    Vector2 localisation ;
     char position_interne ; // 'H', 'B', 'G', 'D', 'C'
     int id_joueur ;
 } Meeple ;
