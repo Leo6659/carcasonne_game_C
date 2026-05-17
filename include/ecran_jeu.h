@@ -45,6 +45,6 @@ bool PlacerMeeple(Tuile* tuile_placee, Joueur* joueur, Meeple* meeple_a_placer, 
 void AfficherJoueurs(Joueur* joueurs, int nombre_joueurs, int joueur_du_tour, int hauteur, int largeur) ;
 
 // Vérifie si on a le droit de placer un meeple sur un côté spécifique de la tuile
-bool autorisation_placer_meeple(Joueur* joueur, Tuile* tuile, Direction cote) ;
+bool autorisation_placer_meeple(Tuile* tuile, Joueur* joueur, Direction cote) ;
 
 #endif
