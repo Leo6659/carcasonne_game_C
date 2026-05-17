@@ -4,7 +4,7 @@
 #include "tuile_parseur.h"
 
 int tuiles_identiques(Tuile t1, Tuile t2){
-    return (t1.bas == t2.bas && t1.haut == t2.haut && t1.droite == t2.droite && t1.gauche == t2.gauche && t1.centre == t2.centre) ;
+    return (t1.cotes[BAS] == t2.cotes[BAS] && t1.cotes[HAUT] == t2.cotes[HAUT] && t1.cotes[DROITE] == t2.cotes[DROITE] && t1.cotes[GAUCHE] == t2.cotes[GAUCHE] && t1.cotes[CENTRE] == t2.cotes[CENTRE]) ;
 }
 
 TypeTerrain parser_convertir_texte_vers_terrain(const char* texte) {
@@ -24,30 +24,30 @@ void parser_charger_tuiles_csv(const char* nom_fichier, Tuile* pile_tuiles) {
     char tmp[16];
     int id = 1 ;
     FILE* fic = fopen(nom_fichier, "r");
-    if (fic == NULL) return; 
+    if (fic == NULL) return;
 
     for (int i = 0; i < NB_TUILES_TOTAL; i++) {
         // gauche
             fscanf(fic, "%15[^,\n]%*[, \n]", tmp) ;
-            pile_tuiles[i].gauche = parser_convertir_texte_vers_terrain(tmp) ;
+            pile_tuiles[i].cotes[GAUCHE] = parser_convertir_texte_vers_terrain(tmp) ;
         // haut
             fscanf(fic, "%15[^,\n]%*[, \n]", tmp) ;
-            pile_tuiles[i].haut = parser_convertir_texte_vers_terrain(tmp) ;
-        // droite    
+            pile_tuiles[i].cotes[HAUT] = parser_convertir_texte_vers_terrain(tmp) ;
+        // droite
             fscanf(fic, "%15[^,\n]%*[, \n]", tmp) ;
-            pile_tuiles[i].droite = parser_convertir_texte_vers_terrain(tmp) ;
-        // bas    
+            pile_tuiles[i].cotes[DROITE] = parser_convertir_texte_vers_terrain(tmp) ;
+        // bas
             fscanf(fic, "%15[^,\n]%*[, \n]", tmp) ;
-            pile_tuiles[i].bas = parser_convertir_texte_vers_terrain(tmp) ;
+            pile_tuiles[i].cotes[BAS] = parser_convertir_texte_vers_terrain(tmp) ;
         // centre
             fscanf(fic, "%15[^,\n]%*[, \n]", tmp) ;
-            pile_tuiles[i].centre = parser_convertir_texte_vers_terrain(tmp) ;
+            pile_tuiles[i].cotes[CENTRE] = parser_convertir_texte_vers_terrain(tmp) ;
         // attribution id
             if (i>0 && !tuiles_identiques(pile_tuiles[i],pile_tuiles[i-1]))
                 id ++ ;
             pile_tuiles[i].id = id ;
         // tuiles tournées à 0° par defaut
-            pile_tuiles[i].rota = 0 ;   
+            pile_tuiles[i].rota = 0 ;
     }
     fclose(fic) ;
 }
