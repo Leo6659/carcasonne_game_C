@@ -14,6 +14,7 @@
 #include "raylib.h"
 #include "sriraman.h"
 #include "zone.h"
+#include "meeple.h"
 
 typedef enum {homeMenu = 0, playOptions, game} ecran ;
 
@@ -31,6 +32,8 @@ int main(){
         bool pause = false ;
 
         Vector2 souris = {0,0} ;
+        Vector2 case_board = {0,0} ;
+        Vector2 pos = {0,0} ;
 
         ecran screen = homeMenu ;
 
@@ -91,6 +94,10 @@ int main(){
             int phase = 1 ; // Phase 1 : Pioche, Phase 2 : Poser Tuile
         // Création des variables nécessaires pour rendre la Phase 2 du tour jouable :
             int wait = 0 ;
+        // Création du tableau de meepples
+            Meeple** set_meeples = InitTabloMeeple() ;
+            Meeple cible = {0} ;
+
     // Manette
         manette controller = InitGamepad() ;
         int mode = CLAVIER ;
@@ -141,7 +148,10 @@ int main(){
                 }
 
                 else if (phase == 2){
-                    CameraControls(&camera,key,hauteur,largeur) ;
+                    if (mode == MANETTE)
+                            CameraControlsManette(&camera,controller,hauteur,largeur) ;
+                    else
+                        CameraControls(&camera,key,hauteur,largeur) ;
 
                     Vector2 case_board = ScreenToBoard(souris_monde) ; // Renvoie l'endroit pointé par la souris vers une case de tableau
                     if((IsMouseButtonPressed(MOUSE_LEFT_BUTTON)
@@ -160,20 +170,51 @@ int main(){
                         initialise = true ;
                     }
                     
-                    if (X_pose > 0 && board->grille[Y_pose][X_pose-1] != NULL)
-                        fusion_zones(tuile_actuelle->zone_cote[GAUCHE], board->grille[Y_pose][X_pose-1]->zone_cote[DROITE]) ;
-                    if (X_pose < TAILLE_GRILLE && board->grille[Y_pose][X_pose+1] != NULL)
-                        fusion_zones(tuile_actuelle->zone_cote[DROITE], board->grille[Y_pose][X_pose-1]->zone_cote[GAUCHE]) ;
-                    if (Y_pose > 0 && board->grille[Y_pose-1][X_pose] != NULL)
-                        fusion_zones(tuile_actuelle->zone_cote[HAUT], board->grille[Y_pose-1][X_pose]->zone_cote[BAS]) ;
-                    if (Y_pose < TAILLE_GRILLE && board->grille[Y_pose+1][X_pose] != NULL)
-                        fusion_zones(tuile_actuelle->zone_cote[BAS], board->grille[Y_pose][X_pose-1]->zone_cote[HAUT]) ;
+                    if (X_pose > 0 && board->grille[Y_pose][X_pose - 1] != NULL){
+                        fusion_zones(
+                            tuile_actuelle->zone_cote[GAUCHE],
+                            board->grille[Y_pose][X_pose - 1]->zone_cote[DROITE]
+                        ) ;
+                    }
+
+                    if (X_pose < TAILLE_GRILLE - 1 &&
+                        board->grille[Y_pose][X_pose + 1] != NULL){
+                        fusion_zones(
+                            tuile_actuelle->zone_cote[DROITE],
+                            board->grille[Y_pose][X_pose + 1]->zone_cote[GAUCHE]
+                        ) ;
+                    }
+
+                    if (Y_pose > 0 &&
+                        board->grille[Y_pose - 1][X_pose] != NULL)
+                    {
+                        fusion_zones(
+                            tuile_actuelle->zone_cote[HAUT],
+                            board->grille[Y_pose - 1][X_pose]->zone_cote[BAS]
+                        ) ;
+                    }
+
+                    if (Y_pose < TAILLE_GRILLE - 1 &&
+                        board->grille[Y_pose + 1][X_pose] != NULL)
+                    {
+                        fusion_zones(
+                            tuile_actuelle->zone_cote[BAS],
+                            board->grille[Y_pose + 1][X_pose]->zone_cote[HAUT]
+                        ) ;
+                    }
                     
-                    if (PlacerMeeple(tuile_actuelle,joueur_du_tour,a,key,mode)){
+                    Vector2 Localisation = (Vector2){X_pose, Y_pose} ;
+                    cible = InitMeeple(Localisation, 'z', joueur_du_tour) ;
+
+                    if (PlacerMeeple(tuile_actuelle,(Joueur*)(liste_joueurs+joueur_du_tour), &cible ,key ,mode, Localisation)){
+                        set_meeples[joueur_du_tour][6 - liste_joueurs[joueur_du_tour].meeples_restants] = cible ;
+                        printf("\nmeeple set\n") ;
                         wait = 0 ;
                         step = 1 ;
                         phase = 1 ;
                         tour ++ ;
+                        initialise = false ;
+                        tuile_actuelle = NULL ;
                     }
                 }
                 
@@ -203,15 +244,12 @@ int main(){
                 if (phase == 1){
                     step = DrawPhase1(step,&etape_melange,t,largeur,hauteur,&first_time,tuile_actuelle,texture_pack,verso) ;
                 }
-                if (phase == 2){
+                if (phase >= 2){
                     if (mode == MANETTE)
                         UpdateManette(&controller) ;
                     if (tour < NB_TUILES_TOTAL){
                         // Lance la caméra
                         BeginMode2D(camera) ;
-
-                        if (mode == MANETTE)
-                            CameraControlsManette(&camera,controller,hauteur,largeur) ;
 
                         if (mode == CLAVIER) souris_monde = GetScreenToWorld2D(souris, camera) ;
                         if (mode == MANETTE){
@@ -233,16 +271,18 @@ int main(){
                             (mode == MANETTE && IsGamepadButtonPressed(0,TOUCHE_L3)))
                             tuile_pivoter_horaire(tuile_actuelle) ;
 
-                        Vector2 case_board = ScreenToBoard(souris_monde) ; // Renvoie l'endroit pointé par la souris vers une case de tableau
-                        Vector2 pos = BoardToScreen(case_board.x, case_board.y) ;
+                        case_board = ScreenToBoard(souris_monde) ; // Renvoie l'endroit pointé par la souris vers une case de tableau
+                        pos = BoardToScreen(case_board.x, case_board.y) ;
 
                         // Affiche la tuile là où elle serait dans le tableau
                             // Transparent si c'est possible
-                            if (validation_placement_autorise(board->grille,tuile_actuelle,case_board.x,case_board.y))
-                                AfficherTuileTournee(texture_pack[tuile_actuelle->id-1],pos,tuile_actuelle->rota,TRANSPARENT) ;
-                            // Transparent-Rouge sinon
-                            else
+                            if (phase == 2){
+                                if (validation_placement_autorise(board->grille,tuile_actuelle,case_board.x,case_board.y))
+                                    AfficherTuileTournee(texture_pack[tuile_actuelle->id-1],pos,tuile_actuelle->rota,TRANSPARENT) ;
+                                // Transparent-Rouge sinon
+                                else
                                 AfficherTuileTournee(texture_pack[tuile_actuelle->id-1],pos,tuile_actuelle->rota,RED_TRANSPARENT) ;
+                            }
                             EndMode2D() ;
 
                             AfficherJoueurs(liste_joueurs,SelectScreen.nb_pl,joueur_du_tour,hauteur,largeur) ;

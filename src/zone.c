@@ -2,6 +2,7 @@
 #include "tuile_validation.h"
 #include <stdlib.h>
 #include <zone.h>
+#include <stdio.h>
 #define MAX(a,b) ((a) > (b) ? (a) : (b))
 
 Zone* init_zone(TypeTerrain type)
@@ -16,7 +17,10 @@ Zone* init_zone(TypeTerrain type)
 }
 
 void zone_interne_tuile(Tuile* tuile_piochee)// a pas oublier d'intégrer à chaque pioche et ce qui avec
-{   Zone* zone_milieu = init_zone(tuile_piochee->cotes[CENTRE]);
+{   
+    if (tuile_piochee == NULL) return ;
+    
+    Zone* zone_milieu = init_zone(tuile_piochee->cotes[CENTRE]);
     for(int i = 0 ; i < 4 ; i++)
     {
         if(terrains_sont_compatibles(tuile_piochee->cotes[CENTRE],tuile_piochee->cotes[i]))
@@ -42,22 +46,24 @@ Zone* trouver_racine(Zone* zone_a_chercher_parent)
     return tmp ;
 }
 
-void fusion_zones(Zone* zone1 , Zone* zone2)
-{
+void fusion_zones(Zone* zone1 , Zone* zone2){
+    if (zone1 == NULL || zone2 == NULL) return;
+
     Zone* racine1 = trouver_racine(zone1);
     Zone* racine2 = trouver_racine(zone2);
 
-    if(racine1 == racine2) return ; //NPDSTP
+    if(racine1 == racine2) return; 
+    
     racine2->parent = racine1 ;
     racine1 -> taille += racine2->taille ;
     racine1 -> blasons += racine2 ->blasons ;
-    for(int i = 0 ; i < 5 ; i++)racine1->meeples[i]+=racine2->meeples[i];
+    for(int i = 0 ; i < 5 ; i++) racine1->meeples[i] += racine2->meeples[i];
     racine1 -> bords_ouverts += (racine2 -> bords_ouverts ) - 2 ;
-
 }
 
 int calcul_points(Zone* racine)
 {
+    if (racine == NULL) return 0 ;
     int res = 0 ;
     switch(racine->type){
         case(TERRAIN_ROUTE):

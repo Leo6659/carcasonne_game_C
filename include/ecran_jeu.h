@@ -39,7 +39,7 @@ void AfficherTuileTournee(Texture2D tex, Vector2 destination, int rota, Color co
 void PoserTuile(Tuile* tuile, Plateau* tableau, Vector2 position) ;
 
 // Pose un meeple sur une zone de la tuile courante (z,q,s,d,espace ou croix,triangle,carre,rond,L3), return true si l'opération est finie
-bool PlacerMeeple(Tuile* tuile_placee, Joueur* joueur, Meeple* meeple_a_placer, int char_pressed, int mode_jeu) ;
+bool PlacerMeeple(Tuile* tuile_placee, Joueur* joueur, Meeple* meeple_a_placer, int char_pressed, int mode_jeu, Vector2 XY) ;
 
 // Affiche tous les joueurs et leurs infos à l'écran
 void AfficherJoueurs(Joueur* joueurs, int nombre_joueurs, int joueur_du_tour, int hauteur, int largeur) ;

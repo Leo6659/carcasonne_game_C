@@ -1,3 +1,4 @@
+#include "raylib.h"
 #ifndef GAME_STRUCTURES_H
 #define GAME_STRUCTURES_H
 
