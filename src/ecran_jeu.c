@@ -2,6 +2,7 @@
 #include "game_structures.h"
 #include "tuile_operations.h"
 #include "manette.h"
+#include "zone.h"
 #include <stdlib.h>
 #include <stdio.h>
 
@@ -232,80 +233,215 @@ bool autorisation_placer_meeple( Tuile* tuile, Joueur* joueur , Direction cote){
     return true ;
 }
 
-bool PlacerMeeple(Tuile* tuile_placee, Joueur* joueur, Meeple* meeple_a_placer, int char_pressed, int mode_jeu, Vector2 XY){
+bool PlacerMeeple(Tuile* tuile_placee, Joueur* joueur,
+                  Meeple* meeple_a_placer,
+                  int char_pressed,
+                  int mode_jeu,
+                  Vector2 XY){
+
+    Zone* racine = NULL ;
+
     if (mode_jeu == MANETTE){
-        if (IsGamepadButtonPressed(0,CROIX) && autorisation_placer_meeple(tuile_placee, joueur, BAS)){
+
+        // passer sans poser
+        if (IsGamepadButtonPressed(0,SELECT))
+            return true ;
+
+        if (IsGamepadButtonPressed(0,CROIX) &&
+            autorisation_placer_meeple(tuile_placee, joueur, BAS)){
+
             meeple_a_placer->position_interne = 'B' ;
             meeple_a_placer->localisation = XY ;
             meeple_a_placer->id_joueur = joueur->id ;
+
+            racine = trouver_racine(tuile_placee->zone_cote[BAS]) ;
+            if (racine != NULL)
+                racine->meeples[joueur->id]++ ;
+
             joueur->meeples_restants -- ;
             return true ;
         }
-        if (IsGamepadButtonPressed(0,CARRE) && autorisation_placer_meeple(tuile_placee, joueur, GAUCHE)){
+
+        if (IsGamepadButtonPressed(0,CARRE) &&
+            autorisation_placer_meeple(tuile_placee, joueur, GAUCHE)){
+
             meeple_a_placer->position_interne = 'G' ;
             meeple_a_placer->localisation = XY ;
             meeple_a_placer->id_joueur = joueur->id ;
+
+            racine = trouver_racine(tuile_placee->zone_cote[GAUCHE]) ;
+            if (racine != NULL)
+                racine->meeples[joueur->id]++ ;
+
             joueur->meeples_restants -- ;
             return true ;
         }
-        if (IsGamepadButtonPressed(0,TRIANGLE) && autorisation_placer_meeple(tuile_placee, joueur, HAUT)){
+
+        if (IsGamepadButtonPressed(0,TRIANGLE) &&
+            autorisation_placer_meeple(tuile_placee, joueur, HAUT)){
+
             meeple_a_placer->position_interne = 'H' ;
             meeple_a_placer->localisation = XY ;
             meeple_a_placer->id_joueur = joueur->id ;
+
+            racine = trouver_racine(tuile_placee->zone_cote[HAUT]) ;
+            if (racine != NULL)
+                racine->meeples[joueur->id]++ ;
+
             joueur->meeples_restants -- ;
             return true ;
         }
-        if (IsGamepadButtonPressed(0,ROND) && autorisation_placer_meeple(tuile_placee, joueur, DROITE)){
+
+        if (IsGamepadButtonPressed(0,ROND) &&
+            autorisation_placer_meeple(tuile_placee, joueur, DROITE)){
+
             meeple_a_placer->position_interne = 'D' ;
             meeple_a_placer->localisation = XY ;
             meeple_a_placer->id_joueur = joueur->id ;
+
+            racine = trouver_racine(tuile_placee->zone_cote[DROITE]) ;
+            if (racine != NULL)
+                racine->meeples[joueur->id]++ ;
+
             joueur->meeples_restants -- ;
             return true ;
         }
-        if (IsGamepadButtonPressed(0,TOUCHE_L3) && autorisation_placer_meeple(tuile_placee, joueur, CENTRE)){
+
+        if (IsGamepadButtonPressed(0,TOUCHE_L3) &&
+            autorisation_placer_meeple(tuile_placee, joueur, CENTRE)){
+
             meeple_a_placer->position_interne = 'C' ;
             meeple_a_placer->localisation = XY ;
             meeple_a_placer->id_joueur = joueur->id ;
+
+            racine = trouver_racine(tuile_placee->zone_cote[CENTRE]) ;
+            if (racine != NULL)
+                racine->meeples[joueur->id]++ ;
+
             joueur->meeples_restants -- ;
             return true ;
         }
     }
+
     else {
-        if ((char_pressed == 'z' || char_pressed == 'Z') && autorisation_placer_meeple(tuile_placee, joueur, HAUT)){
+
+        // passer sans poser
+        if (IsKeyPressed(KEY_BACKSPACE))
+            return true ;
+
+        if ((char_pressed == 'z' || char_pressed == 'Z') &&
+            autorisation_placer_meeple(tuile_placee, joueur, HAUT)){
+
             meeple_a_placer->position_interne = 'H' ;
             meeple_a_placer->localisation = XY ;
             meeple_a_placer->id_joueur = joueur->id ;
+
+            racine = trouver_racine(tuile_placee->zone_cote[HAUT]) ;
+            if (racine != NULL)
+                racine->meeples[joueur->id]++ ;
+
             joueur->meeples_restants -- ;
             return true ;
         }
-        if ((char_pressed == 'q' || char_pressed == 'Q') && autorisation_placer_meeple(tuile_placee, joueur, GAUCHE)){
+
+        if ((char_pressed == 'q' || char_pressed == 'Q') &&
+            autorisation_placer_meeple(tuile_placee, joueur, GAUCHE)){
+
             meeple_a_placer->position_interne = 'G' ;
             meeple_a_placer->localisation = XY ;
             meeple_a_placer->id_joueur = joueur->id ;
+
+            racine = trouver_racine(tuile_placee->zone_cote[GAUCHE]) ;
+            if (racine != NULL)
+                racine->meeples[joueur->id]++ ;
+
             joueur->meeples_restants -- ;
             return true ;
         }
-        if ((char_pressed == 's' || char_pressed == 'S') && autorisation_placer_meeple(tuile_placee, joueur, BAS)){
+
+        if ((char_pressed == 's' || char_pressed == 'S') &&
+            autorisation_placer_meeple(tuile_placee, joueur, BAS)){
+
             meeple_a_placer->position_interne = 'B' ;
             meeple_a_placer->localisation = XY ;
             meeple_a_placer->id_joueur = joueur->id ;
+
+            racine = trouver_racine(tuile_placee->zone_cote[BAS]) ;
+            if (racine != NULL)
+                racine->meeples[joueur->id]++ ;
+
             joueur->meeples_restants -- ;
             return true ;
         }
-        if ((char_pressed == 'd' || char_pressed == 'D') && autorisation_placer_meeple(tuile_placee, joueur, DROITE)){
+
+        if ((char_pressed == 'd' || char_pressed == 'D') &&
+            autorisation_placer_meeple(tuile_placee, joueur, DROITE)){
+
             meeple_a_placer->position_interne = 'D' ;
             meeple_a_placer->localisation = XY ;
             meeple_a_placer->id_joueur = joueur->id ;
+
+            racine = trouver_racine(tuile_placee->zone_cote[DROITE]) ;
+            if (racine != NULL)
+                racine->meeples[joueur->id]++ ;
+
             joueur->meeples_restants -- ;
             return true ;
         }
-        if ((char_pressed == ' ') && autorisation_placer_meeple(tuile_placee, joueur, CENTRE)){
+
+        if ((char_pressed == ' ') &&
+            autorisation_placer_meeple(tuile_placee, joueur, CENTRE)){
+
             meeple_a_placer->position_interne = 'C' ;
             meeple_a_placer->localisation = XY ;
             meeple_a_placer->id_joueur = joueur->id ;
+
+            racine = trouver_racine(tuile_placee->zone_cote[CENTRE]) ;
+            if (racine != NULL)
+                racine->meeples[joueur->id]++ ;
+
             joueur->meeples_restants -- ;
             return true ;
         }
     }
+
     return false ;
+}
+
+void FinTourZones(Tuile* tuile_actuelle, Joueur* liste_joueurs, int joueur_du_tour, Meeple cible, Meeple** set_meeples){
+
+    Zone* zones[5] = {
+        trouver_racine(tuile_actuelle->zone_cote[HAUT]),
+        trouver_racine(tuile_actuelle->zone_cote[BAS]),
+        trouver_racine(tuile_actuelle->zone_cote[GAUCHE]),
+        trouver_racine(tuile_actuelle->zone_cote[DROITE]),
+        trouver_racine(tuile_actuelle->zone_cote[CENTRE])
+    } ;
+
+    for(int i = 0 ; i < 5 ; i++){
+        if(zones[i] == NULL) continue ;
+
+        bool deja_vue = false ;
+
+        for(int j = 0 ; j < i ; j++){
+            if(zones[i] == zones[j]){
+                deja_vue = true ;
+                break ;
+            }
+        }
+
+        if(deja_vue) continue ;
+
+        if(zones[i]->bords_ouverts == 0){
+            int points = calcul_points(zones[i]) ;
+            attribuer_points_et_meeples(zones[i],liste_joueurs,points) ;
+        }
+    }
+
+    if(cible.position_interne != 'z'){
+        int indice = 6 - liste_joueurs[joueur_du_tour].meeples_restants ;
+
+        if(indice >= 0 && indice < 7)
+            set_meeples[joueur_du_tour][indice] = cible ;
+    }
 }

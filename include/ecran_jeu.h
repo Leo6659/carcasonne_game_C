@@ -47,4 +47,7 @@ void AfficherJoueurs(Joueur* joueurs, int nombre_joueurs, int joueur_du_tour, in
 // Vérifie si on a le droit de placer un meeple sur un côté spécifique de la tuile
 bool autorisation_placer_meeple(Tuile* tuile, Joueur* joueur, Direction cote) ;
 
+// Fait la fin d'un tour
+void FinTourZones(Tuile* tuile_actuelle, Joueur* liste_joueurs, int joueur_du_tour, Meeple cible, Meeple** set_meeples) ;
+
 #endif

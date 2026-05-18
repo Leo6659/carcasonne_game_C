@@ -16,7 +16,7 @@ Zone* init_zone(TypeTerrain type)
     return zone_en_cours ;
 }
 
-void zone_interne_tuile(Tuile* tuile_piochee)// a pas oublier d'intégrer à chaque pioche et ce qui avec
+void zone_interne_tuile(Tuile* tuile_piochee) // a pas oublier d'intégrer à chaque pioche et ce qui avec
 {   
     if (tuile_piochee == NULL) return ;
     
@@ -77,18 +77,23 @@ int calcul_points(Zone* racine)
     }
 }
 
-void attribuer_points_et_meeples(Zone* racine,Joueur* liste_joueur,int points_zones)
-{
+void attribuer_points_et_meeples(Zone* racine,Joueur* liste_joueur,int points_zones){
     int maxi = 0 ;
-    for(int i = 0 ; i < 5 ; i++)
-    {
-        maxi = MAX(racine->meeples[i] ,maxi);
+
+    for(int i = 0 ; i < 5 ; i++){
+        maxi = MAX(racine->meeples[i],maxi) ;
     }
+
     if(maxi == 0)return ;
+
     for(int i = 0 ; i < 5 ; i++)
     {
-        if(racine->meeples[i] == maxi)(liste_joueur[i].score)+=points_zones ;
-        liste_joueur[i].meeples_restants += racine->meeples[i];
+        if(racine->meeples[i] == maxi)
+            (liste_joueur[i].score) += points_zones ;
+
+        liste_joueur[i].meeples_restants += racine->meeples[i] ;
+
+        // vide les meeples de la zone
+        racine->meeples[i] = 0 ;
     }
 }
-

@@ -207,8 +207,8 @@ int main(){
                     cible = InitMeeple(Localisation, 'z', joueur_du_tour) ;
 
                     if (PlacerMeeple(tuile_actuelle,(Joueur*)(liste_joueurs+joueur_du_tour), &cible ,key ,mode, Localisation)){
-                        set_meeples[joueur_du_tour][6 - liste_joueurs[joueur_du_tour].meeples_restants] = cible ;
-                        printf("\nmeeple set\n") ;
+                        FinTourZones(tuile_actuelle,liste_joueurs,joueur_du_tour,cible,set_meeples) ;
+
                         wait = 0 ;
                         step = 1 ;
                         phase = 1 ;
