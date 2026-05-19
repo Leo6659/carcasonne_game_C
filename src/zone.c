@@ -5,31 +5,28 @@
 #include <stdio.h>
 #define MAX(a,b) ((a) > (b) ? (a) : (b))
 
-Zone* init_zone(TypeTerrain type)
-{
+Zone* init_zone(TypeTerrain type){
     Zone* zone_en_cours = (Zone*)malloc(sizeof(Zone));
-    zone_en_cours -> type = type ;
-    zone_en_cours -> bords_ouverts = 0 ;
-    zone_en_cours -> parent = NULL ;
+    zone_en_cours->type = type ;
+    zone_en_cours->bords_ouverts = 0 ;
+    zone_en_cours->parent = NULL ;
+    zone_en_cours->blasons = 0 ;
     for(int i = 0 ; i < 5 ; i++)zone_en_cours->meeples[i] = 0 ;
     zone_en_cours ->taille = 1 ;
     return zone_en_cours ;
 }
 
-void zone_interne_tuile(Tuile* tuile_piochee) // a pas oublier d'intégrer à chaque pioche et ce qui avec
-{   
+void zone_interne_tuile(Tuile* tuile_piochee){ // a pas oublier d'intégrer à chaque pioche et ce qui avec
+  
     if (tuile_piochee == NULL) return ;
     
     Zone* zone_milieu = init_zone(tuile_piochee->cotes[CENTRE]);
-    for(int i = 0 ; i < 4 ; i++)
-    {
-        if(terrains_sont_compatibles(tuile_piochee->cotes[CENTRE],tuile_piochee->cotes[i]))
-        {
+    for(int i = 0 ; i < 4 ; i++){
+        if(terrains_sont_compatibles(tuile_piochee->cotes[CENTRE],tuile_piochee->cotes[i])){
             tuile_piochee->zone_cote[i] = zone_milieu ;
             zone_milieu -> bords_ouverts++ ;
         }
-        else
-        {
+        else {
             tuile_piochee -> zone_cote[i] = init_zone(tuile_piochee->cotes[i]);
             (tuile_piochee -> zone_cote[i])->bords_ouverts++ ;
 
@@ -39,8 +36,7 @@ void zone_interne_tuile(Tuile* tuile_piochee) // a pas oublier d'intégrer à ch
 
 }
 
-Zone* trouver_racine(Zone* zone_a_chercher_parent)
-{
+Zone* trouver_racine(Zone* zone_a_chercher_parent){
     Zone* tmp = zone_a_chercher_parent ;
     while(tmp->parent != NULL)tmp = tmp->parent ;
     return tmp ;
@@ -61,8 +57,7 @@ void fusion_zones(Zone* zone1 , Zone* zone2){
     racine1 -> bords_ouverts += (racine2 -> bords_ouverts ) - 2 ;
 }
 
-int calcul_points(Zone* racine)
-{
+int calcul_points(Zone* racine){
     if (racine == NULL) return 0 ;
     int res = 0 ;
     switch(racine->type){

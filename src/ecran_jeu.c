@@ -408,7 +408,9 @@ bool PlacerMeeple(Tuile* tuile_placee, Joueur* joueur,
     return false ;
 }
 
-void FinTourZones(Tuile* tuile_actuelle, Joueur* liste_joueurs, int joueur_du_tour, Meeple cible, Meeple** set_meeples){
+void FinTourZones(Tuile* tuile_actuelle, Joueur* liste_joueurs,
+                  int joueur_du_tour, Meeple cible,
+                  Meeple** set_meeples){
 
     Zone* zones[5] = {
         trouver_racine(tuile_actuelle->zone_cote[HAUT]),
@@ -432,16 +434,24 @@ void FinTourZones(Tuile* tuile_actuelle, Joueur* liste_joueurs, int joueur_du_to
 
         if(deja_vue) continue ;
 
-        if(zones[i]->bords_ouverts == 0){
+        if(zones[i]->bords_ouverts == 0 && !zones[i]->score_donne){
             int points = calcul_points(zones[i]) ;
-            attribuer_points_et_meeples(zones[i],liste_joueurs,points) ;
+
+            attribuer_points_et_meeples(
+                zones[i],
+                liste_joueurs,
+                points
+            ) ;
+
+            zones[i]->score_donne = true ;
         }
     }
 
     if(cible.position_interne != 'z'){
-        int indice = 6 - liste_joueurs[joueur_du_tour].meeples_restants ;
+        int indice =
+        6-liste_joueurs[joueur_du_tour].meeples_restants ;
 
-        if(indice >= 0 && indice < 7)
-            set_meeples[joueur_du_tour][indice] = cible ;
+        if(indice>=0 && indice<7)
+            set_meeples[joueur_du_tour][indice]=cible ;
     }
 }

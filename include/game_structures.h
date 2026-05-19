@@ -42,6 +42,7 @@ typedef struct Zone {
     int blasons ;
     int meeples[5] ;
     struct Zone* parent ;
+    bool score_donne ;
 } Zone ;
 
 typedef struct Tuile {
