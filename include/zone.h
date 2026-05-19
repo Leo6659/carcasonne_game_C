@@ -1,3 +1,5 @@
+#ifndef ZONES
+#define ZONES
 #include "game_structures.h"
 #include "tuile_validation.h"
 #include <stdlib.h>
@@ -8,5 +10,6 @@ Zone* trouver_racine(Zone* zone_a_chercher_parent) ;
 void fusion_zones(Zone* zone1 , Zone* zone2) ;
 int calcul_points(Zone* racine) ;
 void attribuer_points_et_meeples(Zone* racine,Joueur* liste_joueur,int points_zones) ;
+void cote_reel(Tuile* tuile) ;
 
-
+#endif

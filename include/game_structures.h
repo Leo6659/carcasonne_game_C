@@ -25,7 +25,7 @@ typedef enum {
     TERRAIN_VILLAGE,
     TERRAIN_BLASON,
     TERRAIN_ABBAYE
-} TypeTerrain;
+} TypeTerrain ;
 
 typedef enum {
     HAUT = 0,
@@ -33,7 +33,7 @@ typedef enum {
     GAUCHE = 2,
     DROITE = 3,
     CENTRE = 4
-} Direction;
+} Direction ;
 
 typedef struct Zone {
     TypeTerrain type ;

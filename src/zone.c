@@ -12,7 +12,7 @@ Zone* init_zone(TypeTerrain type){
     zone_en_cours->parent = NULL ;
     zone_en_cours->blasons = 0 ;
     for(int i = 0 ; i < 5 ; i++)zone_en_cours->meeples[i] = 0 ;
-    zone_en_cours ->taille = 1 ;
+    zone_en_cours->taille = 1 ;
     return zone_en_cours ;
 }
 
@@ -79,10 +79,9 @@ void attribuer_points_et_meeples(Zone* racine,Joueur* liste_joueur,int points_zo
         maxi = MAX(racine->meeples[i],maxi) ;
     }
 
-    if(maxi == 0)return ;
+    if(maxi == 0) return ;
 
-    for(int i = 0 ; i < 5 ; i++)
-    {
+    for(int i = 0 ; i < 5 ; i++){
         if(racine->meeples[i] == maxi)
             (liste_joueur[i].score) += points_zones ;
 
@@ -90,5 +89,12 @@ void attribuer_points_et_meeples(Zone* racine,Joueur* liste_joueur,int points_zo
 
         // vide les meeples de la zone
         racine->meeples[i] = 0 ;
+    }
+}
+
+void cote_reel(Tuile* tuile){
+    Tuile tuile_originale = *tuile ;
+    for (int i = 0; i<4; i++){
+        tuile->zone_cote[i] = tuile_originale.zone_cote[(i + tuile->rota/90)%4] ;
     }
 }

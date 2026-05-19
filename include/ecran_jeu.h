@@ -50,4 +50,13 @@ bool autorisation_placer_meeple(Tuile* tuile, Joueur* joueur, Direction cote) ;
 // Fait la fin d'un tour
 void FinTourZones(Tuile* tuile_actuelle, Joueur* liste_joueurs, int joueur_du_tour, Meeple cible, Meeple** set_meeples) ;
 
+// Retourne une petite valeur pour le décalage X
+int AttribuerDirectionX(char direction, float zoom) ;
+
+// Retourne une petite valeur pour le décalage Y
+int AttribuerDirectionY(char direction, float zoom) ;
+
+// Affiche les Meeples déjà posés
+void MeepleDraw(Meeple** tab, int nb_pl, float zoom, Joueur* liste_joueurs) ;
+
 #endif
