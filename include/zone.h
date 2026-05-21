@@ -11,5 +11,8 @@ void fusion_zones(Zone* zone1 , Zone* zone2) ;
 int calcul_points(Zone* racine) ;
 void attribuer_points_et_meeples(Zone* racine,Joueur* liste_joueur,int points_zones) ;
 void cote_reel(Tuile* tuile) ;
+void initialiser_liste_abbayes(ListeAbbayes* liste);
+void abbaye_pose(ListeAbbayes* liste , int x , int y , Zone* zone_a_attribuer);
+void attribuer_points_abbaye(ListeAbbayes* liste,Tuile*** grille,Joueur* liste_joueur);
 
 #endif

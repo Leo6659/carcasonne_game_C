@@ -39,7 +39,7 @@ int main(){
 
     // Initialisation de l'écran d'acceuil
         ecran_acceuil HomeScreen = CreerEcranAcceuil(largeur, hauteur) ;
-    
+
     // Initialisation des Variables nécessaires pour la séléction des joueurs
         ecran_select SelectScreen = CreerEcranSelect(largeur, hauteur) ;
         int error = 0 ;
@@ -57,7 +57,7 @@ int main(){
     // Initialisation de l'écran Secret
         int konami = 0 ;
         int selection = rand()%11 ;
-    
+
     // Initialisation de l'écran de jeu
         Camera2D camera = { 0 } ;
         camera.offset = (Vector2){ largeur/2.0f, hauteur/2.0f } ; // Initialise la Camera au milieu
@@ -106,6 +106,8 @@ int main(){
         int X_pose = 0 ;
         int Y_pose = 0 ;
 
+    ListeAbbayes liste_abbayes ;
+    initialiser_liste_abbayes(&liste_abbayes);
     while(!WindowShouldClose()){
         mode = SwitchClavierManette(mode) ;
         AdaptCursor(mode) ;
@@ -124,7 +126,7 @@ int main(){
                     CheckAcceuilManette(&souris, largeur, hauteur) ;
 
                 break;
-            
+
             case playOptions:
                 if (mode == MANETTE)
                     tmp = GererJoueursManette(&SelectScreen,tmp) ;
@@ -134,7 +136,7 @@ int main(){
                     screen = (ecran)EntrerJoueurs(&SelectScreen, joueurs, &error, key, souris) ;
                 else screen = (ecran)EntrerJoueursManette(&SelectScreen, konami) ;
                 break;
-            
+
             case game:
                 joueur_du_tour = (tour-1) % SelectScreen.nb_pl ;
 
@@ -211,13 +213,18 @@ printf("MILIEU :%d\n\n", tuile_actuelle->zone_cote[CENTRE]->type) ;
                             board->grille[Y_pose + 1][X_pose]->zone_cote[HAUT]
                         ) ;
                     }
-                    
+
                     Vector2 Localisation = (Vector2){X_pose, Y_pose} ;
                     cible = InitMeeple(Localisation, 'z', joueur_du_tour) ;
 
                     if (PlacerMeeple(tuile_actuelle,(Joueur*)(liste_joueurs+joueur_du_tour), &cible ,key ,mode, Localisation)){
                         FinTourZones(tuile_actuelle,liste_joueurs,joueur_du_tour,cible,set_meeples) ;
+                        if (tuile_actuelle->zone_cote[CENTRE]->type == TERRAIN_ABBAYE &&
+                            tuile_actuelle->zone_cote[CENTRE]->meeples[joueur_du_tour] > 0) {
 
+                            abbaye_pose(&liste_abbayes, X_pose, Y_pose, tuile_actuelle->zone_cote[CENTRE]);
+                        }
+                        attribuer_points_abbaye(&liste_abbayes, board->grille, liste_joueurs);
                         wait = 0 ;
                         step = 1 ;
                         phase = 1 ;
@@ -226,23 +233,23 @@ printf("MILIEU :%d\n\n", tuile_actuelle->zone_cote[CENTRE]->type) ;
                         tuile_actuelle = NULL ;
                     }
                 }
-                
+
             default:
                 break;
         }
 
 //View
         BeginDrawing() ;
-        
+
         switch (screen){
             case homeMenu:
                 DessinerEcranAcceuil(&HomeScreen, souris) ;
                 break;
-            
+
             case playOptions:
                 GererJoueurs(&SelectScreen,souris,frame_num,key) ;
                 EntrerJoueurs_Draw(&SelectScreen,joueurs, error, frame_num, souris) ;
-                
+
                 if (KonamiCode(&konami))
                     EcranSecret(selection) ;
                 break ;
@@ -277,7 +284,7 @@ printf("MILIEU :%d\n\n", tuile_actuelle->zone_cote[CENTRE]->type) ;
                         AfficherTuilesPosees(board, texture_pack) ;
                         MeepleDraw(set_meeples, SelectScreen.nb_pl, camera.zoom, liste_joueurs) ;
 
-                        if ((mode == CLAVIER && (key == 'r' || key == 'R')) || 
+                        if ((mode == CLAVIER && (key == 'r' || key == 'R')) ||
                             (mode == MANETTE && IsGamepadButtonPressed(0,TOUCHE_L3)))
                             tuile_pivoter_horaire(tuile_actuelle) ;
 
@@ -303,7 +310,7 @@ printf("MILIEU :%d\n\n", tuile_actuelle->zone_cote[CENTRE]->type) ;
                         DrawText(txt, largeur*0.05, hauteur*0.05 ,60,BLACK) ;
                     }
                 }
-                
+
 
             break ;
 

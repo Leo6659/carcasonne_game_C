@@ -16,6 +16,8 @@
 #define RED_TRANSPARENT (Color){200, 80, 80, 130}
 #define LIGHTGREEN (Color){34, 139, 34, 255}
 
+#define MAX_ABBAYES 20
+
 // Énumération explicite des types de terrain
 typedef enum {
     TERRAIN_INCONNU = 0,
@@ -70,4 +72,18 @@ typedef struct Plateau {
     Tuile*** grille ;
 } Plateau ;
 
+#define MAX_ABBAYES 20
+
+//ca represent une abbaye POSEE
+typedef struct {
+    int x;
+    int y;
+    Zone* zone_abbaye;
+} AbbayeActive;
+
+// liste abbyes qui snt posées
+typedef struct {
+    AbbayeActive tableau[MAX_ABBAYES];
+    int nombre;
+} ListeAbbayes;
 #endif // GAME_STRUCTURES_H

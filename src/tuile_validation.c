@@ -59,3 +59,21 @@ int validation_placement_autorise(Tuile*** grille, Tuile* tuile, int x, int y) {
            validation_bord_gauche(grille, tuile, x, y) &&
            validation_bord_droite(grille, tuile, x, y) ;
 }
+
+int compteur_voisin(Tuile*** grille, int x, int y) {
+    int cpt = 0;
+
+    for (int dy = -1; dy <= 1; dy++) {
+        for (int dx = -1; dx <= 1; dx++) {
+            int voisin_x = x + dx;
+            int voisin_y = y + dy;
+            if (voisin_x >= 0 && voisin_x < TAILLE_GRILLE && voisin_y >= 0 && voisin_y < TAILLE_GRILLE) {
+                if (grille[voisin_y][voisin_x] != NULL) {
+                    cpt++;
+                }
+            }
+        }
+    }
+
+    return cpt;
+}

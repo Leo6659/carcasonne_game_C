@@ -1,7 +1,7 @@
 #include "game_structures.h"
 #include "tuile_validation.h"
 #include <stdlib.h>
-#include <zone.h>
+#include "zone.h"
 #include <stdio.h>
 #define MAX(a,b) ((a) > (b) ? (a) : (b))
 
@@ -17,9 +17,9 @@ Zone* init_zone(TypeTerrain type){
 }
 
 void zone_interne_tuile(Tuile* tuile_piochee){ // a pas oublier d'intégrer à chaque pioche et ce qui avec
-  
+
     if (tuile_piochee == NULL) return ;
-    
+
     Zone* zone_milieu = init_zone(tuile_piochee->cotes[CENTRE]);
     for(int i = 0 ; i < 4 ; i++){
         if(terrains_sont_compatibles(tuile_piochee->cotes[CENTRE],tuile_piochee->cotes[i])){
@@ -48,8 +48,8 @@ void fusion_zones(Zone* zone1 , Zone* zone2){
     Zone* racine1 = trouver_racine(zone1);
     Zone* racine2 = trouver_racine(zone2);
 
-    if(racine1 == racine2) return; 
-    
+    if(racine1 == racine2) return;
+
     racine2->parent = racine1 ;
     racine1 -> taille += racine2->taille ;
     racine1 -> blasons += racine2 ->blasons ;
@@ -66,6 +66,9 @@ int calcul_points(Zone* racine){
             return res ;
         case(TERRAIN_VILLE):
             res = (racine->taille)*2 + (racine->blasons)*2 ;
+            return res ;
+        case(TERRAIN_ABBAYE):
+            res = 9 ; //pour le calcul de la fin du jeu
             return res ;
         default:
             return 0 ;
@@ -92,9 +95,38 @@ void attribuer_points_et_meeples(Zone* racine,Joueur* liste_joueur,int points_zo
     }
 }
 
-void cote_reel(Tuile* tuile){
+void cote_reel(Tuile* tuile){//sert au debug
     Tuile tuile_originale = *tuile ;
     for (int i = 0; i<4; i++){
         tuile->zone_cote[i] = tuile_originale.zone_cote[(i + tuile->rota/90)%4] ;
     }
 }
+
+void initialiser_liste_abbayes(ListeAbbayes* liste) {
+    liste->nombre = 0;
+}
+
+void abbaye_pose(ListeAbbayes* liste , int x , int y , Zone* zone_a_attribuer){
+    if (liste->nombre < MAX_ABBAYES) {
+        liste->tableau[liste->nombre].x = x;
+        liste->tableau[liste->nombre].y = y;
+        liste->tableau[liste->nombre].zone_abbaye = zone_a_attribuer;
+        liste->nombre++;
+    }
+}
+
+void attribuer_points_abbaye(ListeAbbayes* liste,Tuile*** grille,Joueur* liste_joueur){
+    for (int i = 0; i < liste->nombre; i++) {
+        int x = liste->tableau[i].x;
+        int y = liste->tableau[i].y;
+
+        if (compteur_voisin(grille, x, y) == 9) {
+            attribuer_points_et_meeples(liste->tableau[i].zone_abbaye, liste_joueur, 9);
+
+            liste->tableau[i] = liste->tableau[liste->nombre - 1];
+            liste->nombre--;
+            i--;
+        }
+    }
+}
+
