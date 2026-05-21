@@ -60,6 +60,6 @@ int AttribuerDirectionY(char direction, float zoom) ;
 void MeepleDraw(Meeple** tab, int nb_pl, float zoom, Joueur* liste_joueurs) ;
 
 // Retourne le joueur qui a gagné
-Joueur DeclarerGagnant(Joueur* liste, int nb_pl)
+Joueur DeclarerGagnant(Joueur* liste, int nb_pl) ;
 
 #endif
