@@ -155,6 +155,10 @@ int main(){
                     else
                         CameraControls(&camera,key,hauteur,largeur) ;
 
+                    if ((mode == CLAVIER && (key == 'r' || key == 'R')) ||
+                        (mode == MANETTE && IsGamepadButtonPressed(0,TOUCHE_L3)))
+                            tuile_pivoter_horaire(tuile_actuelle) ;
+
                     Vector2 case_board = ScreenToBoard(souris_monde) ; // Renvoie l'endroit pointé par la souris vers une case de tableau
                     if((IsMouseButtonPressed(MOUSE_LEFT_BUTTON)
                         || IsGamepadButtonPressed(0,CROIX) || IsGamepadButtonPressed(0,ROND)) &&
@@ -286,10 +290,6 @@ printf("MILIEU :%d\n\n", tuile_actuelle->zone_cote[CENTRE]->type) ;
 
                         AfficherTuilesPosees(board, texture_pack) ;
                         MeepleDraw(set_meeples, SelectScreen.nb_pl, camera.zoom, liste_joueurs) ;
-
-                        if ((mode == CLAVIER && (key == 'r' || key == 'R')) ||
-                            (mode == MANETTE && IsGamepadButtonPressed(0,TOUCHE_L3)))
-                            tuile_pivoter_horaire(tuile_actuelle) ;
 
                         case_board = ScreenToBoard(souris_monde) ; // Renvoie l'endroit pointé par la souris vers une case de tableau
                         pos = BoardToScreen(case_board.x, case_board.y) ;
