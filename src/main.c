@@ -218,11 +218,13 @@ printf("MILIEU :%d\n\n", tuile_actuelle->zone_cote[CENTRE]->type) ;
                     cible = InitMeeple(Localisation, 'z', joueur_du_tour) ;
 
                     if (PlacerMeeple(tuile_actuelle,(Joueur*)(liste_joueurs+joueur_du_tour), &cible ,key ,mode, Localisation)){
-                        FinTourZones(tuile_actuelle,liste_joueurs,joueur_du_tour,cible,set_meeples) ;
                         if (tuile_actuelle->zone_cote[CENTRE]->type == TERRAIN_ABBAYE &&
                             tuile_actuelle->zone_cote[CENTRE]->meeples[joueur_du_tour] > 0) {
 
                             abbaye_pose(&liste_abbayes, X_pose, Y_pose, tuile_actuelle->zone_cote[CENTRE]);
+                        }
+                        else{
+                            FinTourZones(tuile_actuelle,liste_joueurs,joueur_du_tour,cible,set_meeples) ;
                         }
                         attribuer_points_abbaye(&liste_abbayes, board->grille, liste_joueurs);
                         wait = 0 ;

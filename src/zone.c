@@ -67,9 +67,11 @@ int calcul_points(Zone* racine){
         case(TERRAIN_VILLE):
             res = (racine->taille)*2 + (racine->blasons)*2 ;
             return res ;
+        /*
         case(TERRAIN_ABBAYE):
             res = 9 ; //pour le calcul de la fin du jeu
             return res ;
+        */
         default:
             return 0 ;
     }
