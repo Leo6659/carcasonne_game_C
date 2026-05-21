@@ -112,12 +112,17 @@ void initialiser_liste_abbayes(ListeAbbayes* liste) {
     liste->nombre = 0;
 }
 
-void abbaye_pose(ListeAbbayes* liste , int x , int y , Zone* zone_a_attribuer){
+void abbaye_pose(ListeAbbayes* liste , int x , int y , Zone* zone_a_attribuer, Meeple cible, Meeple** set_meeples, int indice, int proprio){
     if (liste->nombre < MAX_ABBAYES) {
         liste->tableau[liste->nombre].x = x;
         liste->tableau[liste->nombre].y = y;
         liste->tableau[liste->nombre].zone_abbaye = zone_a_attribuer;
         liste->nombre++;
+    }
+
+    if(cible.position_interne != 'z'){
+        if(indice >= 0 && indice < 7)
+            set_meeples[proprio][indice] = cible ;
     }
 }
 

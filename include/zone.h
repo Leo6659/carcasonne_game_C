@@ -12,7 +12,7 @@ int calcul_points(Zone* racine) ;
 void attribuer_points_et_meeples(Zone* racine,Joueur* liste_joueur,int points_zones) ;
 void cote_reel(Tuile* tuile) ;
 void initialiser_liste_abbayes(ListeAbbayes* liste);
-void abbaye_pose(ListeAbbayes* liste , int x , int y , Zone* zone_a_attribuer);
+void abbaye_pose(ListeAbbayes* liste , int x , int y , Zone* zone_a_attribuer, Meeple cible, Meeple** set_meeples, int indice, int proprio) ;
 void attribuer_points_abbaye(ListeAbbayes* liste,Tuile*** grille,Joueur* liste_joueur);
 
 #endif

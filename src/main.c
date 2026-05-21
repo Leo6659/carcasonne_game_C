@@ -226,7 +226,7 @@ printf("MILIEU :%d\n\n", tuile_actuelle->zone_cote[CENTRE]->type) ;
                         if (tuile_actuelle->zone_cote[CENTRE]->type == TERRAIN_ABBAYE &&
                             tuile_actuelle->zone_cote[CENTRE]->meeples[joueur_du_tour] > 0) {
 
-                            abbaye_pose(&liste_abbayes, X_pose, Y_pose, tuile_actuelle->zone_cote[CENTRE]);
+                            abbaye_pose(&liste_abbayes, X_pose, Y_pose, tuile_actuelle->zone_cote[CENTRE], cible, set_meeples, 6 - liste_joueurs[joueur_du_tour].meeples_restants,joueur_du_tour);
                         }
                         else{
 
