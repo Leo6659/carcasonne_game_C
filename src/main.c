@@ -298,7 +298,9 @@ printf("MILIEU :%d\n\n", tuile_actuelle->zone_cote[CENTRE]->type) ;
                             AfficherJoueurs(liste_joueurs,SelectScreen.nb_pl,joueur_du_tour,hauteur,largeur) ;
                     }
                     else {
-                        DrawText("Partie Terminée", 100,100,60,BLACK) ;
+                        char txt[200] ;
+                        sprintf(txt, "Partie Terminée\n%s a gagné !", DeclarerGagnant(liste_joueurs, SelectScreen.nb_pl).nom) ;
+                        DrawText(txt, largeur*0.05, hauteur*0.05 ,60,BLACK) ;
                     }
                 }
                 

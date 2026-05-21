@@ -476,3 +476,12 @@ void FinTourZones(Tuile* tuile_actuelle, Joueur* liste_joueurs, int joueur_du_to
             set_meeples[joueur_du_tour][indice] = cible ;
     }
 }
+
+Joueur DeclarerGagnant(Joueur* liste, int nb_pl){
+    int max_score = 0 ;
+    for (int i = 0 ; i<nb_pl; i++){
+        if (liste[i].score > max_score)
+            max_score = liste[i].score ;
+    }
+    return liste[max_score] ;
+}
