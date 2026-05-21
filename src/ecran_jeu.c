@@ -463,7 +463,7 @@ void FinTourZones(Tuile* tuile_actuelle, Joueur* liste_joueurs, int joueur_du_to
 
         if(deja_vue) continue ;
 
-        if(zones[i]->bords_ouverts == 0 && zones[i]->type != TERRAIN_ABBAYE){
+        if(zones[i]->bords_ouverts <= 0 && zones[i]->type != TERRAIN_ABBAYE){
             int points = calcul_points(zones[i]) ;
             attribuer_points_et_meeples(zones[i],liste_joueurs,points) ;
         }

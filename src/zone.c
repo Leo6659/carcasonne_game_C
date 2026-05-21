@@ -48,7 +48,10 @@ void fusion_zones(Zone* zone1 , Zone* zone2){
     Zone* racine1 = trouver_racine(zone1);
     Zone* racine2 = trouver_racine(zone2);
 
-    if(racine1 == racine2) return;
+    if(racine1 == racine2) {
+        // Les deux bouts de la zone se rejoignent et ferment 2 bords ouverts
+        return;
+    }
 
     racine2->parent = racine1 ;
     racine1 -> taille += racine2->taille ;
@@ -64,6 +67,7 @@ int calcul_points(Zone* racine){
         case(TERRAIN_ROUTE):
             res = racine->taille ;
             return res ;
+        case(TERRAIN_BLASON):
         case(TERRAIN_VILLE):
             res = (racine->taille)*2 + (racine->blasons)*2 ;
             return res ;
