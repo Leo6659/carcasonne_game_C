@@ -165,6 +165,7 @@ int main(){
                         || IsGamepadButtonPressed(0,CROIX) || IsGamepadButtonPressed(0,ROND)) &&
                         validation_placement_autorise(board->grille, tuile_actuelle, case_board.x, case_board.y) && wait >= 5){
                             PoserTuile(tuile_actuelle,board,souris_monde) ;
+                            zone_interne_tuile(tuile_actuelle) ;
                             wait = 0 ;
                             X_pose = case_board.x ;
                             Y_pose = case_board.y ;
@@ -172,10 +173,6 @@ int main(){
                         }
                 }
                 else if (phase == 3){
-                    if (!initialise){
-                        zone_interne_tuile(tuile_actuelle) ;
-                        initialise = true ;
-                    }
 
                     if (X_pose > 0 && board->grille[Y_pose][X_pose - 1] != NULL){
                         fusion_zones(
@@ -297,8 +294,8 @@ int main(){
                                 else
                                 AfficherTuileTournee(texture_pack[tuile_actuelle->id-1],pos,tuile_actuelle->rota,RED_TRANSPARENT) ;
                             }
-                            else if (phase == 3)
-                                DrawPhase3(mode,BoardToScreen(X_pose, Y_pose), largeur, camera.zoom, tuile_actuelle, liste_joueurs[joueur_du_tour]) ;
+                            if (phase == 3)
+                                DrawPhase3(mode,BoardToScreen(X_pose, Y_pose), largeur, camera.zoom, tuile_actuelle, &liste_joueurs[joueur_du_tour]) ;
                             EndMode2D() ;
 
                             AfficherJoueurs(liste_joueurs,SelectScreen.nb_pl,joueur_du_tour,hauteur,largeur) ;
