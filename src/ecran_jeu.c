@@ -547,45 +547,67 @@ void DrawOutlinedText(const char* txt, int x, int y, int taille, Color couleur){
     DrawText(txt, x, y, taille, couleur) ;
 }
 
+#define BUTTON_WIDTH 32   // Largeur finale des boutons
+#define BUTTON_HEIGHT 32  // Hauteur finale des boutons
+
+#define BUTTON_WIDTH 32
+#define BUTTON_HEIGHT 32
+#define BUTTON_OFFSET 40  // distance depuis le centre de la tuile
+
 void DrawPhase3(int mode, Vector2 coor, int largeur, float zoom, Tuile* tuile, Joueur* pl, Texture2D* PsButtons){
     if (mode == CLAVIER){
-
+        // Clavier : inchangé
         if (autorisation_placer_meeple(tuile, pl, HAUT))
-            DrawOutlinedText("Z", (int)coor.x-6, (int)(coor.y-TAILLE_IMAGE_TUILE/2+15), 20, YELLOW) ;
+            DrawOutlinedText("Z", (int)coor.x-6, (int)(coor.y-TAILLE_IMAGE_TUILE/2+15), 20, YELLOW);
 
         if (autorisation_placer_meeple(tuile, pl, GAUCHE))
-            DrawOutlinedText("Q", (int)(coor.x-TAILLE_IMAGE_TUILE/2+15), (int)coor.y-10, 20, YELLOW) ;
+            DrawOutlinedText("Q", (int)(coor.x-TAILLE_IMAGE_TUILE/2+15), (int)coor.y-10, 20, YELLOW);
 
         if (autorisation_placer_meeple(tuile, pl, DROITE))
-            DrawOutlinedText("D", (int)(coor.x+TAILLE_IMAGE_TUILE/2-20), (int)coor.y-10, 20, YELLOW) ;
+            DrawOutlinedText("D", (int)(coor.x+TAILLE_IMAGE_TUILE/2-20), (int)coor.y-10, 20, YELLOW);
 
         if (autorisation_placer_meeple(tuile, pl, BAS))
-            DrawOutlinedText("S", (int)coor.x-6, (int)(coor.y+TAILLE_IMAGE_TUILE/2-30), 20, YELLOW) ;
+            DrawOutlinedText("S", (int)coor.x-6, (int)(coor.y+TAILLE_IMAGE_TUILE/2-30), 20, YELLOW);
 
         if (autorisation_placer_meeple(tuile, pl, CENTRE))
-            DrawOutlinedText("esp", (int)coor.x-15, (int)coor.y-10, 18, YELLOW) ;
+            DrawOutlinedText("esp", (int)coor.x-15, (int)coor.y-10, 18, YELLOW);
 
-        DrawOutlinedText("backspace",(int)(coor.x+TAILLE_IMAGE_TUILE/2+20),(int)coor.y-10,18,YELLOW) ;
+        DrawOutlinedText("backspace",(int)(coor.x+TAILLE_IMAGE_TUILE/2+20),(int)coor.y-10,18,YELLOW);
     }
-
     else {
-        float s = 1.8f * zoom ;
+        // Mode manette : centrage autour du centre de la tuile
+        Vector2 center = coor;  // centre de la tuile
 
         if (autorisation_placer_meeple(tuile, pl, HAUT))
-            DrawTextureEx(TEXTURE_HAUT,(Vector2){coor.x-20,coor.y-TAILLE_IMAGE_TUILE/2},0,s,WHITE) ;
+            DrawTexturePro(PsButtons[9],
+                           (Rectangle){0,0,PsButtons[9].width, PsButtons[9].height},
+                           (Rectangle){center.x, center.y - BUTTON_OFFSET, BUTTON_WIDTH, BUTTON_HEIGHT},
+                           (Vector2){BUTTON_WIDTH/2, BUTTON_HEIGHT/2}, 0.0f, WHITE);
 
         if (autorisation_placer_meeple(tuile, pl, GAUCHE))
-            DrawTextureEx(TEXTURE_GAUCHE,(Vector2){coor.x-TAILLE_IMAGE_TUILE/2,coor.y-20},0,s,WHITE) ;
+            DrawTexturePro(PsButtons[3],
+                           (Rectangle){0,0,PsButtons[3].width, PsButtons[3].height},
+                           (Rectangle){center.x - BUTTON_OFFSET, center.y, BUTTON_WIDTH, BUTTON_HEIGHT},
+                           (Vector2){BUTTON_WIDTH/2, BUTTON_HEIGHT/2}, 0.0f, WHITE);
 
         if (autorisation_placer_meeple(tuile, pl, DROITE))
-            DrawTextureEx(TEXTURE_DROITE,(Vector2){coor.x+TAILLE_IMAGE_TUILE/2-40,coor.y-20},0,s,WHITE) ;
+            DrawTexturePro(PsButtons[6],
+                           (Rectangle){0,0,PsButtons[6].width, PsButtons[6].height},
+                           (Rectangle){center.x + BUTTON_OFFSET, center.y, BUTTON_WIDTH, BUTTON_HEIGHT},
+                           (Vector2){BUTTON_WIDTH/2, BUTTON_HEIGHT/2}, 0.0f, WHITE);
 
         if (autorisation_placer_meeple(tuile, pl, BAS))
-            DrawTextureEx(TEXTURE_BAS,(Vector2){coor.x-20,coor.y+TAILLE_IMAGE_TUILE/2-40},0,s,WHITE) ;
+            DrawTexturePro(PsButtons[1],
+                           (Rectangle){0,0,PsButtons[1].width, PsButtons[1].height},
+                           (Rectangle){center.x, center.y + BUTTON_OFFSET, BUTTON_WIDTH, BUTTON_HEIGHT},
+                           (Vector2){BUTTON_WIDTH/2, BUTTON_HEIGHT/2}, 0.0f, WHITE);
 
         if (autorisation_placer_meeple(tuile, pl, CENTRE))
-            DrawTextureEx(TEXTURE_L3,(Vector2){coor.x-20,coor.y-20},0,s,WHITE) ;
+            DrawTexturePro(PsButtons[2],  // L3
+                           (Rectangle){0,0,PsButtons[2].width, PsButtons[2].height},
+                           (Rectangle){center.x, center.y, BUTTON_WIDTH, BUTTON_HEIGHT},
+                           (Vector2){BUTTON_WIDTH/2, BUTTON_HEIGHT/2}, 0.0f, WHITE);
 
-        DrawTextureEx(TEXTURE_TRIANGLE,(Vector2){coor.x+TAILLE_IMAGE_TUILE/2+20,coor.y-20},0,s,WHITE) ;
+        DrawOutlinedText("select", (int)(center.x + BUTTON_OFFSET + 10), (int)center.y-10, 18, YELLOW);
     }
 }
