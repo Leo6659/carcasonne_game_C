@@ -98,6 +98,8 @@ int main(){
         // Création du tableau de meepples
             Meeple** set_meeples = InitTabloMeeple() ;
             Meeple cible = {0} ;
+        // Chargement des fichiers image liés à la manette
+            Texture2D* images_boutons = InitPsButtonsTexture() ;
 
     // Manette
         manette controller = InitGamepad() ;
@@ -295,7 +297,7 @@ int main(){
                                 AfficherTuileTournee(texture_pack[tuile_actuelle->id-1],pos,tuile_actuelle->rota,RED_TRANSPARENT) ;
                             }
                             if (phase == 3)
-                                DrawPhase3(mode,BoardToScreen(X_pose, Y_pose), largeur, camera.zoom, tuile_actuelle, &liste_joueurs[joueur_du_tour]) ;
+                                DrawPhase3(mode,BoardToScreen(X_pose, Y_pose), largeur, camera.zoom, tuile_actuelle, &liste_joueurs[joueur_du_tour], images_boutons) ;
                             EndMode2D() ;
 
                             AfficherJoueurs(liste_joueurs,SelectScreen.nb_pl,joueur_du_tour,hauteur,largeur) ;
@@ -323,5 +325,6 @@ int main(){
     UnloadMusicStream(HomeScreen.OST) ;
     UnloadMusicStream(SelectScreen.OST) ;
     CloseImagesTuiles(texture_pack,24) ;
+    ClosePsButtonsTexture(images_boutons) ;
     Close() ;
 }

@@ -17,6 +17,8 @@ void CameraControls(Camera2D* camera, char key_pressed, int hauteur_ecran, int l
 void CameraControlsManette(Camera2D* camera, manette controller, int hauteur_ecran, int largeur_ecran) ;
 // Désalloue un bouton
 void Close_button(button bt) ;
+// Ferme les Boutons Ps
+void ClosePsButtonsTexture(Texture2D* PsButtons) ;
 // Ferme l'app
 void Close() ;
 
