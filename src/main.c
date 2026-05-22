@@ -78,6 +78,7 @@ int main(){
         Plateau* board = init_plateau() ;
 
         board->grille[TAILLE_GRILLE / 2][TAILLE_GRILLE / 2] = piocher_tuile(paquet, 0) ; // Set la tuile de départ qui est en 1er dans le .csv
+        int id_zone_meeple = 0 ;
         zone_interne_tuile(board->grille[TAILLE_GRILLE / 2][TAILLE_GRILLE / 2]) ; // init la zone de la tuile de départ
         Tuile* tuile_actuelle = NULL ;
         tuile_melanger_tableau(paquet) ;
@@ -219,10 +220,20 @@ printf("MILIEU :%d\n\n", tuile_actuelle->zone_cote[CENTRE]->type) ;
                     }
 
                     Vector2 Localisation = (Vector2){X_pose, Y_pose} ;
-                    cible = InitMeeple(Localisation, 'z', joueur_du_tour) ;
+                    cible = InitMeeple(Localisation, 'Z', joueur_du_tour, tuile_actuelle->zone_cote[CENTRE]) ;
 
                     if (PlacerMeeple(tuile_actuelle,(Joueur*)(liste_joueurs+joueur_du_tour), &cible ,key ,mode, Localisation)){
-                        FinTourZones(tuile_actuelle,liste_joueurs,joueur_du_tour,cible,set_meeples) ;
+
+                        FinTourZones(tuile_actuelle,liste_joueurs,joueur_du_tour,SelectScreen.nb_pl,cible,set_meeples) ;
+
+for (int i = 0; i<5; i++){ // debug
+    printf("joueur %d :", i+1) ;
+    for (int j = 0; j<7; j++){
+        printf("%c ", set_meeples[i][j].position_interne) ;
+    }
+    printf("\n") ;
+}
+
                         if (tuile_actuelle->zone_cote[CENTRE]->type == TERRAIN_ABBAYE &&
                             tuile_actuelle->zone_cote[CENTRE]->meeples[joueur_du_tour] > 0) {
 
@@ -231,7 +242,7 @@ printf("MILIEU :%d\n\n", tuile_actuelle->zone_cote[CENTRE]->type) ;
                         else{
 
                         }
-                        attribuer_points_abbaye(&liste_abbayes, board->grille, liste_joueurs);
+                        attribuer_points_abbaye(&liste_abbayes, board->grille, liste_joueurs,set_meeples, SelectScreen.nb_pl);
                         wait = 0 ;
                         step = 1 ;
                         phase = 1 ;
@@ -289,7 +300,7 @@ printf("MILIEU :%d\n\n", tuile_actuelle->zone_cote[CENTRE]->type) ;
                         wait++ ;
 
                         AfficherTuilesPosees(board, texture_pack) ;
-                        MeepleDraw(set_meeples, SelectScreen.nb_pl, camera.zoom, liste_joueurs) ;
+                        MeepleDraw(set_meeples, SelectScreen.nb_pl, camera.zoom) ;
 
                         case_board = ScreenToBoard(souris_monde) ; // Renvoie l'endroit pointé par la souris vers une case de tableau
                         pos = BoardToScreen(case_board.x, case_board.y) ;

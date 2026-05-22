@@ -233,11 +233,7 @@ bool autorisation_placer_meeple(Tuile* tuile, Joueur* joueur , Direction cote){
     return true ;
 }
 
-bool PlacerMeeple(Tuile* tuile_placee, Joueur* joueur,
-                  Meeple* meeple_a_placer,
-                  int char_pressed,
-                  int mode_jeu,
-                  Vector2 XY){
+bool PlacerMeeple(Tuile* tuile_placee, Joueur* joueur,Meeple* meeple_a_placer,int char_pressed,int mode_jeu,Vector2 XY){
 
     Zone* racine = NULL ;
 
@@ -255,8 +251,10 @@ bool PlacerMeeple(Tuile* tuile_placee, Joueur* joueur,
             meeple_a_placer->id_joueur = joueur->id ;
 
             racine = trouver_racine(tuile_placee->zone_cote[BAS]) ;
-            if (racine != NULL)
+            if (racine != NULL){
                 racine->meeples[joueur->id]++ ;
+                meeple_a_placer->zone = racine ;
+            }
 
             joueur->meeples_restants -- ;
             return true ;
@@ -270,8 +268,10 @@ bool PlacerMeeple(Tuile* tuile_placee, Joueur* joueur,
             meeple_a_placer->id_joueur = joueur->id ;
 
             racine = trouver_racine(tuile_placee->zone_cote[GAUCHE]) ;
-            if (racine != NULL)
+            if (racine != NULL){
                 racine->meeples[joueur->id]++ ;
+                meeple_a_placer->zone = racine ;
+            }
 
             joueur->meeples_restants -- ;
             return true ;
@@ -285,8 +285,10 @@ bool PlacerMeeple(Tuile* tuile_placee, Joueur* joueur,
             meeple_a_placer->id_joueur = joueur->id ;
 
             racine = trouver_racine(tuile_placee->zone_cote[HAUT]) ;
-            if (racine != NULL)
+            if (racine != NULL){
                 racine->meeples[joueur->id]++ ;
+                meeple_a_placer->zone = racine ;
+            }
 
             joueur->meeples_restants -- ;
             return true ;
@@ -300,8 +302,10 @@ bool PlacerMeeple(Tuile* tuile_placee, Joueur* joueur,
             meeple_a_placer->id_joueur = joueur->id ;
 
             racine = trouver_racine(tuile_placee->zone_cote[DROITE]) ;
-            if (racine != NULL)
+            if (racine != NULL){
                 racine->meeples[joueur->id]++ ;
+                meeple_a_placer->zone = racine ;
+            }
 
             joueur->meeples_restants -- ;
             return true ;
@@ -315,8 +319,10 @@ bool PlacerMeeple(Tuile* tuile_placee, Joueur* joueur,
             meeple_a_placer->id_joueur = joueur->id ;
 
             racine = trouver_racine(tuile_placee->zone_cote[CENTRE]) ;
-            if (racine != NULL)
+            if (racine != NULL){
                 racine->meeples[joueur->id]++ ;
+                meeple_a_placer->zone = racine ;
+            }
 
             joueur->meeples_restants -- ;
             return true ;
@@ -337,8 +343,10 @@ bool PlacerMeeple(Tuile* tuile_placee, Joueur* joueur,
             meeple_a_placer->id_joueur = joueur->id ;
 
             racine = trouver_racine(tuile_placee->zone_cote[HAUT]) ;
-            if (racine != NULL)
+            if (racine != NULL){
                 racine->meeples[joueur->id]++ ;
+                meeple_a_placer->zone = racine ;
+            }
 
             joueur->meeples_restants -- ;
             return true ;
@@ -352,8 +360,10 @@ bool PlacerMeeple(Tuile* tuile_placee, Joueur* joueur,
             meeple_a_placer->id_joueur = joueur->id ;
 
             racine = trouver_racine(tuile_placee->zone_cote[GAUCHE]) ;
-            if (racine != NULL)
+            if (racine != NULL){
                 racine->meeples[joueur->id]++ ;
+                meeple_a_placer->zone = racine ;
+            }
 
             joueur->meeples_restants -- ;
             return true ;
@@ -367,8 +377,10 @@ bool PlacerMeeple(Tuile* tuile_placee, Joueur* joueur,
             meeple_a_placer->id_joueur = joueur->id ;
 
             racine = trouver_racine(tuile_placee->zone_cote[BAS]) ;
-            if (racine != NULL)
+            if (racine != NULL){
                 racine->meeples[joueur->id]++ ;
+                meeple_a_placer->zone = racine ;
+            }
 
             joueur->meeples_restants -- ;
             return true ;
@@ -382,8 +394,10 @@ bool PlacerMeeple(Tuile* tuile_placee, Joueur* joueur,
             meeple_a_placer->id_joueur = joueur->id ;
 
             racine = trouver_racine(tuile_placee->zone_cote[DROITE]) ;
-            if (racine != NULL)
+            if (racine != NULL){
                 racine->meeples[joueur->id]++ ;
+                meeple_a_placer->zone = racine ;
+            }
 
             joueur->meeples_restants -- ;
             return true ;
@@ -397,8 +411,10 @@ bool PlacerMeeple(Tuile* tuile_placee, Joueur* joueur,
             meeple_a_placer->id_joueur = joueur->id ;
 
             racine = trouver_racine(tuile_placee->zone_cote[CENTRE]) ;
-            if (racine != NULL)
+            if (racine != NULL){
                 racine->meeples[joueur->id]++ ;
+                meeple_a_placer->zone = racine ;
+            }
 
             joueur->meeples_restants -- ;
             return true ;
@@ -429,17 +445,19 @@ int AttribuerDirectionY(char direction, float zoom){
     return 0 ;
 }
 
-void MeepleDraw(Meeple** tab, int nb_pl,float zoom, Joueur* liste_joueurs){
+void MeepleDraw(Meeple** tab, int nb_pl, float zoom){
     for(int i = 0; i<nb_pl; i++){
-        for (int j = 0; j < 7-liste_joueurs[i].meeples_restants; j++){
-            Vector2 endroit = BoardToScreen(tab[i][j].localisation.x, tab[i][j].localisation.y) ;
-            DrawCircle(endroit.x + AttribuerDirectionX(tab[i][j].position_interne, zoom),endroit.y + AttribuerDirectionY(tab[i][j].position_interne, zoom), 5.5*zoom, BLACK) ;
-            DrawCircle(endroit.x + AttribuerDirectionX(tab[i][j].position_interne, zoom),endroit.y + AttribuerDirectionY(tab[i][j].position_interne, zoom), 5*zoom, AttribuerCouleur(i)) ;
+        for (int j = 0; j < 7; j++){
+            if (tab[i][j].position_interne != 'Z' && tab[i][j].position_interne != 'z'){
+                Vector2 endroit = BoardToScreen(tab[i][j].localisation.x, tab[i][j].localisation.y) ;
+                DrawCircle(endroit.x + AttribuerDirectionX(tab[i][j].position_interne, zoom),endroit.y + AttribuerDirectionY(tab[i][j].position_interne, zoom), 5.5*zoom, BLACK) ;
+                DrawCircle(endroit.x + AttribuerDirectionX(tab[i][j].position_interne, zoom),endroit.y + AttribuerDirectionY(tab[i][j].position_interne, zoom), 5*zoom, AttribuerCouleur(i)) ;
+            }
         }
     }
 }
 
-void FinTourZones(Tuile* tuile_actuelle, Joueur* liste_joueurs, int joueur_du_tour, Meeple cible, Meeple** set_meeples){
+void FinTourZones(Tuile* tuile_actuelle, Joueur* liste_joueurs, int joueur_du_tour,int nb_pl, Meeple cible, Meeple** set_meeples){
 
     Zone* zones[5] = {
         trouver_racine(tuile_actuelle->zone_cote[HAUT]),
@@ -463,25 +481,25 @@ void FinTourZones(Tuile* tuile_actuelle, Joueur* liste_joueurs, int joueur_du_to
 
         if(deja_vue) continue ;
 
+        if(cible.position_interne != 'Z'){
+            int indice = 0 ;
+            for (;indice <7 && set_meeples[joueur_du_tour][indice].position_interne != 'Z'; indice++) ;
+                if (zones[i] == cible.zone)
+                    set_meeples[joueur_du_tour][indice] = cible ;
+        }
+
         if(zones[i]->bords_ouverts <= 0 && zones[i]->type != TERRAIN_ABBAYE){
             int points = calcul_points(zones[i]) ;
-            attribuer_points_et_meeples(zones[i],liste_joueurs,points) ;
+            attribuer_points_et_meeples(zones[i],liste_joueurs,points,set_meeples,nb_pl) ;
         }
-    }
-
-    if(cible.position_interne != 'z'){
-        int indice = 6 - liste_joueurs[joueur_du_tour].meeples_restants ;
-
-        if(indice >= 0 && indice < 7)
-            set_meeples[joueur_du_tour][indice] = cible ;
     }
 }
 
 Joueur DeclarerGagnant(Joueur* liste, int nb_pl){
-    int max_score = 0 ;
+    Joueur max_score = liste[0] ;
     for (int i = 0 ; i<nb_pl; i++){
-        if (liste[i].score > max_score)
-            max_score = liste[i].score ;
+        if (liste[i].score > max_score.score)
+            max_score = liste[i] ;
     }
-    return liste[max_score] ;
+    return max_score ;
 }

@@ -39,7 +39,7 @@ void AfficherTuileTournee(Texture2D tex, Vector2 destination, int rota, Color co
 void PoserTuile(Tuile* tuile, Plateau* tableau, Vector2 position) ;
 
 // Pose un meeple sur une zone de la tuile courante (z,q,s,d,espace ou croix,triangle,carre,rond,L3), return true si l'opération est finie
-bool PlacerMeeple(Tuile* tuile_placee, Joueur* joueur, Meeple* meeple_a_placer, int char_pressed, int mode_jeu, Vector2 XY) ;
+bool PlacerMeeple(Tuile* tuile_placee, Joueur* joueur,Meeple* meeple_a_placer,int char_pressed,int mode_jeu,Vector2 XY) ;
 
 // Affiche tous les joueurs et leurs infos à l'écran
 void AfficherJoueurs(Joueur* joueurs, int nombre_joueurs, int joueur_du_tour, int hauteur, int largeur) ;
@@ -48,7 +48,7 @@ void AfficherJoueurs(Joueur* joueurs, int nombre_joueurs, int joueur_du_tour, in
 bool autorisation_placer_meeple(Tuile* tuile, Joueur* joueur, Direction cote) ;
 
 // Fait la fin d'un tour
-void FinTourZones(Tuile* tuile_actuelle, Joueur* liste_joueurs, int joueur_du_tour, Meeple cible, Meeple** set_meeples) ;
+void FinTourZones(Tuile* tuile_actuelle, Joueur* liste_joueurs, int joueur_du_tour,int nb_pl, Meeple cible, Meeple** set_meeples) ;
 
 // Retourne une petite valeur pour le décalage X
 int AttribuerDirectionX(char direction, float zoom) ;
@@ -57,7 +57,7 @@ int AttribuerDirectionX(char direction, float zoom) ;
 int AttribuerDirectionY(char direction, float zoom) ;
 
 // Affiche les Meeples déjà posés
-void MeepleDraw(Meeple** tab, int nb_pl, float zoom, Joueur* liste_joueurs) ;
+void MeepleDraw(Meeple** tab, int nb_pl, float zoom) ;
 
 // Retourne le joueur qui a gagné
 Joueur DeclarerGagnant(Joueur* liste, int nb_pl) ;

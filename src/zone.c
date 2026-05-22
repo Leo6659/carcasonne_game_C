@@ -11,7 +11,7 @@ Zone* init_zone(TypeTerrain type){
     zone_en_cours->bords_ouverts = 0 ;
     zone_en_cours->parent = NULL ;
     zone_en_cours->blasons = 0 ;
-    for(int i = 0 ; i < 5 ; i++)zone_en_cours->meeples[i] = 0 ;
+    for(int i = 0 ; i < 5 ; i++) zone_en_cours->meeples[i] = 0 ;
     zone_en_cours->taille = 1 ;
     return zone_en_cours ;
 }
@@ -50,10 +50,10 @@ void fusion_zones(Zone* zone1 , Zone* zone2){
 
     if(racine1 == racine2) {
         // Les deux bouts de la zone se rejoignent et ferment 2 bords ouverts
-        return;
+        return ;
     }
 
-    racine2->parent = racine1 ;
+    racine2 -> parent = racine1 ;
     racine1 -> taille += racine2->taille ;
     racine1 -> blasons += racine2 ->blasons ;
     for(int i = 0 ; i < 5 ; i++) racine1->meeples[i] += racine2->meeples[i];
@@ -81,23 +81,36 @@ int calcul_points(Zone* racine){
     }
 }
 
-void attribuer_points_et_meeples(Zone* racine,Joueur* liste_joueur,int points_zones){
-    int maxi = 0 ;
+void attribuer_points_et_meeples(Zone* racine,Joueur* liste_joueur,int points_zones,Meeple** tab,int nombre_joueurs) {
+    int maxi = 0;
 
-    for(int i = 0 ; i < 5 ; i++){
-        maxi = MAX(racine->meeples[i],maxi) ;
+    for(int i = 0; i < 5; i++){
+        maxi = MAX(racine->meeples[i], maxi);
     }
 
-    if(maxi == 0) return ;
+    if(maxi == 0) return;
 
-    for(int i = 0 ; i < 5 ; i++){
+    for(int i = 0; i < 5; i++){
         if(racine->meeples[i] == maxi)
-            (liste_joueur[i].score) += points_zones ;
+            liste_joueur[i].score += points_zones;
 
-        liste_joueur[i].meeples_restants += racine->meeples[i] ;
+        liste_joueur[i].meeples_restants += racine->meeples[i];
 
         // vide les meeples de la zone
-        racine->meeples[i] = 0 ;
+        racine->meeples[i] = 0;
+    }
+
+    // retire les meeples visuels du tableau
+    for(int joueur = 0; joueur < nombre_joueurs; joueur++){
+        for(int j = 0; j < 7; j++){
+
+            if(tab[joueur][j].zone != NULL &&
+               trouver_racine(tab[joueur][j].zone) == racine)
+            {
+                tab[joueur][j].position_interne = 'Z';
+                tab[joueur][j].zone = NULL;
+            }
+        }
     }
 }
 
@@ -120,19 +133,20 @@ void abbaye_pose(ListeAbbayes* liste , int x , int y , Zone* zone_a_attribuer, M
         liste->nombre++;
     }
 
-    if(cible.position_interne != 'z'){
-        if(indice >= 0 && indice < 7)
-            set_meeples[proprio][indice] = cible ;
+    if(cible.position_interne != 'Z'){
+        int indice = 0 ;
+        for (; set_meeples[proprio][indice].position_interne != 'Z' && indice <7; indice++) ;
+        set_meeples[proprio][indice] = cible ;
     }
 }
 
-void attribuer_points_abbaye(ListeAbbayes* liste,Tuile*** grille,Joueur* liste_joueur){
+void attribuer_points_abbaye(ListeAbbayes* liste,Tuile*** grille,Joueur* liste_joueur, Meeple** meeples, int nombre_joueurs){
     for (int i = 0; i < liste->nombre; i++) {
         int x = liste->tableau[i].x;
         int y = liste->tableau[i].y;
 
         if (compteur_voisin(grille, x, y) == 9) {
-            attribuer_points_et_meeples(liste->tableau[i].zone_abbaye, liste_joueur, 9);
+            attribuer_points_et_meeples(liste->tableau[i].zone_abbaye, liste_joueur,9, meeples, nombre_joueurs);
 
             liste->tableau[i] = liste->tableau[liste->nombre - 1];
             liste->nombre--;

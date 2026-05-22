@@ -66,6 +66,7 @@ typedef struct Meeple {
     Vector2 localisation ;
     char position_interne ; // 'H', 'B', 'G', 'D', 'C'
     int id_joueur ;
+    Zone* zone ;
 } Meeple ;
 
 typedef struct Plateau {
