@@ -19,6 +19,19 @@
     #define START GAMEPAD_BUTTON_MIDDLE_RIGHT
     #define SELECT GAMEPAD_BUTTON_MIDDLE_LEFT
     #define INCONNU GAMEPAD_BUTTON_UNKNOWN
+
+// Definit les fichiers pour afficher les boutons
+    #define TEXTURE_CARRE      PsButtons[0]
+    #define TEXTURE_BAS        PsButtons[1]
+    #define TEXTURE_L3         PsButtons[2]
+    #define TEXTURE_GAUCHE     PsButtons[3]
+    #define TEXTURE_CERCLE     PsButtons[4]
+    #define TEXTURE_R3         PsButtons[5]
+    #define TEXTURE_DROITE     PsButtons[6]
+    #define TEXTURE_START      PsButtons[7]
+    #define TEXTURE_TRIANGLE   PsButtons[8]
+    #define TEXTURE_HAUT       PsButtons[9]
+    #define TEXTURE_CROIX      PsButtons[10]
     
 // Definit les structures propres à la manette, étant une partie optionnelle du projet, elle ne se retrouve pas dans game_structures.h
     

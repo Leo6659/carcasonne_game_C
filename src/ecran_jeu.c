@@ -547,7 +547,7 @@ void DrawOutlinedText(const char* txt, int x, int y, int taille, Color couleur){
     DrawText(txt, x, y, taille, couleur) ;
 }
 
-void DrawPhase3(int mode, Vector2 coor, int largeur, float zoom, Tuile* tuile, Joueur* pl){
+void DrawPhase3(int mode, Vector2 coor, int largeur, float zoom, Tuile* tuile, Joueur* pl, Texture2D* PsButtons){
     if (mode == CLAVIER){
 
         if (autorisation_placer_meeple(tuile, pl, HAUT))
@@ -566,5 +566,26 @@ void DrawPhase3(int mode, Vector2 coor, int largeur, float zoom, Tuile* tuile, J
             DrawOutlinedText("esp", (int)coor.x-15, (int)coor.y-10, 18, YELLOW) ;
 
         DrawOutlinedText("backspace",(int)(coor.x+TAILLE_IMAGE_TUILE/2+20),(int)coor.y-10,18,YELLOW) ;
+    }
+
+    else {
+        float s = 1.8f * zoom ;
+
+        if (autorisation_placer_meeple(tuile, pl, HAUT))
+            DrawTextureEx(TEXTURE_HAUT,(Vector2){coor.x-20,coor.y-TAILLE_IMAGE_TUILE/2},0,s,WHITE) ;
+
+        if (autorisation_placer_meeple(tuile, pl, GAUCHE))
+            DrawTextureEx(TEXTURE_GAUCHE,(Vector2){coor.x-TAILLE_IMAGE_TUILE/2,coor.y-20},0,s,WHITE) ;
+
+        if (autorisation_placer_meeple(tuile, pl, DROITE))
+            DrawTextureEx(TEXTURE_DROITE,(Vector2){coor.x+TAILLE_IMAGE_TUILE/2-40,coor.y-20},0,s,WHITE) ;
+
+        if (autorisation_placer_meeple(tuile, pl, BAS))
+            DrawTextureEx(TEXTURE_BAS,(Vector2){coor.x-20,coor.y+TAILLE_IMAGE_TUILE/2-40},0,s,WHITE) ;
+
+        if (autorisation_placer_meeple(tuile, pl, CENTRE))
+            DrawTextureEx(TEXTURE_L3,(Vector2){coor.x-20,coor.y-20},0,s,WHITE) ;
+
+        DrawTextureEx(TEXTURE_TRIANGLE,(Vector2){coor.x+TAILLE_IMAGE_TUILE/2+20,coor.y-20},0,s,WHITE) ;
     }
 }

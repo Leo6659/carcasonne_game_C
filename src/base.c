@@ -1,6 +1,7 @@
 #include "base.h"
 #include "ecran_jeu.h"
 #include "manette.h"
+#include <stdlib.h>
 
 void init_app(char* name, int w, int h, int fps){
     InitWindow(w, h, name) ;
@@ -56,6 +57,13 @@ bool PlayPauseMusic(Music musique, bool pause){
 
 int PourcentageDeNombre(int nombre, int pourcentage){
     return (int)(nombre * (pourcentage / 100.0f)) ;
+}
+
+void ClosePsButtonsTexture(Texture2D* PsButtons){
+    for(int i=0;i<11;i++)
+        UnloadTexture(PsButtons[i]);
+
+    free(PsButtons);
 }
 
 void Close(){
