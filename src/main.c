@@ -297,6 +297,8 @@ int main(){
                                 else
                                 AfficherTuileTournee(texture_pack[tuile_actuelle->id-1],pos,tuile_actuelle->rota,RED_TRANSPARENT) ;
                             }
+                            else if (phase == 3)
+                                DrawPhase3(mode,BoardToScreen(X_pose, Y_pose), largeur, camera.zoom, tuile_actuelle, liste_joueurs[joueur_du_tour]) ;
                             EndMode2D() ;
 
                             AfficherJoueurs(liste_joueurs,SelectScreen.nb_pl,joueur_du_tour,hauteur,largeur) ;

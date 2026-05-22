@@ -223,14 +223,22 @@ void AfficherJoueurs(Joueur* joueurs, int nombre_joueurs, int joueur_du_tour, in
     }
 }
 
-bool autorisation_placer_meeple(Tuile* tuile, Joueur* joueur , Direction cote){
+bool autorisation_placer_meeple(Tuile* tuile,Joueur* joueur,Direction cote){
+    if (tuile == NULL)
+        return false;
+
+    if (tuile->zone_cote[cote] == NULL)
+        return false;
+
     if (joueur->meeples_restants < 1)
-        return false ;
-    for (int i = 0; i<5; i++){
-        if (tuile->zone_cote[cote]->meeples[i] > 0)
-            return false ;
+        return false;
+
+    for(int i=0;i<5;i++){
+        if(tuile->zone_cote[cote]->meeples[i] > 0)
+            return false;
     }
-    return true ;
+
+    return true;
 }
 
 bool PlacerMeeple(Tuile* tuile_placee, Joueur* joueur,Meeple* meeple_a_placer,int char_pressed,int mode_jeu,Vector2 XY){
@@ -502,4 +510,52 @@ Joueur DeclarerGagnant(Joueur* liste, int nb_pl){
             max_score = liste[i] ;
     }
     return max_score ;
+}
+
+void DrawPhase3(int mode, Vector2 coor, int largeur, float zoom, Tuile* tuile, Joueur pl){
+    if (mode == CLAVIER){
+        if (autorisation_placer_meeple(tuile, &pl, HAUT)){
+            DrawText("Z", coor.x-7, coor.y-TAILLE_IMAGE_TUILE/2+15, 20, BLACK) ;
+            DrawText("Z", coor.x-5, coor.y-TAILLE_IMAGE_TUILE/2+15, 20, BLACK) ;
+            DrawText("Z", coor.x-6, coor.y-TAILLE_IMAGE_TUILE/2+14, 20, BLACK) ;
+            DrawText("Z", coor.x-6, coor.y-TAILLE_IMAGE_TUILE/2+16, 20, BLACK) ;
+            DrawText("Z", coor.x-6, coor.y-TAILLE_IMAGE_TUILE/2+15, 20, YELLOW) ;
+        }
+
+        if (autorisation_placer_meeple(tuile, &pl, GAUCHE)){
+            DrawText("Q", coor.x-TAILLE_IMAGE_TUILE/2+14, coor.y-10, 20, BLACK) ;
+            DrawText("Q", coor.x-TAILLE_IMAGE_TUILE/2+16, coor.y-10, 20, BLACK) ;
+            DrawText("Q", coor.x-TAILLE_IMAGE_TUILE/2+15, coor.y-11, 20, BLACK) ;
+            DrawText("Q", coor.x-TAILLE_IMAGE_TUILE/2+15, coor.y-9, 20, BLACK) ;
+            DrawText("Q", coor.x-TAILLE_IMAGE_TUILE/2+15, coor.y-10, 20, YELLOW) ;
+        }
+
+        if (autorisation_placer_meeple(tuile, &pl, DROITE)){
+            DrawText("D", coor.x+TAILLE_IMAGE_TUILE/2-21, coor.y-10, 20, BLACK) ;
+            DrawText("D", coor.x+TAILLE_IMAGE_TUILE/2-19, coor.y-10, 20, BLACK) ;
+            DrawText("D", coor.x+TAILLE_IMAGE_TUILE/2-20, coor.y-11, 20, BLACK) ;
+            DrawText("D", coor.x+TAILLE_IMAGE_TUILE/2-20, coor.y-9, 20, BLACK) ;
+            DrawText("D", coor.x+TAILLE_IMAGE_TUILE/2-20, coor.y-10, 20, YELLOW) ;
+        }
+
+        if (autorisation_placer_meeple(tuile, &pl, BAS)){
+            DrawText("S", coor.x-7, coor.y+TAILLE_IMAGE_TUILE/2-30, 20, BLACK) ;
+            DrawText("S", coor.x-5, coor.y+TAILLE_IMAGE_TUILE/2-30, 20, BLACK) ;
+            DrawText("S", coor.x-6, coor.y+TAILLE_IMAGE_TUILE/2-31, 20, BLACK) ;
+            DrawText("S", coor.x-6, coor.y+TAILLE_IMAGE_TUILE/2-29, 20, BLACK) ;
+            DrawText("S", coor.x-6, coor.y+TAILLE_IMAGE_TUILE/2-30, 20, YELLOW) ;
+        }
+
+        DrawText("esp", coor.x-16, coor.y-10, 18, BLACK) ;
+        DrawText("esp", coor.x-14, coor.y-10, 18, BLACK) ;
+        DrawText("esp", coor.x-15, coor.y-11, 18, BLACK) ;
+        DrawText("esp", coor.x-15, coor.y-9, 18, BLACK) ;
+        DrawText("esp", coor.x-15, coor.y-10, 18, YELLOW) ;
+
+        DrawText("ne rien placer : backspace", coor.x+TAILLE_IMAGE_TUILE/2+19, coor.y-10, 20, BLACK) ;
+        DrawText("ne rien placer : backspace", coor.x+TAILLE_IMAGE_TUILE/2+21, coor.y-10, 20, BLACK) ;
+        DrawText("ne rien placer : backspace", coor.x+TAILLE_IMAGE_TUILE/2+20, coor.y-11, 20, BLACK) ;
+        DrawText("ne rien placer : backspace", coor.x+TAILLE_IMAGE_TUILE/2+20, coor.y-9, 20, BLACK) ;
+        DrawText("ne rien placer : backspace", coor.x+TAILLE_IMAGE_TUILE/2+20, coor.y-10, 20, YELLOW) ;
+    }
 }

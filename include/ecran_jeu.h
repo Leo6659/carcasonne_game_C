@@ -59,6 +59,9 @@ int AttribuerDirectionY(char direction, float zoom) ;
 // Affiche les Meeples déjà posés
 void MeepleDraw(Meeple** tab, int nb_pl, float zoom) ;
 
+// dessine les endoroits où on peut placer les meeples
+void DrawPhase3(int mode, Vector2 coor, int largeur, float zoom, Tuile* tuile, Joueur pl) ;
+
 // Retourne le joueur qui a gagné
 Joueur DeclarerGagnant(Joueur* liste, int nb_pl) ;
 
