@@ -269,13 +269,13 @@ int main(){
 
                         if (mode == CLAVIER) souris_monde = GetScreenToWorld2D(souris, camera) ;
                         if (mode == MANETTE){
-                            if (IsGamepadButtonPressed(0,HAUT))
+                            if (IsGamepadButtonPressed(0,1))
                                 souris_monde = BoardToScreen(ScreenToBoard(souris_monde).x, ScreenToBoard(souris_monde).y-1) ;
-                            if (IsGamepadButtonPressed(0,BAS))
+                            if (IsGamepadButtonPressed(0,3))
                                 souris_monde = BoardToScreen(ScreenToBoard(souris_monde).x, ScreenToBoard(souris_monde).y+1) ;
-                            if (IsGamepadButtonPressed(0,GAUCHE))
+                            if (IsGamepadButtonPressed(0,4))
                                 souris_monde = BoardToScreen(ScreenToBoard(souris_monde).x-1, ScreenToBoard(souris_monde).y) ;
-                            if (IsGamepadButtonPressed(0,DROITE))
+                            if (IsGamepadButtonPressed(0,2))
                                 souris_monde = BoardToScreen(ScreenToBoard(souris_monde).x+1, ScreenToBoard(souris_monde).y) ;
                         }
 
