@@ -18,5 +18,6 @@ int validation_bord_droite(Tuile*** grille, Tuile* tuile, int x, int y) ;
 // Fonction principale : retourne 1 si la tuile peut être posée légalement aux coordonnées x, y
 int validation_placement_autorise(Tuile*** grille, Tuile* tuile, int x, int y) ;
 int compteur_voisin(Tuile*** grille, int x, int y);
+bool posable(Tuile* tuile , Tuile*** grille);
 
 #endif // TUILE_VALIDATION_H

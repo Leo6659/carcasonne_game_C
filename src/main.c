@@ -147,7 +147,7 @@ int main(){
                 }
 
                 if (phase == 1){
-                    phase = GererPhase1(phase,&step,tour,&tuile_actuelle,paquet,&first_time) ;
+                    phase = GererPhase1(phase,&step,tour,&tuile_actuelle,paquet,&first_time,board->grille) ;
                 }
 
                 else if (phase == 2){

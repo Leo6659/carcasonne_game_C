@@ -115,15 +115,28 @@ int DrawPhase1(int etape,int* etape_melange, float*t, int largeur_ecran, int hau
     return etape ;
 }
 
-int GererPhase1(int phase, int* step, int tour, Tuile** tuile_actuelle, Tuile* paquet, bool* first_time){
+int GererPhase1(int phase, int* step, int tour, Tuile** tuile_actuelle, Tuile* paquet, bool* first_time,Tuile*** grille){
     if ((IsMouseButtonPressed(MOUSE_LEFT_BUTTON) || IsGamepadButtonPressed(0,CROIX)) && *tuile_actuelle != NULL){
         phase = 2 ;
         if (phase == 1)
             *step = 0 ;
     }
     if (*step == 2 && *first_time == true){
-        *tuile_actuelle = piocher_tuile(paquet, tour) ;
+        int offset = 0 ;
+        while(tour + offset < NB_TUILES_TOTAL){
+            *tuile_actuelle = piocher_tuile(paquet, tour + offset) ;
+            if(posable(*tuile_actuelle, grille)) break ;
+            offset++ ;
+        }
+        // swap pour mettre la tuile posable à l'index tour
+        if(offset > 0){
+            Tuile tmp = paquet[tour] ;
+            paquet[tour] = paquet[tour + offset] ;
+            paquet[tour + offset] = tmp ;
+            *tuile_actuelle = piocher_tuile(paquet, tour) ;
+        }
         *first_time = false ;
+
     }
     return phase ;
 }

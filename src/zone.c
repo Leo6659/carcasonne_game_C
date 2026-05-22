@@ -25,7 +25,8 @@ void zone_interne_tuile(Tuile* tuile_piochee){ // a pas oublier d'intégrer à c
         if(terrains_sont_compatibles(tuile_piochee->cotes[CENTRE],tuile_piochee->cotes[i])){
             tuile_piochee->zone_cote[i] = zone_milieu ;
             zone_milieu -> bords_ouverts++ ;
-            if(tuile_piochee ->cotes[i] == TERRAIN_BLASON){(tuile_piochee -> zone_cote[i])->blasons = 1;}
+            if(tuile_piochee ->cotes[i] == TERRAIN_BLASON)
+                (tuile_piochee -> zone_cote[i])->blasons = 1;
         }
         else {
             tuile_piochee -> zone_cote[i] = init_zone(tuile_piochee->cotes[i]);
@@ -36,12 +37,16 @@ void zone_interne_tuile(Tuile* tuile_piochee){ // a pas oublier d'intégrer à c
     }
 
     tuile_piochee -> zone_cote[CENTRE] = zone_milieu ;
+    if(tuile_piochee ->cotes[CENTRE] == TERRAIN_BLASON) (tuile_piochee -> zone_cote[CENTRE])->blasons = 1;
 
 }
 
 Zone* trouver_racine(Zone* zone_a_chercher_parent){
     Zone* tmp = zone_a_chercher_parent ;
-    while(tmp->parent != NULL)tmp = tmp->parent ;
+    while(tmp->parent != NULL){
+        tmp = tmp->parent ;
+        //printf("parent = %p, bords_ouverts = %d\n", tmp->parent, tmp->parent->bords_ouverts);
+    }
     return tmp ;
 }
 
@@ -52,7 +57,7 @@ void fusion_zones(Zone* zone1 , Zone* zone2){
     Zone* racine2 = trouver_racine(zone2);
 
     if(racine1 == racine2) {
-        // Les deux bouts de la zone se rejoignent et ferment 2 bords ouverts
+        //racine1->bords_ouverts -= 2 ;// Les deux bouts de la zone se rejoignent et ferment 2 bords ouverts
         return ;
     }
 
@@ -76,7 +81,7 @@ int calcul_points(Zone* racine){
             return res ;
         /*
         case(TERRAIN_ABBAYE):
-            res = 9 ; //pour le calcul de la fin du jeu
+            res = 9 ;
             return res ;
         */
         default:

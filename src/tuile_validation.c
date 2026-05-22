@@ -77,3 +77,12 @@ int compteur_voisin(Tuile*** grille, int x, int y) {
 
     return cpt;
 }
+
+bool posable(Tuile* tuile , Tuile*** grille){
+    for(int y = 0 ; y < TAILLE_GRILLE ; y++){
+        for(int x = 0 ; x < TAILLE_GRILLE ; x++){
+            if(validation_placement_autorise(grille,tuile,x,y) == 1) return 1 ;
+        }
+    }
+    return 0 ;
+}

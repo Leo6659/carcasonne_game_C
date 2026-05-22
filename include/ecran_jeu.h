@@ -21,7 +21,7 @@ void CloseImagesTuiles(Texture2D* tilepack,int n) ;
 int DrawPhase1(int etape,int* etape_melange, float*t, int largeur_ecran, int hauteur_ecran, bool* first_time,Tuile* tile,Texture2D* pack, Texture2D verso) ;
 
 // Gère toute la phase 1 d'un tour de Carcassonne
-int GererPhase1(int phase, int* step,int tour, Tuile** tuile_actuelle, Tuile* paquet, bool* first_time) ;
+int GererPhase1(int phase, int* step,int tour, Tuile** tuile_actuelle, Tuile* paquet, bool* first_time,Tuile*** grille) ;
 
 // Donne des coordonnées en pixels pour un tableau[y][x]
 Vector2 BoardToScreen(int x, int y) ;
