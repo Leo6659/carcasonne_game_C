@@ -243,7 +243,7 @@ bool PlacerMeeple(Tuile* tuile_placee, Joueur* joueur,Meeple* meeple_a_placer,in
         if (IsGamepadButtonPressed(0,SELECT))
             return true ;
 
-        if (IsGamepadButtonPressed(0,CROIX) &&
+        if (IsGamepadButtonPressed(0,DOWN) &&
             autorisation_placer_meeple(tuile_placee, joueur, BAS)){
 
             meeple_a_placer->position_interne = 'B' ;
@@ -260,7 +260,7 @@ bool PlacerMeeple(Tuile* tuile_placee, Joueur* joueur,Meeple* meeple_a_placer,in
             return true ;
         }
 
-        if (IsGamepadButtonPressed(0,CARRE) &&
+        if (IsGamepadButtonPressed(0,LEFT) &&
             autorisation_placer_meeple(tuile_placee, joueur, GAUCHE)){
 
             meeple_a_placer->position_interne = 'G' ;
@@ -277,7 +277,7 @@ bool PlacerMeeple(Tuile* tuile_placee, Joueur* joueur,Meeple* meeple_a_placer,in
             return true ;
         }
 
-        if (IsGamepadButtonPressed(0,TRIANGLE) &&
+        if (IsGamepadButtonPressed(0,UP) &&
             autorisation_placer_meeple(tuile_placee, joueur, HAUT)){
 
             meeple_a_placer->position_interne = 'H' ;
@@ -294,7 +294,7 @@ bool PlacerMeeple(Tuile* tuile_placee, Joueur* joueur,Meeple* meeple_a_placer,in
             return true ;
         }
 
-        if (IsGamepadButtonPressed(0,ROND) &&
+        if (IsGamepadButtonPressed(0,RIGHT) &&
             autorisation_placer_meeple(tuile_placee, joueur, DROITE)){
 
             meeple_a_placer->position_interne = 'D' ;

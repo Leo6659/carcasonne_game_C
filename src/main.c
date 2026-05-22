@@ -175,15 +175,6 @@ int main(){
                     if (!initialise){
                         zone_interne_tuile(tuile_actuelle) ;
                         initialise = true ;
-// debug : pour l'instant on dirait qu'il y a que les blasons comme pb
-for(int i = 0; i < 4; i++){
-    printf("cote[%d] = %d\n", i, tuile_actuelle->cotes[i]);
-}
-printf("HAUT :%d\n", tuile_actuelle->zone_cote[HAUT]->type) ;
-printf("BAS :%d\n", tuile_actuelle->zone_cote[BAS]->type) ;
-printf("GAUCHE :%d\n", tuile_actuelle->zone_cote[GAUCHE]->type) ;
-printf("DROITE :%d\n\n", tuile_actuelle->zone_cote[DROITE]->type) ;
-printf("MILIEU :%d\n\n", tuile_actuelle->zone_cote[CENTRE]->type) ;
                     }
 
                     if (X_pose > 0 && board->grille[Y_pose][X_pose - 1] != NULL){
@@ -225,14 +216,6 @@ printf("MILIEU :%d\n\n", tuile_actuelle->zone_cote[CENTRE]->type) ;
                     if (PlacerMeeple(tuile_actuelle,(Joueur*)(liste_joueurs+joueur_du_tour), &cible ,key ,mode, Localisation)){
 
                         FinTourZones(tuile_actuelle,liste_joueurs,joueur_du_tour,SelectScreen.nb_pl,cible,set_meeples) ;
-
-for (int i = 0; i<5; i++){ // debug
-    printf("joueur %d :", i+1) ;
-    for (int j = 0; j<7; j++){
-        printf("%c ", set_meeples[i][j].position_interne) ;
-    }
-    printf("\n") ;
-}
 
                         if (tuile_actuelle->zone_cote[CENTRE]->type == TERRAIN_ABBAYE &&
                             tuile_actuelle->zone_cote[CENTRE]->meeples[joueur_du_tour] > 0) {
