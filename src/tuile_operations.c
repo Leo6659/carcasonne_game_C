@@ -2,6 +2,7 @@
 
 #include "game_structures.h"
 #include "tuile_operations.h"
+#include "zone.h"
 
 void tuile_melanger_tableau(Tuile* tableau_tuiles) {
     for (int i = NB_TUILES_TOTAL -1; i > 0; i--) {
@@ -28,4 +29,10 @@ void tuile_pivoter_horaire(Tuile* tuile) {
 Tuile* piocher_tuile(Tuile* pile, int tour){
     Tuile* tmp = pile + tour ;
     return tmp ; // Retourne la tuile piochée
+}
+
+
+void desallouer_tuile(Tuile* tuile, Plateau* plateau) {
+    if (!tuile) return;
+    desallouer_zones_tuile(tuile, plateau);
 }

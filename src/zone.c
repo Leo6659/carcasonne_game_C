@@ -163,3 +163,24 @@ void attribuer_points_abbaye(ListeAbbayes* liste,Tuile*** grille,Joueur* liste_j
     }
 }
 
+
+void desallouer_zones_tuile(Tuile* tuile, Plateau* plateau){
+    for(int i = 0 ; i < 5 ; i++){
+        if(tuile->zone_cote[i] == NULL) continue ;
+        Zone* zone = tuile->zone_cote[i] ;
+        if(zone->parent != NULL) {
+            tuile->zone_cote[i] = NULL ;
+            continue ;
+        }
+        free(zone) ;
+        for(int c = i ; c < 5 ; c++)
+            if(tuile->zone_cote[c] == zone)
+                tuile->zone_cote[c] = NULL ;
+        for(int a = 0; a < TAILLE_GRILLE; a++)
+            for(int b = 0; b < TAILLE_GRILLE; b++)
+                if(plateau->grille[a][b])
+                    for(int c = 0; c < 5; c++)
+                        if(plateau->grille[a][b]->zone_cote[c] == zone)
+                            plateau->grille[a][b]->zone_cote[c] = NULL ;
+    }
+}

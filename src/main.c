@@ -71,6 +71,11 @@ int main(){
         Vector2 souris_monde = (Vector2){0,0} ;
 
         Tuile* paquet = (Tuile*)malloc(NB_TUILES_TOTAL*sizeof(Tuile)) ; // initialisation pioche
+        for(int i = 0 ; i < NB_TUILES_TOTAL ; i++){
+            for(int y = 0 ; y < 5 ; y++){
+                paquet[i].zone_cote[y] = NULL ;
+            }
+        }
         parser_charger_tuiles_csv("data/tuiles_base_simplifiees.csv",paquet) ;
 
         Texture2D* texture_pack = InitImagesTuiles() ;
@@ -326,5 +331,14 @@ int main(){
     UnloadMusicStream(SelectScreen.OST) ;
     CloseImagesTuiles(texture_pack,24) ;
     ClosePsButtonsTexture(images_boutons) ;
+
+    desallouer_plateau(&board) ;
+    for (int i = 0; i < 5; i++)
+    free(joueurs[i]);
+
+    free(liste_joueurs);
+
+
+    free(paquet);
     Close() ;
 }

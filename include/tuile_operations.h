@@ -18,4 +18,6 @@ Plateau* init_plateau() ;
 // Free le plateau
 void desallouer_plateau(Plateau** plateau_jeu) ;
 
+void desallouer_tuile(Tuile* tuile, Plateau* plateau);
+
 #endif // TUILE_OPERATIONS_H

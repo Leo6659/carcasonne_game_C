@@ -1,6 +1,7 @@
 #include <stdlib.h>
 #include "raylib.h"
 #include "tuile_operations.h"
+#include "zone.h"
 
 Plateau* init_plateau(){
     Plateau *plateau_jeu = (Plateau*)malloc(sizeof(Plateau));
@@ -17,13 +18,19 @@ Plateau* init_plateau(){
     return plateau_jeu ;
 }
 
-void desallouer_plateau(Plateau**  plateau_jeu){
-  for(int i = 0; i < TAILLE_GRILLE; i++) {
-    for(int y= 0 ; y < TAILLE_GRILLE; y++)
-    if((*plateau_jeu)->grille[i][y] != NULL)
-	    free((*plateau_jeu)->grille[i][y]);
+void desallouer_plateau(Plateau** plateau_jeu){
+  // Passe 1 : désallouer uniquement les zones
+  for(int i = 0; i < TAILLE_GRILLE; i++)
+    for(int y = 0; y < TAILLE_GRILLE; y++)
+      if((*plateau_jeu)->grille[i][y] != NULL){
+          Tuile* tuile = (*plateau_jeu)->grille[i][y] ;
+          (*plateau_jeu)->grille[i][y] = NULL ;
+          desallouer_zones_tuile(tuile, *plateau_jeu);
+      }
+
+  // Passe 2 : désallouer la grille
+  for(int i = 0; i < TAILLE_GRILLE; i++)
     free((*plateau_jeu)->grille[i]);
-  }
   free((*plateau_jeu)->grille);
   free(*plateau_jeu);
   *plateau_jeu = NULL;
