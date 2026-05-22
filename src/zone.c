@@ -25,13 +25,16 @@ void zone_interne_tuile(Tuile* tuile_piochee){ // a pas oublier d'intégrer à c
         if(terrains_sont_compatibles(tuile_piochee->cotes[CENTRE],tuile_piochee->cotes[i])){
             tuile_piochee->zone_cote[i] = zone_milieu ;
             zone_milieu -> bords_ouverts++ ;
+            if(tuile_piochee ->cotes[i] == TERRAIN_BLASON){(tuile_piochee -> zone_cote[i])->blasons = 1;}
         }
         else {
             tuile_piochee -> zone_cote[i] = init_zone(tuile_piochee->cotes[i]);
             (tuile_piochee -> zone_cote[i])->bords_ouverts++ ;
+            if(tuile_piochee ->cotes[i] == TERRAIN_BLASON) (tuile_piochee -> zone_cote[i])->blasons = 1;
 
         }
     }
+
     tuile_piochee -> zone_cote[CENTRE] = zone_milieu ;
 
 }
